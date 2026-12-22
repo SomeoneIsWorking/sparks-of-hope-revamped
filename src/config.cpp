@@ -44,6 +44,7 @@ Config read_config() {
     if (const std::string& language = lucent::config::text("LANGUAGE"); !language.empty()) {
         config.game.language = language;
     }
+    config.game.hidden = lucent::config::number("HIDDEN", 0) != 0;
     config.control_port = static_cast<std::uint16_t>(lucent::config::number("CONTROL_PORT", kDefaultControlPort));
     return config;
 }

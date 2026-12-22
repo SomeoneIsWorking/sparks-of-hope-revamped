@@ -8,7 +8,7 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 
 | ID | Capability | State | Depends on | Goals | Evidence or gap |
 |---|---|---|---|---|---|
-| S001 | The game loads from the player's files and reaches its first draw | partial | none | G001 | Loads and runs until it opens the graphics driver |
+| S001 | The game loads from the player's files and reaches its first draw | partial | none | G001 | Starts its graphics and sound; its sound thread then spins and nothing is drawn (switchport issue 0001) |
 | S002 | Title screen with correct colours | missing | S001 | G001 | |
 | S003 | Peach's Castle opening, walking around | missing | S002 | G001 | |
 | S004 | First battle | missing | S003 | G001 | |

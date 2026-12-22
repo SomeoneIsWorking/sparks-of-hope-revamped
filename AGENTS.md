@@ -1,0 +1,14 @@
+# Sparks of Hope: Revamped
+
+The PC port of Mario + Rabbids Sparks of Hope (0100317013770000, update 1.6.2225577). Global rules come from
+re-harness; this file holds only this repository's facts.
+
+- `docs/design.md`: the decisions. `docs/codemap.md`: where code goes. Everything that is not about this title goes in
+  `external/switchport`.
+- The player's files are named in `.env`: `SPARKS_GAME_FOLDER`, `SPARKS_KEY_FOLDER`. Read only. No game file, key or
+  anything made from them enters git or leaves this machine, so the game is never run on another machine.
+- Build: `cmake --build build/agent`, configured with `-DSWITCHPORT_DIR=<shared/switchport>` for work on both at once.
+- Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
+  port 7391 answers `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
+- `tools/survey_modules.py` lists what the game's program imports.
+- Title screen to the opening: A four times.

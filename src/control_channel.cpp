@@ -63,6 +63,31 @@ ControllerState parse_controller(std::string_view query) {
     return state;
 }
 
+/// A 32-bit BMP: the simplest file every viewer opens.
+std::string write_bitmap(const switchport::nvn::Frame& frame) {
+    constexpr std::uint32_t kHeaderBytes = 54;
+    std::string file(kHeaderBytes + frame.pixels.size(), '\0');
+    const auto put = [&file](std::size_t at, std::uint32_t value, std::size_t bytes) {
+        for (std::size_t i = 0; i < bytes; ++i) {
+            file[at + i] = static_cast<char>(value >> (8 * i));
+        }
+    };
+    file[0] = 'B';
+    file[1] = 'M';
+    put(2, static_cast<std::uint32_t>(file.size()), 4);
+    put(10, kHeaderBytes, 4);
+    put(14, 40, 4);
+    put(18, frame.width, 4);
+    put(22, 0U - frame.height, 4);
+    put(26, 1, 2);
+    put(28, 32, 2);
+    for (std::size_t i = 0; i < frame.pixels.size(); i += 4) {
+        const std::uint8_t* pixel = frame.pixels.data() + i;
+        put(kHeaderBytes + i, std::uint32_t{pixel[2]} | std::uint32_t{pixel[1]} << 8 | std::uint32_t{pixel[0]} << 16, 4);
+    }
+    return file;
+}
+
 } // namespace
 
 ControlChannel::ControlChannel(std::uint16_t port, switchport::Game& game, ScriptedController& controller)
@@ -83,11 +108,18 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request& reque
         controller_.hold(parse_controller(request.query()));
         return Response::text(200, "OK", "held\n");
     }
+    if (path == "/graphics") {
+        return Response::text(200, "OK", game_.graphics().describe());
+    }
+    if (path == "/frame") {
+        const auto frame = game_.graphics().capture(std::chrono::seconds(5));
+        return frame ? Response::binary(200, "OK", "image/bmp", write_bitmap(*frame)) : Response::text(503, "Service Unavailable", "no picture came\n");
+    }
     if (path == "/quit") {
         game_.process().stop();
         return Response::text(200, "OK", "stopping\n");
     }
-    return Response::text(404, "Not Found", "/threads /controller?a=1&lx=0.5 /quit\n");
+    return Response::text(404, "Not Found", "/threads /graphics /frame /controller?a=1&lx=0.5 /quit\n");
 }
 
 } // namespace sparks
