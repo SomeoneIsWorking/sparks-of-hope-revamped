@@ -4,6 +4,7 @@
 
 #include <charconv>
 #include <cmath>
+#include <format>
 #include <stdexcept>
 
 namespace sparks {
@@ -13,8 +14,8 @@ namespace {
 using switchport::input::ControllerState;
 
 struct NamedButton {
-    std::string_view name;
-    std::uint64_t bit;
+  std::string_view name;
+  std::uint64_t bit;
 };
 
 constexpr std::array<NamedButton, 16> kButtons = {{{"a", switchport::input::kA},
@@ -35,91 +36,121 @@ constexpr std::array<NamedButton, 16> kButtons = {{{"a", switchport::input::kA},
                                                    {"stickr", switchport::input::kStickR}}};
 
 std::int32_t axis(std::string_view text) {
-    float value = 0;
-    std::from_chars(text.data(), text.data() + text.size(), value);
-    return static_cast<std::int32_t>(std::lround(std::clamp(value, -1.0F, 1.0F) * switchport::input::kStickRange));
+  float value = 0;
+  std::from_chars(text.data(), text.data() + text.size(), value);
+  return static_cast<std::int32_t>(std::lround(std::clamp(value, -1.0F, 1.0F) * switchport::input::kStickRange));
 }
 
 /// "a=1&lx=0.5": the buttons and stick positions held from now on.
 ControllerState parse_controller(std::string_view query) {
-    ControllerState state{.connected = true};
-    std::vector<lucent::http::FormField> fields;
-    std::string error;
-    lucent::http::parse_form_urlencoded(query, fields, error);
-    for (const auto& field : fields) {
-        for (const NamedButton& button : kButtons) {
-            state.buttons |= field.name == button.name ? button.bit : 0;
-        }
-        if (field.name == "lx") {
-            state.left.x = axis(field.value);
-        } else if (field.name == "ly") {
-            state.left.y = axis(field.value);
-        } else if (field.name == "rx") {
-            state.right.x = axis(field.value);
-        } else if (field.name == "ry") {
-            state.right.y = axis(field.value);
-        }
+  ControllerState state{.connected = true};
+  std::vector<lucent::http::FormField> fields;
+  std::string error;
+  lucent::http::parse_form_urlencoded(query, fields, error);
+  for (const auto &field : fields) {
+    for (const NamedButton &button : kButtons) {
+      state.buttons |= field.name == button.name ? button.bit : 0;
     }
-    return state;
+    if (field.name == "lx") {
+      state.left.x = axis(field.value);
+    } else if (field.name == "ly") {
+      state.left.y = axis(field.value);
+    } else if (field.name == "rx") {
+      state.right.x = axis(field.value);
+    } else if (field.name == "ry") {
+      state.right.y = axis(field.value);
+    }
+  }
+  return state;
 }
 
 /// A 32-bit BMP: the simplest file every viewer opens.
-std::string write_bitmap(const switchport::nvn::Frame& frame) {
-    constexpr std::uint32_t kHeaderBytes = 54;
-    std::string file(kHeaderBytes + frame.pixels.size(), '\0');
-    const auto put = [&file](std::size_t at, std::uint32_t value, std::size_t bytes) {
-        for (std::size_t i = 0; i < bytes; ++i) {
-            file[at + i] = static_cast<char>(value >> (8 * i));
-        }
-    };
-    file[0] = 'B';
-    file[1] = 'M';
-    put(2, static_cast<std::uint32_t>(file.size()), 4);
-    put(10, kHeaderBytes, 4);
-    put(14, 40, 4);
-    put(18, frame.width, 4);
-    put(22, 0U - frame.height, 4);
-    put(26, 1, 2);
-    put(28, 32, 2);
-    for (std::size_t i = 0; i < frame.pixels.size(); i += 4) {
-        const std::uint8_t* pixel = frame.pixels.data() + i;
-        put(kHeaderBytes + i, std::uint32_t{pixel[2]} | std::uint32_t{pixel[1]} << 8 | std::uint32_t{pixel[0]} << 16, 4);
+std::string write_bitmap(const switchport::nvn::Frame &frame) {
+  constexpr std::uint32_t kHeaderBytes = 54;
+  std::string file(kHeaderBytes + frame.pixels.size(), '\0');
+  // NOLINTNEXTLINE(bugprone-easily-swappable-parameters): place, value, width
+  const auto put = [&file](std::size_t at, std::uint32_t value, std::size_t bytes) {
+    for (std::size_t i = 0; i < bytes; ++i) {
+      file[at + i] = static_cast<char>(value >> (8 * i));
     }
-    return file;
+  };
+  file[0] = 'B';
+  file[1] = 'M';
+  put(2, static_cast<std::uint32_t>(file.size()), 4);
+  put(10, kHeaderBytes, 4);
+  put(14, 40, 4);
+  put(18, frame.width, 4);
+  put(22, 0U - frame.height, 4);
+  put(26, 1, 2);
+  put(28, 32, 2);
+  for (std::size_t i = 0; i < frame.pixels.size(); i += 4) {
+    const std::uint8_t *pixel = frame.pixels.data() + i;
+    put(kHeaderBytes + i, std::uint32_t{pixel[2]} | std::uint32_t{pixel[1]} << 8U | std::uint32_t{pixel[0]} << 16U, 4);
+  }
+  return file;
+}
+
+/// "at=10d07aae00": where a texture is in the game's memory.
+std::uint64_t parse_address(std::string_view query) {
+  std::uint64_t address = 0;
+  if (query.starts_with("at=")) {
+    std::from_chars(query.data() + 3, query.data() + query.size(), address, 16);
+  }
+  return address;
+}
+
+/// A line with the width, the height and the Vulkan format, then the texels.
+std::string write_raw(const switchport::nvn::RawPicture &picture) {
+  std::string file = std::format("{} {} {}\n", picture.width, picture.height, picture.format);
+  file.append(picture.bytes.begin(), picture.bytes.end());
+  return file;
 }
 
 } // namespace
 
-ControlChannel::ControlChannel(std::uint16_t port, switchport::Game& game, ScriptedController& controller)
-    : game_(game), controller_(controller), server_({.port = port}, [this](const lucent::http::Request& request) { return answer(request); }) {
-    if (!server_.start()) {
-        throw std::runtime_error("the control port is in use");
-    }
-    lucent::info("control", "listening on http://127.0.0.1:{}", server_.port());
+ControlChannel::ControlChannel(std::uint16_t port, switchport::Game &game, ScriptedController &controller)
+    : game_(game), controller_(controller), server_({.port = port}, [this](const lucent::http::Request &request) {
+        return answer(request);
+      }) {
+  if (!server_.start()) {
+    throw std::runtime_error("the control port is in use");
+  }
+  lucent::info("control", "listening on http://127.0.0.1:{}", server_.port());
 }
 
-lucent::http::Response ControlChannel::answer(const lucent::http::Request& request) {
-    using lucent::http::Response;
-    const std::string_view path = request.path();
-    if (path == "/threads") {
-        return Response::text(200, "OK", game_.process().describe());
-    }
-    if (path == "/controller") {
-        controller_.hold(parse_controller(request.query()));
-        return Response::text(200, "OK", "held\n");
-    }
-    if (path == "/graphics") {
-        return Response::text(200, "OK", game_.graphics().describe());
-    }
-    if (path == "/frame") {
-        const auto frame = game_.graphics().capture(std::chrono::seconds(5));
-        return frame ? Response::binary(200, "OK", "image/bmp", write_bitmap(*frame)) : Response::text(503, "Service Unavailable", "no picture came\n");
-    }
-    if (path == "/quit") {
-        game_.process().stop();
-        return Response::text(200, "OK", "stopping\n");
-    }
-    return Response::text(404, "Not Found", "/threads /graphics /frame /controller?a=1&lx=0.5 /quit\n");
+lucent::http::Response ControlChannel::answer(const lucent::http::Request &request) {
+  using lucent::http::Response;
+  const std::string_view path = request.path();
+  if (path == "/threads") {
+    return Response::text(200, "OK", game_.process().describe());
+  }
+  if (path == "/controller") {
+    controller_.hold(parse_controller(request.query()));
+    return Response::text(200, "OK", "held\n");
+  }
+  if (path == "/graphics") {
+    return Response::text(200, "OK", game_.graphics().describe());
+  }
+  if (path == "/frame") {
+    const auto frame = game_.graphics().capture(std::chrono::seconds(5));
+    return frame ? Response::binary(200, "OK", "image/bmp", write_bitmap(*frame))
+                 : Response::text(503, "Service Unavailable", "no picture came\n");
+  }
+  if (path == "/draws") {
+    return Response::text(
+        200, "OK", game_.graphics().trace_frame(std::chrono::seconds(20)).value_or("no frame came\n"));
+  }
+  if (path == "/texture") {
+    const auto picture = game_.graphics().capture_texture(parse_address(request.query()), std::chrono::seconds(20));
+    return picture ? Response::binary(200, "OK", "application/octet-stream", write_raw(*picture))
+                   : Response::text(404, "Not Found", "no texture there\n");
+  }
+  if (path == "/quit") {
+    game_.process().stop();
+    return Response::text(200, "OK", "stopping\n");
+  }
+  return Response::text(
+      404, "Not Found", "/threads /graphics /frame /draws /texture?at=10d07aae00 /controller?a=1&lx=0.5 /quit\n");
 }
 
 } // namespace sparks

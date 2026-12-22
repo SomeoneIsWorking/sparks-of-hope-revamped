@@ -11,5 +11,7 @@ re-harness; this file holds only this repository's facts.
 - Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
   port 7391 answers `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
+- `SPARKS_SHADER_FOLDER=<folder>` keeps every shader as SPIR-V, named by hash and stage; `/draws` lists one frame's
+  draws with their shaders and textures, and `/texture?at=<address>` returns a texture's texels.
 - `tools/survey_modules.py` lists what the game's program imports.
 - Title screen to the opening: A four times.

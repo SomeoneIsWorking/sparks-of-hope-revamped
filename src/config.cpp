@@ -46,6 +46,7 @@ Config read_config() {
     config.game.language = language;
   }
   config.game.hidden = lucent::config::number("HIDDEN", 0) != 0;
+  config.game.shader_folder = lucent::config::text("SHADER_FOLDER");
   for (const auto place : std::views::split(lucent::config::text("WATCH"), ',')) {
     if (!place.empty()) {
       config.game.watches.emplace_back(place.begin(), place.end());
