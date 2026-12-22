@@ -6,9 +6,10 @@ re-harness; this file holds only this repository's facts.
 - `docs/design.md`: the decisions. `docs/codemap.md`: where code goes. Everything that is not about this title goes in
   `external/switchport`.
 - The player's files are named in `.env`: `SPARKS_GAME_FOLDER`, `SPARKS_KEY_FOLDER`. Read only. No game file, key or
-  anything made from them enters git or leaves this machine, so the game is never run on another machine.
+  anything made from them enters git or leaves the machine it is on. The Ally holds the player's own copy and keys, so it may run the game from those.
 - Build: `cmake --build build/agent`, configured with `-DSWITCHPORT_DIR=<shared/switchport>` for work on both at once.
 - Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
   port 7391 answers `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
+- `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
 - `tools/survey_modules.py` lists what the game's program imports.
 - Title screen to the opening: A four times.
