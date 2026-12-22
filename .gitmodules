@@ -1,0 +1,3 @@
+[submodule "external/switchport"]
+	path = external/switchport
+	url = https://github.com/SomeoneIsWorking/switchport.git

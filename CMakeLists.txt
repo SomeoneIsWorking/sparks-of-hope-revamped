@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.24)
+project(sparks_of_hope LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+set(SWITCHPORT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/switchport" CACHE PATH "switchport checkout")
+add_subdirectory("${SWITCHPORT_DIR}" switchport)
+
+add_executable(sparks-of-hope src/main.cpp src/config.cpp src/control_channel.cpp src/scripted_controller.cpp)
+target_compile_options(sparks-of-hope PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_link_libraries(sparks-of-hope PRIVATE switchport::switchport)
