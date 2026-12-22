@@ -1,0 +1,9 @@
+build/
+scratch/
+env-assets/
+.env
+*.xci
+*.nsp
+*.nca
+*.keys
+.venv/
