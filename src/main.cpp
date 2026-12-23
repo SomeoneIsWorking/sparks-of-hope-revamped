@@ -1,3 +1,4 @@
+#include "collector_threads.h"
 #include "config.h"
 #include "control_channel.h"
 #include "engine_workers.h"
@@ -38,6 +39,7 @@ int run(const sparks::Config &config) {
   switchport::Game game(config.game, controller, window ? &*window : nullptr);
   sparks::set_engine_workers(game, config.game.cores);
   sparks::repair_film_player(game);
+  sparks::repair_collector_threads(game);
   sparks::FrameLimit limit(game);
   limit.set(config.frame_limit);
   const sparks::ControlChannel control(config.control_port, game, controller, limit);

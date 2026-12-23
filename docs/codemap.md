@@ -6,6 +6,7 @@
 | `src/engine_workers.*` | How many threads share the work of a picture, `docs/engine-workers.md` |
 | `src/known_build.*` | The one version of the program whose addresses are known |
 | `src/film_player.*` | A repair of the game's film player, `docs/film-player.md` |
+| `src/collector_threads.*` | A repair of how two threads of the game start, `docs/collector-threads.md` |
 | `src/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
 | `src/config.*` | The only reader of the environment |
 | `src/control_channel.*` | The loopback port tools use |

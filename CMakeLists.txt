@@ -9,7 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(SWITCHPORT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/switchport" CACHE PATH "switchport checkout")
 add_subdirectory("${SWITCHPORT_DIR}" switchport)
 
-add_executable(sparks-of-hope src/main.cpp src/config.cpp src/control_channel.cpp src/engine_workers.cpp src/film_player.cpp src/frame_limit.cpp src/known_build.cpp src/scripted_controller.cpp)
+add_executable(sparks-of-hope src/main.cpp src/collector_threads.cpp src/config.cpp src/control_channel.cpp src/engine_workers.cpp src/film_player.cpp src/frame_limit.cpp src/known_build.cpp src/scripted_controller.cpp)
 target_compile_options(sparks-of-hope PRIVATE -Wall -Wextra -Wpedantic -Werror)
 target_link_libraries(sparks-of-hope PRIVATE switchport::switchport)
 
