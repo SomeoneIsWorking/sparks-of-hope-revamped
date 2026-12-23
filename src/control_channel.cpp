@@ -90,13 +90,39 @@ std::string write_bitmap(const switchport::nvn::Frame &frame) {
   return file;
 }
 
-/// "at=10d07aae00": where a texture is in the game's memory.
-std::uint64_t parse_address(std::string_view query) {
-  std::uint64_t address = 0;
-  if (query.starts_with("at=")) {
-    std::from_chars(query.data() + 3, query.data() + query.size(), address, 16);
+/// "at=10d07aae00&before=ebc269bd9e819d14&layer=1": a texture's place in the game's memory, the shader before whose
+/// first use it is read, and the layer; only the first is needed. All in hexadecimal.
+switchport::nvn::TextureRequest parse_texture(std::string_view query) {
+  std::vector<lucent::http::FormField> fields;
+  std::string error;
+  lucent::http::parse_form_urlencoded(query, fields, error);
+  switchport::nvn::TextureRequest request;
+  for (const auto &field : fields) {
+    const auto read = [&text = field.value](auto &value) {
+      std::from_chars(text.data(), text.data() + text.size(), value, 16);
+    };
+    if (field.name == "at") {
+      read(request.storage);
+    } else if (field.name == "before") {
+      read(request.before_shader);
+    } else if (field.name == "layer") {
+      read(request.layer);
+    }
   }
-  return address;
+  return request;
+}
+
+/// "at=ffff8001029bad00&bytes=100": a stretch of the graphics card's memory, in hexadecimal.
+std::pair<std::uint64_t, std::size_t> parse_memory(std::string_view query) {
+  std::vector<lucent::http::FormField> fields;
+  std::string error;
+  lucent::http::parse_form_urlencoded(query, fields, error);
+  std::pair<std::uint64_t, std::size_t> range;
+  for (const auto &field : fields) {
+    auto &value = field.name == "at" ? range.first : range.second;
+    std::from_chars(field.value.data(), field.value.data() + field.value.size(), value, 16);
+  }
+  return range;
 }
 
 /// A line with the width, the height and the Vulkan format, then the texels.
@@ -140,8 +166,14 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     return Response::text(
         200, "OK", game_.graphics().trace_frame(std::chrono::seconds(20)).value_or("no frame came\n"));
   }
+  if (path == "/memory") {
+    const auto [address, bytes] = parse_memory(request.query());
+    const std::vector<std::uint8_t> data = game_.graphics().read_memory(address, bytes);
+    return data.empty() ? Response::text(404, "Not Found", "no such memory\n")
+                        : Response::binary(200, "OK", "application/octet-stream", {data.begin(), data.end()});
+  }
   if (path == "/texture") {
-    const auto picture = game_.graphics().capture_texture(parse_address(request.query()), std::chrono::seconds(20));
+    const auto picture = game_.graphics().capture_texture(parse_texture(request.query()), std::chrono::seconds(20));
     return picture ? Response::binary(200, "OK", "application/octet-stream", write_raw(*picture))
                    : Response::text(404, "Not Found", "no texture there\n");
   }
@@ -149,8 +181,10 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     game_.process().stop();
     return Response::text(200, "OK", "stopping\n");
   }
-  return Response::text(
-      404, "Not Found", "/threads /graphics /frame /draws /texture?at=10d07aae00 /controller?a=1&lx=0.5 /quit\n");
+  return Response::text(404,
+                        "Not Found",
+                        "/threads /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
+                        "/controller?a=1&lx=0.5 /quit\n");
 }
 
 } // namespace sparks

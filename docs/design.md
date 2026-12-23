@@ -37,7 +37,7 @@ None of these was ever settled, and a cause named below is the earlier notes' cl
 | Red title beams, warm castle (Eden) | A 32x32 half-float image copied on the GPU is read by the CPU, and the copy back to memory was never scheduled, so stale colours feed the lighting | The copy's destination is memory the game itself asked to read, and the copy writes that memory. There is no scheduling to forget. To be shown on the title screen |
 | Red, pink and orange lines (Kenji-NX) | Integer buffer textures declared as float | Formats come from the texture the game registered, at translation time |
 | Flicker (Eden) | Never found | Unknown. Watched for at the castle with consecutive captures |
-| Overexposed scenes (nxnative) | The luminance histogram is cleared and filled with no barrier between | A barrier between dispatches that write the same buffer |
+| Overexposed scenes (nxnative) | The luminance histogram is cleared and filled with no barrier between | A barrier between dispatches that write the same buffer. The histogram did fail here, for another reason: the translator dropped atomic additions whose result is unused (switchport issue 0013) |
 | Boot crash after the Snowdrop video on 1.6 (Eden) | Unknown; a call to address zero | 1.6 is the only version run, so it is met on the way to the title or not at all |
 | Dark blocks on wet ground, black rectangles (nxnative) | Discarded pixels writing outputs; a second blend source treated as zero | Vulkan discards and blends with two sources natively |
 
