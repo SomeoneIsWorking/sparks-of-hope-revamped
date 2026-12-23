@@ -19,10 +19,9 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S009 | Higher resolution and wide screen | partial | S003 | G002 | 720p to 4K from the menu, used from the next start: the menu and ship seen at 1440p and 4K, no level played there; no wide screen (`docs/picture-size.md`) |
 | S010 | Xbox prompts on an Xbox pad | partial | S002 | G001 | The menu shows Xbox pictures in their colours or Switch ones and changes at once (`docs/button-pictures.md`); a virtual Xbox pad of SDL's gets Xbox ones, a real pad is not tried |
 | S011 | The port's options in the game's own menus | partial | S002 | G001 | Plan 0005: full screen, frame rate, resolution, button pictures, confirm button and choosing the game files again; reached from the title and the pause menu; a mouse is not tried |
-| S016 | Kingdom Battle runs in the same port, with frame rate and resolution settings | missing | S017 | A window asks for the player's files and says what is wrong with them | partial | S001 | G001 | `docs/game-files.md`: right files, another game, an add-on, wrong keys and missing ones; its file dialog and dropping files are not tried |
-| S013 | G005 | Plan 0007 |
+| S016 | Kingdom Battle runs in the same port, with frame rate and resolution settings | missing | S013 | G005 | Plan 0007 |
 | S012 | 60 fps on the ROG Ally | partial | S008 | G003 | Plan 0002: castle, first battle and standing on Beacon Beach; walking there is 55 to 58 |
 | S014 | A window, a controller and the keyboard | partial | S002 | G001 | Fedora, headless Gamescope: window, F11, closing, menus and walking with the keyboard; `bootstrap.py --built` and the desktop entry start it and it closes cleanly; a virtual Xbox pad drives the menus, the pause menu and walking; a real one is not tried |
-| S017 | A window asks for the player's files and says what is wrong with them | partial | S001 | G001 | `docs/game-files.md`: right files, another game, an add-on, wrong keys and missing ones; its file dialog and dropping files are not tried |
+| S017 | A window asks for the player's files and says what is wrong with them | partial | S001 | G001 | `docs/game-files.md`: right files, another game, an add-on, wrong keys, a key file without the header key or master keys, and missing files; its file dialog and dropping files are not tried |
 | S013 | The Switch runtime is a separate shared repository | verified | none | G004 | `external/switchport` |
 | S015 | The knowledge of the game's program is a repository of its own | verified | none | G004 | `external/decomp` |

@@ -35,7 +35,7 @@ bool holds_keys(const fs::path &file) {
   }
   std::ifstream input(file, std::ios::binary);
   const std::string text(std::istreambuf_iterator<char>(input), {});
-  return text.find("header_key") != std::string::npos;
+  return text.find("header_key") != std::string::npos || text.find("master_key_") != std::string::npos;
 }
 
 bool holds(const PackageSurvey &survey, std::uint64_t title) {

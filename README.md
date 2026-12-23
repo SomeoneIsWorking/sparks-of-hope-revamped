@@ -3,12 +3,27 @@
 A PC port of Mario + Rabbids Sparks of Hope for Nintendo Switch. It runs the original program from the player's own
 game files, with the console's system and graphics driver replaced by native ones ([switchport](https://github.com/SomeoneIsWorking/switchport)).
 
-Early work: the opening at Peach's Castle, the flight to Beacon Beach and the first battle there have been played
-through, at 60 frames a second. Of what follows only single places and battles have been looked at. [docs/project-state.md](docs/project-state.md) has the exact state.
+Early work, and no release yet: it is built from source.
+
+What works:
+
+- the title, the opening at Peach's Castle, the flight to Beacon Beach and the first battle there, played through
+- 60 frames a second instead of 30, and 720p to 4K, chosen in the game's own settings
+- Xbox controllers with Xbox pictures in the game, and the keyboard
+- saves, sound, films
+
+What does not, or is not known yet:
+
+- the rest of the game: later worlds and battles have been started one by one, not played through
+- the add-ons are loaded, but none has been played
+- wide screens show black bars
+- other systems than Linux on a 64-bit PC; it has run on two machines, both with AMD graphics
+
+[docs/project-state.md](docs/project-state.md) has the exact state.
 
 ## Your own files
 
-No game file, key or asset is included. Three files are needed, and a window asks for them the first time:
+No game file, key or asset is included; you bring your own copy of the game, its update and your Switch's keys. Three files are needed, and a window asks for them the first time:
 
 | File | Known copy | CRC32 |
 |---|---|---|
@@ -44,4 +59,8 @@ to 4K. The keyboard:
 | W A S D | Left stick | I J K L | Right stick |
 | C, V | Stick clicks | F11, Alt+Enter | Full screen |
 
-This repository's code is MIT. Built with AI assistance (Claude and other LLMs). Not affiliated with Nintendo or Ubisoft.
+## Licence
+
+This repository's code is MIT. Built with AI assistance (Claude and other LLMs).
+
+This project is not affiliated with Nintendo or Ubisoft. Mario + Rabbids and Sparks of Hope belong to their owners.

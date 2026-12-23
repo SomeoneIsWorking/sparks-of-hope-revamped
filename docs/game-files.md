@@ -20,4 +20,4 @@ are only read.
 - **RecompLauncher** names the files by argument. All that is written goes to `RECOMPLAUNCHER_DATA`, and its Big Picture mode starts
   full screen for that run.
 
-Check: the setup trial in `AGENTS.md`, with good files, another game, an add-on and a key file holding only `header_key`.
+Check: the setup trial in `AGENTS.md`, with good files, another game, an add-on and key files without `header_key` or without master keys.
