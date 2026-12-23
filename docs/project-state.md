@@ -1,6 +1,6 @@
 # Project state
 
-Current focus: S004.
+Current focus: S014.
 
 ## Comparison baseline
 
@@ -11,7 +11,7 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S001 | The game loads from the player's files and reaches its first draw | verified | none | G001 | Warning screen, `tools/run_hidden.py --seconds 60` and `/frame` |
 | S002 | Title screen with correct colours | verified | S001 | G001 | `tools/run_hidden.py --seconds 90` and `/frame`: films, logo, prompt; judged by eye, not beside a console |
 | S003 | Peach's Castle opening, walking around | verified | S002 | G001 | New file, Y at the prologue question, then the control channel: walking, camera, coins; judged by eye. |
-| S004 | First battle | partial | S003 | G001 | Beacon Beach's first battle loads and Mario moves and team-jumps; not yet played to the end |
+| S004 | First battle | verified | S003 | G001 | Beacon Beach's first battle won through the control channel: aiming, technique, enemy turns, explosion, rewards, back to the map; judged by eye, without sound |
 | S005 | Sound | missing | S001 | G001 | |
 | S006 | Saves | partial | S001 | G001 | A new file is saved and listed at the next start; it loads into the ship, Beacon Beach and the battle there |
 | S007 | DLC | missing | S003 | G001 | |
