@@ -27,6 +27,10 @@ The ROG Ally plays it at 60 fps.
 Everything that is not about this title lives in a shared, permissively licensed runtime, so a second
 Switch game starts from it.
 
+## G005 — Kingdom Battle too
+
+Mario + Rabbids Kingdom Battle plays from the player's own files in the same project, with settings for frame rate and resolution.
+
 ## Constraints
 
 - No game file, key, extracted asset or raw decompiler output enters git or leaves the machine.
