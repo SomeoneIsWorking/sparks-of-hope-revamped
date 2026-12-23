@@ -25,4 +25,4 @@ Each one is shown with frames from the running product.
 
 ## Progress
 
-Milestones 1 and 2 are shown. Next is milestone 3.
+Milestones 1 to 3 are shown. Next is milestone 4.

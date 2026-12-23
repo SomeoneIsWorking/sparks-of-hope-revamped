@@ -16,4 +16,5 @@ re-harness; this file holds only this repository's facts.
 - `SPARKS_SHADER_FOLDER=<folder>` keeps every shader as SPIR-V, named by hash and stage; `/draws` lists one frame's
   draws with their shaders and textures, and `/texture?at=<address>` returns a texture's texels.
 - `tools/survey_modules.py` lists what the game's program imports.
-- Title screen to the opening: A four times.
+- Title screen to the opening: A, B through the unlock notices of a new save, A (game), A (file), then Y keeps the prologue at
+  Peach's Castle; A skips it to the ship. Loading the prologue takes about 80 s. A saved file: A four times.
