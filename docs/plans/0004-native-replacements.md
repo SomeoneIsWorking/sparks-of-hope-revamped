@@ -25,4 +25,13 @@ translated functions where that pays.
 - The port's own largest cost went first: textures were compared on every picture though none had changed. On the ROG Ally, alone:
   standing on Beacon Beach 145 to 133 million cycles a picture, walking there 52.7 and 53.9 to 54.1 and 56.2 pictures a second.
 - No translated function costs more than 1.8% of a walk on Beacon Beach; the first 26 together cost 15%.
+- First tour, on the ROG Ally, alone, pictures a second in the scene right after loading: autumn, desert, observatory and the final
+  boss's world 60; the winter world 49; the spring world 38 to 54 while it still loads. Everywhere but there a conversation or story
+  scene was on screen, so walking is not measured; walking in the final boss's world is 57.
+- The first battle with four large enemies in it: 60. Twelve enemies sharing its four places crashed the game, so
+  `scene_save.py` wants a place for each.
+- `tools/read_timeline.py --chain` shows what the pictures waited for, one after another: only that path is worth replacing.
+- The winter world, 48 to 55, settled spring world 60. In winter the four workers' own code is most of the path, no function above 0.4 ms
+  of a picture of 20.7; 4 ms of it a ready worker waits for its core, 2.8 of them behind the drawing thread (#16) on core 2.
+- Letting threads take any idle core was tried: 54.7 and 50.0 without, 55.2 and 53.7 with, and more processor time. Not proven, not landed.
 - Nothing replaced yet.

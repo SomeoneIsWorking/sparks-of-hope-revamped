@@ -18,7 +18,7 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S008 | 60 fps | partial | S003 | G002 | Plan 0002: 60 at the title, the castle and the first battle, walking and films at their speed; the Fedora PC and sound at 60 are not checked |
 | S009 | Higher resolution and wide screen | missing | S003 | G002 | |
 | S010 | Xbox prompts on an Xbox pad | missing | S002 | G001 | |
-| S011 | The port's options in the game's own menus | missing | S002 | G001 | |
+| S011 | The port's options in the game's own menus | missing | S002 | G001 | Plan 0005 |
 | S012 | 60 fps on the ROG Ally | partial | S008 | G003 | Plan 0002: castle, first battle and standing on Beacon Beach; walking there is 55 to 58 |
 | S014 | A window, a controller and the keyboard | partial | S002 | G001 | Fedora, headless Gamescope: window, F11, closing, menus and walking with the keyboard; `bootstrap.py --built` and the desktop entry start it and it closes cleanly; a controller is not tried yet |
 | S013 | The Switch runtime is a separate shared repository | verified | none | G004 | `external/switchport` |

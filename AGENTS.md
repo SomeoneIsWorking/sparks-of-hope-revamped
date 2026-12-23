@@ -11,6 +11,8 @@ re-harness; this file holds only this repository's facts.
 - Build: `cmake --build build/agent`, configured with `-DSWITCHPORT_DIR=<shared/switchport>` for work on both at once.
 - The player's build is `build/player`, made from the pinned submodules by `tools/player_build.py` (through the build
   queue). The entry "Sparks of Hope (test)" starts it with `bootstrap.py --built`: rebuild it after each landed change.
+- `tools/install.py ally-player --games <folder> --keys <folder>` puts `build/player` on the Ally (`~/Games/sparks-of-hope`) and in its openSU.
+  Fedora's openSU starts the menu entry above, so it follows `build/player` by itself. Reinstall after each landed change.
 - The player's saves are in `~/.config/sparks-of-hope-revamped/saves`. No tool run touches them: `run_hidden.py` keeps its own,
   and a test of the player's start sets `XDG_CONFIG_HOME` and `XDG_STATE_HOME`. A player's run takes any free control
   port and logs it.

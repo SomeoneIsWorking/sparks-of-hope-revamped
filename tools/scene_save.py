@@ -48,6 +48,9 @@ def change(save: dict, arguments: argparse.Namespace) -> None:
             {"myCharacterUID": character.upper(), "mySpawnPointUID": place.upper()}
             for character, _, place in (each.partition("@") for each in arguments.enemies)
         ]
+        places = [each["mySpawnPointUID"] for each in team]
+        if len(set(places)) < len(places):
+            raise SystemExit("each enemy needs a place of its own: the game crashed with shared ones")
 
 
 def main() -> None:
