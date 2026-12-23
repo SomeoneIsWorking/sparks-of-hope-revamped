@@ -26,7 +26,11 @@ private:
     bool operator==(const Shown &) const = default;
   };
 
-  void redraw(std::span<std::uint8_t> texels, std::uint32_t width) const;
+  void add(std::uint32_t size,
+           std::uint64_t content,
+           void (ButtonPictures::*redraw)(std::span<std::uint8_t>, std::uint32_t) const);
+  void redraw_buttons(std::span<std::uint8_t> texels, std::uint32_t width) const;
+  void redraw_sections(std::span<std::uint8_t> texels, std::uint32_t width) const;
 
   switchport::nvn::RedrawnPictures &pictures_;
   std::atomic<Shown> shown_{Shown{.xbox = false, .bottom_is_a = false}};

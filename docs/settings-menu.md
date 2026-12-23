@@ -21,7 +21,8 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
 - **A press to either side.** The script has one node for less and one for more, both choosing by identity. For these the port
   changes its own option there and sends the script on to the sound of a change. The two nodes are told
   apart by where they send the experience setting.
-- **Reset** (Y) sets back the game's own settings, not the port's.
+- **Reset** (Y, then confirm) leads through one node of the script with an output for each section. The port sets back its own
+  settings of that section there.
 - **Threads.** The game's threads only set the option. The main loop sees the change, applies it and writes the file.
 
 The file is `options.cfg` beside the folder of the saves, so a run by tools has its own. An option's name

@@ -64,6 +64,16 @@ inline constexpr std::uint32_t kFirstOutput = 3;
 inline constexpr std::size_t kExperienceOutput = 4;
 inline constexpr std::int16_t kExperienceLess = 244;
 inline constexpr std::int16_t kExperienceMore = 119;
+/// Where the script's node for a confirmed reset sends each section.
+struct Reset {
+  std::uint64_t output;
+  std::int16_t node;
+  SettingsMenu::Section section;
+};
+inline constexpr std::array kResets{
+    Reset{.output = 4, .node = 146, .section = SettingsMenu::Section::Controls},
+    Reset{.output = 8, .node = 149, .section = SettingsMenu::Section::Interface},
+};
 /// The script's node that plays the sound of a changed setting, and its input for a change.
 inline constexpr std::int16_t kSoundNode = 545;
 inline constexpr std::int16_t kSoundInput = 22;
@@ -254,6 +264,7 @@ void SettingsMenu::pick_value(switchport::cpu::Core &core) const {
 }
 
 void SettingsMenu::press(switchport::cpu::Core &core) {
+  reset(core);
   const Entry *entry = entry_at(static_cast<std::uint32_t>(core.x(22)) - kFirstOutput);
   const std::uint64_t experience = read<std::uint64_t>(core.x(19) + kPins + kExperienceOutput * sizeof(std::uint64_t));
   if (entry == nullptr || experience == 0) {
@@ -269,6 +280,18 @@ void SettingsMenu::press(switchport::cpu::Core &core) {
   }
   entry->choose(target == kExperienceLess ? chosen - 1 : chosen + 1);
   core.set_x(20, reinterpret_cast<std::uint64_t>(&changed_));
+}
+
+void SettingsMenu::reset(const switchport::cpu::Core &core) const {
+  const auto known = std::ranges::find(kResets, core.x(22), &Reset::output);
+  if (known == kResets.end() || read<std::int16_t>(data_of(core.x(20))) != known->node) {
+    return;
+  }
+  for (const Entry &entry : entries_) {
+    if (entry.section == known->section) {
+      entry.reset();
+    }
+  }
 }
 
 } // namespace sparks

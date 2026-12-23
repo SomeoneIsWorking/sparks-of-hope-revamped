@@ -12,13 +12,16 @@ namespace sparks {
 /// One choice of the player. The game's threads read and set it, the main thread keeps it.
 template <typename Value> class Option {
 public:
-  Option(const char *name, Value first) : kept_(name, first), chosen_(first) {}
+  Option(const char *name, Value first) : kept_(name, first), first_(first), chosen_(first) {}
 
   [[nodiscard]] Value get() const {
     return chosen_;
   }
   void set(Value value) {
     chosen_ = value;
+  }
+  void reset() {
+    chosen_ = first_;
   }
 
 private:
@@ -42,6 +45,7 @@ private:
   }
 
   lucent::cvar::Var<Value> kept_;
+  Value first_;
   std::atomic<Value> chosen_;
 };
 

@@ -18,7 +18,8 @@ SettingsMenu::Entry entry(SettingsMenu::Section section,
                           std::string title,
                           Option<Value> &option,
                           const std::vector<ValueChoice<Value>> &choices) {
-  SettingsMenu::Entry made{.section = section, .title = std::move(title), .choices = {}, .chosen = {}, .choose = {}};
+  SettingsMenu::Entry made{
+      .section = section, .title = std::move(title), .choices = {}, .chosen = {}, .choose = {}, .reset = {}};
   std::vector<Value> values;
   for (const ValueChoice<Value> &choice : choices) {
     made.choices.push_back(choice.shown);
@@ -30,6 +31,9 @@ SettingsMenu::Entry entry(SettingsMenu::Section section,
   };
   made.choose = [&option, values](std::size_t choice) {
     option.set(values.at(choice));
+  };
+  made.reset = [&option] {
+    option.reset();
   };
   return made;
 }

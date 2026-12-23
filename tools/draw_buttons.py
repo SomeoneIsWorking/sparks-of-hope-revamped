@@ -1,6 +1,6 @@
-"""Draws the shared Xbox button pictures as coverage masks for the program: <out>.h and <out>.cpp.
+"""Draws the shared pictures of an Xbox controller and its buttons for the program: <out>.h and <out>.cpp.
 
-Each glyph is 128x128, the size of a cell of the game's sheet, one byte for each pixel.
+Each is a square of RGBA pixels, as large as its cell on the game's sheets.
 """
 
 import argparse
@@ -16,16 +16,24 @@ sys.path.insert(0, str(ROOT / "external/port-assets"))
 
 import port_assets  # noqa: E402
 
-SET = "gamepad-flat"
-SIZE = 128
+BUTTONS = "gamepad-xbox360"
+BUTTON_SIZE = 128
+DEVICES = "devices"
+DEVICE_SIZE = 100
+PICTURES = [
+    *((BUTTONS, name, BUTTON_SIZE) for name in (
+        "face_a", "face_b", "face_x", "face_y", "lb", "rb", "lt", "rt", "view", "menu", "dpad", "dpad_left", "dpad_right",
+        "dpad_up", "dpad_down", "dpad_horizontal", "dpad_vertical")),
+    *((DEVICES, name, DEVICE_SIZE) for name in ("gamepad_flat", "gamepad_picture")),
+]
 
 
-def mask(path: pathlib.Path) -> bytes:
-    png = bytes(resvg_py.svg_to_bytes(svg_path=str(path), width=SIZE, height=SIZE))
+def draw(path: pathlib.Path, size: int) -> bytes:
+    png = bytes(resvg_py.svg_to_bytes(svg_path=str(path), width=size, height=size))
     picture = Image.open(io.BytesIO(png)).convert("RGBA")
-    if picture.size != (SIZE, SIZE):
+    if picture.size != (size, size):
         raise SystemExit(f"{path} was drawn as {picture.size}")
-    return picture.getchannel("A").tobytes()
+    return picture.tobytes()
 
 
 def constant(name: str) -> str:
@@ -36,19 +44,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("out", type=pathlib.Path, help="path of the two files without their endings")
     out = parser.parse_args().out
-    names = port_assets.names(SET)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".h").write_text(
-        "#pragma once\n\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\n"
+        "#pragma once\n\n#include <array>\n#include <cstdint>\n\n"
         "/// Made by tools/draw_buttons.py.\nnamespace sparks::button_glyphs {\n\n"
-        f"inline constexpr std::size_t kSize = {SIZE};\nusing Mask = std::array<std::uint8_t, kSize * kSize>;\n"
-        + "".join(f"extern const Mask {constant(name)};\n" for name in names)
+        "/// Pixels with red in the lowest byte and alpha in the highest.\n"
+        + "".join(f"extern const std::array<std::uint32_t, {size * size}> {constant(name)};\n" for _, name, size in PICTURES)
         + "\n} // namespace sparks::button_glyphs\n")
     with out.with_suffix(".cpp").open("w") as source:
         source.write(f'#include "{out.name}.h"\n\nnamespace sparks::button_glyphs {{\n')
-        for name in names:
-            pixels = ",".join(map(str, mask(port_assets.path(SET, name))))
-            source.write(f"\nconst Mask {constant(name)}{{{pixels}}};\n")
+        for assets, name, size in PICTURES:
+            pixels = ",".join(map(str, memoryview(draw(port_assets.path(assets, name), size)).cast("I")))
+            source.write(f"\nconst std::array<std::uint32_t, {size * size}> {constant(name)}{{{pixels}}};\n")
         source.write("\n} // namespace sparks::button_glyphs\n")
 
 

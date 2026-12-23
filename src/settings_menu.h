@@ -26,13 +26,14 @@ public:
     std::string description;
   };
 
-  /// One card of the screen. Both functions run on the game's threads.
+  /// One card of the screen. The functions run on the game's threads.
   struct Entry {
     Section section = Section::Interface;
     std::string title;
     std::vector<Choice> choices;
     std::function<std::size_t()> chosen;
     std::function<void(std::size_t)> choose;
+    std::function<void()> reset;
   };
 
   /// Throws `std::invalid_argument` for more entries than the game has identities left.
@@ -64,6 +65,8 @@ private:
   [[nodiscard]] const Entry *entry_at(std::uint32_t place) const;
   void pick_value(switchport::cpu::Core &core) const;
   void press(switchport::cpu::Core &core);
+  /// Sets back a section of the port when the game does so with its own.
+  void reset(const switchport::cpu::Core &core) const;
 
   std::vector<Entry> entries_;
   Wires changed_;
