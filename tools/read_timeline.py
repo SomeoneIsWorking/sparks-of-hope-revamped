@@ -23,7 +23,7 @@ TRACKS = ("core 0", "core 1", "core 2", "core 3", "renderer", "graphics")
 STOPPED = ("preempted", "sleep", "objects", "mutex", "condition", "address", "host")
 TIMED = ("condition", "address")
 
-Span = collections.namedtuple("Span", "track id reason ready begin end woken_by")
+Span = collections.namedtuple("Span", "track id reason ready begin end woken_by", defaults=[0])
 Step = collections.namedtuple("Step", "thread what core begin end")
 
 

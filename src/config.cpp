@@ -68,11 +68,11 @@ Config read_config() {
   config.game.packages = find_packages(required_folder("GAME_FOLDER", "the game's XCI and NSP files"));
   config.game.key_folder = required_folder("KEY_FOLDER", "prod.keys");
   config.game.save_folder = find_save_folder();
+  config.options_file = config.game.save_folder.parent_path() / "options.cfg";
   if (const std::string &language = lucent::config::text("LANGUAGE"); !language.empty()) {
     config.game.language = language;
   }
   config.game.hidden = is_hidden_run();
-  config.fullscreen = lucent::config::number("FULLSCREEN", 0) != 0;
   config.game.shader_folder = lucent::config::text("SHADER_FOLDER");
   for (const auto place : std::views::split(lucent::config::text("WATCH"), ',')) {
     if (!place.empty()) {
@@ -80,10 +80,6 @@ Config read_config() {
     }
   }
   config.control_port = static_cast<std::uint16_t>(lucent::config::number("CONTROL_PORT", 0));
-  config.frame_limit = static_cast<float>(lucent::config::number("FRAME_LIMIT", 60));
-  if (config.frame_limit < 30) {
-    throw std::runtime_error("SPARKS_FRAME_LIMIT is at least 30");
-  }
   config.game.cores = static_cast<std::uint32_t>(lucent::config::number("WORKERS", kMostWorkers));
   if (config.game.cores < kConsoleWorkers || config.game.cores > kMostWorkers) {
     throw std::runtime_error("SPARKS_WORKERS is 3 or 4");

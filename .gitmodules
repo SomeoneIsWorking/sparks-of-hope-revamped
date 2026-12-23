@@ -7,3 +7,6 @@
 [submodule "external/symbol-constants"]
 	path = external/symbol-constants
 	url = https://github.com/SomeoneIsWorking/symbol-constants.git
+[submodule "external/port-assets"]
+	path = external/port-assets
+	url = https://github.com/SomeoneIsWorking/port-assets.git

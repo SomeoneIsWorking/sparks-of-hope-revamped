@@ -1,0 +1,51 @@
+#include "player_options.h"
+
+#include <lucent/log.h>
+
+#include <stdexcept>
+#include <utility>
+
+namespace sparks {
+
+namespace {
+
+inline constexpr long kLeastFrameRate = 30;
+
+} // namespace
+
+PlayerOptions::PlayerOptions(std::filesystem::path file) : file_(std::move(file)) {
+  for_each([](auto &option) {
+    lucent::cvar::register_var(option.kept_);
+  });
+  if (std::filesystem::exists(file_)) {
+    lucent::cvar::load_file(file_.string().c_str());
+  }
+  for_each([](auto &option) {
+    option.take_kept();
+  });
+  if (frame_rate.get() < kLeastFrameRate) {
+    throw std::runtime_error("the frame rate (SPARKS_FRAME_LIMIT) is at least 30");
+  }
+  if (picture_lines.get() < kLeastLines || picture_lines.get() > kMostLines) {
+    throw std::runtime_error("the lines of a picture (SPARKS_PICTURE_LINES) are 720 to 2160");
+  }
+}
+
+PlayerOptions::~PlayerOptions() {
+  for_each([](auto &option) {
+    lucent::cvar::unregister_var(option.kept_);
+  });
+}
+
+bool PlayerOptions::update() {
+  bool changed = false;
+  for_each([&changed](auto &option) {
+    changed = option.keep() || changed;
+  });
+  if (changed && !lucent::cvar::save_file(file_.string().c_str())) {
+    lucent::warn("options", "the player's options cannot be kept in {}", file_.string());
+  }
+  return changed;
+}
+
+} // namespace sparks

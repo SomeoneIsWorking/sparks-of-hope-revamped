@@ -1,6 +1,6 @@
 # Project state
 
-Current focus: S008.
+Current focus: S011.
 
 ## Comparison baseline
 
@@ -16,9 +16,9 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S006 | Saves | partial | S001 | G001 | A new file is saved and listed at the next start; it loads into the ship, Beacon Beach and the battle there |
 | S007 | DLC | missing | S003 | G001 | |
 | S008 | 60 fps | partial | S003 | G002 | Plan 0002: 60 at the title, the castle and the first battle, walking and films at their speed; the Fedora PC and sound at 60 are not checked |
-| S009 | Higher resolution and wide screen | missing | S003 | G002 | |
-| S010 | Xbox prompts on an Xbox pad | missing | S002 | G001 | |
-| S011 | The port's options in the game's own menus | missing | S002 | G001 | Plan 0005 |
+| S009 | Higher resolution and wide screen | partial | S003 | G002 | 720p to 4K from the menu, used from the next start: the menu and ship seen at 1440p and 4K, no level played there; no wide screen (`docs/picture-size.md`) |
+| S010 | Xbox prompts on an Xbox pad | partial | S002 | G001 | The menu shows Xbox or Switch pictures and changes at once (`docs/button-pictures.md`); choosing them by the pad is not tried with one |
+| S011 | The port's options in the game's own menus | partial | S002 | G001 | Plan 0005: full screen, frame rate, resolution, button pictures and confirm button change and are kept over a restart; choosing the game files again is missing |
 | S016 | Kingdom Battle runs in the same port, with frame rate and resolution settings | missing | S013 | G005 | Plan 0007 |
 | S012 | 60 fps on the ROG Ally | partial | S008 | G003 | Plan 0002: castle, first battle and standing on Beacon Beach; walking there is 55 to 58 |
 | S014 | A window, a controller and the keyboard | partial | S002 | G001 | Fedora, headless Gamescope: window, F11, closing, menus and walking with the keyboard; `bootstrap.py --built` and the desktop entry start it and it closes cleanly; a controller is not tried yet |

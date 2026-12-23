@@ -1,0 +1,86 @@
+#pragma once
+
+#include "picture_size.h"
+
+#include <lucent/cvar.hpp>
+
+#include <atomic>
+#include <filesystem>
+
+namespace sparks {
+
+/// One choice of the player. The game's threads read and set it, the main thread keeps it.
+template <typename Value> class Option {
+public:
+  Option(const char *name, Value first) : kept_(name, first), chosen_(first) {}
+
+  [[nodiscard]] Value get() const {
+    return chosen_;
+  }
+  void set(Value value) {
+    chosen_ = value;
+  }
+
+private:
+  friend class PlayerOptions;
+
+  void take_kept() {
+    chosen_ = kept_.get();
+  }
+  /// True if the choice changed since the last call.
+  bool keep() {
+    const Value value = chosen_;
+    if (kept_.get() == value) {
+      return false;
+    }
+    kept_.set(value);
+    if (kept_.get() != value) {
+      // The environment asked for something else, and the player's choice comes after it.
+      kept_.set(value, lucent::cvar::Layer::Runtime);
+    }
+    return true;
+  }
+
+  lucent::cvar::Var<Value> kept_;
+  std::atomic<Value> chosen_;
+};
+
+/// Which pictures the game shows for buttons.
+enum class ButtonStyle : std::uint8_t { Automatic, Xbox, Switch };
+
+/// What the player chose for the port itself, kept in a file of its own. See docs/settings-menu.md.
+class PlayerOptions {
+public:
+  /// Reads the file, then what the environment overrides for this run. Throws `std::runtime_error` on a value that
+  /// cannot be.
+  explicit PlayerOptions(std::filesystem::path file);
+  ~PlayerOptions();
+  PlayerOptions(const PlayerOptions &) = delete;
+  PlayerOptions &operator=(const PlayerOptions &) = delete;
+
+  Option<bool> full_screen{"fullscreen", false};
+  /// The most pictures a second.
+  Option<long> frame_rate{"frame.limit", 60};
+  /// The height of the pictures the game draws, from its next start on.
+  Option<long> picture_lines{"picture.lines", kConsoleLines};
+  /// A `ButtonStyle`.
+  Option<long> button_style{"button.style", static_cast<long>(ButtonStyle::Automatic)};
+  /// The bottom button of the four confirms, not the right one.
+  Option<bool> bottom_confirms{"button.bottom_confirms", false};
+
+  /// Keeps what changed since the last call; true if anything did. For the main thread.
+  [[nodiscard]] bool update();
+
+private:
+  template <typename Do> void for_each(Do &&action) {
+    action(full_screen);
+    action(frame_rate);
+    action(picture_lines);
+    action(button_style);
+    action(bottom_confirms);
+  }
+
+  std::filesystem::path file_;
+};
+
+} // namespace sparks

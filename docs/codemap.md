@@ -8,16 +8,25 @@
 | `src/film_player.*` | A repair of the game's film player, `docs/film-player.md` |
 | `src/collector_threads.*` | A repair of how two threads of the game start, `docs/collector-threads.md` |
 | `src/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
-| `src/config.*` | The only reader of the environment |
+| `src/config.*` | What a run is told by the environment |
+| `src/player_options.*` | What the player chose for the port, kept in a file, `docs/settings-menu.md` |
+| `src/menu_entries.*` | Which of the player's options the menu shows, in which words |
+| `src/picture_size.*` | The size of the game's pictures, `docs/picture-size.md` |
+| `src/button_pictures.*` | Xbox or Switch pictures of buttons, `docs/button-pictures.md` |
+| `src/settings_menu.*` | The port's settings in the game's own menu, `docs/settings-menu.md` |
+| `src/game_text.*` | The port's words in the game, `docs/game-text.md` |
+| `src/data_pages.*` | Changes to the game's data as it is unpacked, `docs/data-pages.md` |
 | `src/control_channel.*` | The loopback port tools use |
 | `src/scripted_controller.*` | Player one's controller as tools hold it, otherwise the player's own |
 | `run.sh`, `bootstrap.py` | The player's start: build, log, window |
 | `tools/player_build.py` | Building `build/player` from the pinned submodules |
+| `tools/draw_buttons.py` | The pictures of buttons as masks, during the build |
 | `tools/settings.py` | Reading `.env` for the tools |
 | `tools/install_shortcut.py` | This machine's menu and desktop entry |
 | `tools/run_hidden.py` | One hidden run with its log |
 | `tools/read_timeline.py` | Where the time of a picture goes in a running game |
 | `tools/survey_modules.py` | What the game's modules import and export |
 | `external/decomp` | What is known of the game's program: symbol map and notes |
+| `external/port-assets` | Shared art, here the pictures of buttons |
 | `external/symbol-constants` | Makes `main_symbols.hpp` from the decomp's symbol map during the build |
 | `external/switchport` | The Switch runtime; its own codemap says where things are |

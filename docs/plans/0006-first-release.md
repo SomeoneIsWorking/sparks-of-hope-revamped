@@ -1,7 +1,7 @@
 ---
 id: 0006
 title: First public release, 0.1.0
-status: planned
+status: in-progress
 created: 2026-12-23
 ---
 
@@ -22,4 +22,5 @@ RecompLauncher. Both need a public repository with a release.
 
 ## Progress
 
+- Part 1 but for choosing the files again, and part 2 but for a try with a real pad.
 - Installed copies on Fedora and the ROG Ally, both in openSU; the Ally's by `tools/install.py`.

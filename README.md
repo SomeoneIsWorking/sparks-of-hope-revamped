@@ -4,7 +4,7 @@ A PC port of Mario + Rabbids Sparks of Hope for Nintendo Switch. It runs the ori
 game files, with the console's system and graphics driver replaced by native ones ([switchport](https://github.com/SomeoneIsWorking/switchport)).
 
 Early work: the opening at Peach's Castle, the flight to Beacon Beach and the first battle there have been played
-through, at 30 frames a second. Nothing after that has been tried. [docs/project-state.md](docs/project-state.md) has the exact state.
+through, at 60 frames a second. Of what follows only single places and battles have been looked at. [docs/project-state.md](docs/project-state.md) has the exact state.
 
 ## Starting it
 
@@ -24,7 +24,10 @@ Saves are kept in `~/.config/sparks-of-hope-revamped/saves`, the last run's log 
 
 ## Controls
 
-A controller works by its button names: A is A, B is B, Start is Plus and Back is Minus. The keyboard:
+A controller works by the place of its buttons, as on the Switch: on an Xbox controller B confirms and A goes back, Menu is
+Plus and View is Minus. The game shows Xbox pictures for them. Settings, Controls can make the bottom button confirm and
+show Switch pictures instead. Settings, Interface has full screen, 30 or 60 frames a second and the resolution, from 720p
+to 4K. The keyboard:
 
 | Keys | Button | Keys | Button |
 |---|---|---|---|

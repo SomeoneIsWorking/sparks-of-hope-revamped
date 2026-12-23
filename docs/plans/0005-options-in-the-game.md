@@ -14,12 +14,13 @@ menus, and have them before its first release (plan 0006).
   mouse. No overlay. If the menu cannot take entries, the reason is read out of its code and another place is proposed first.
 - Only settings that do something, in plain words: window or full screen, frame rate, button pictures (automatic, Xbox, Switch),
   which button confirms, volume if the game has none, choosing the game files again. Resolution (S009) if it proves modest.
-- They act at once and are kept across restarts, with one owner in `src/config.*`. Maintainer switches stay out.
+- They act at once and are kept across restarts, with one owner in `src/player_options.*`. Maintainer switches stay out.
 
 ## Progress
 
-- The settings screen is made from a readable list in the game's data, each entry with its title, choices and descriptions, and every
-  button picture is in one texture (`external/decomp/docs/notes/settings-menu.md`). So the port can hand the game a longer list, made
-  at run time from the player's own file. The game has its own volumes; the port adds none.
-- Next: whether the program accepts entries it does not know, and where it keeps their values.
-- Today a window or full screen (F11) and the frame limit exist, as start-up switches only.
+- Done, seen in hidden runs on Fedora and the ROG Ally: under Interface full screen, frame rate and resolution, under Controls the
+  pictures of buttons and the confirm button. They change, play the sound of a change and are kept over a restart
+  (`docs/settings-menu.md`). The game has its own volumes; the port adds none.
+- Left: choosing the game files again, together with the setup screen of plan 0006. One identity is free for it.
+- Left to look at: full screen in a real window, the screen reached from the pause menu, a mouse.
+- The keys of the keyboard have no pictures; the keyboard sees Xbox ones.
