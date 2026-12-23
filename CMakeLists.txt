@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(sparks_of_hope LANGUAGES C CXX)
+project(sparks_of_hope VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,9 +9,27 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(SWITCHPORT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/switchport" CACHE PATH "switchport checkout")
 add_subdirectory("${SWITCHPORT_DIR}" switchport)
 
-add_executable(sparks-of-hope src/main.cpp src/button_pictures.cpp src/collector_threads.cpp src/config.cpp src/data_pages.cpp src/game_text.cpp src/picture_size.cpp src/menu_entries.cpp src/player_options.cpp src/settings_menu.cpp src/control_channel.cpp src/engine_workers.cpp src/film_player.cpp src/file_judge.cpp src/game_files.cpp src/setup_screen.cpp src/frame_limit.cpp src/known_build.cpp src/scripted_controller.cpp)
+add_executable(sparks-of-hope src/main.cpp src/button_pictures.cpp src/collector_threads.cpp src/config.cpp src/data_pages.cpp src/game_text.cpp src/picture_size.cpp src/menu_entries.cpp src/player_options.cpp src/settings_menu.cpp src/control_channel.cpp src/engine_workers.cpp src/film_player.cpp src/battle_groups.cpp src/file_judge.cpp src/game_files.cpp src/setup_screen.cpp src/frame_limit.cpp src/known_build.cpp src/updates.cpp src/script_nodes.cpp src/scripted_controller.cpp)
 target_compile_options(sparks-of-hope PRIVATE -Wall -Wextra -Wpedantic -Werror)
 target_link_libraries(sparks-of-hope PRIVATE switchport::switchport)
+
+set(SELF_UPDATE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/self-update" CACHE PATH "self-update checkout")
+add_subdirectory("${SELF_UPDATE_DIR}" self-update EXCLUDE_FROM_ALL)
+target_link_libraries(sparks-of-hope PRIVATE self_update::self_update)
+option(SPARKS_RELEASE_BUILD "A package of the project's releases, which may replace itself" OFF)
+set(SPARKS_TEST_VERSION "" CACHE STRING "For the check of an update: the version this build says it is")
+set(SPARKS_TEST_KEY "" CACHE STRING "For the check of an update: the only key whose signature this build takes")
+# The working key and the spare one.
+set(update_keys "RWS9IahuJdQqEJiAVfZfeBJ288p/2Kl+WLvYAkmyciH7UmO0+1jgGh+k\", \"RWRUMmTkVqeU/RO1kexGEzp9Y6kOMaMnF3NPM4CuSrw4d+wXVCQYAXEk")
+if(SPARKS_TEST_KEY)
+  set(update_keys "${SPARKS_TEST_KEY}")
+endif()
+set(update_version "${PROJECT_VERSION}")
+if(SPARKS_TEST_VERSION)
+  set(update_version "${SPARKS_TEST_VERSION}")
+endif()
+set_source_files_properties(src/updates.cpp PROPERTIES COMPILE_DEFINITIONS
+  "SPARKS_VERSION=\"${update_version}\";SPARKS_UPDATE_KEYS=\"${update_keys}\";$<$<BOOL:${SPARKS_RELEASE_BUILD}>:SPARKS_RELEASE_BUILD>")
 
 set(SETUP_UI_RMLUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/RmlUi" CACHE PATH "RmlUi checkout")
 add_subdirectory(external/setup-ui EXCLUDE_FROM_ALL)

@@ -1,3 +1,4 @@
+#include "battle_groups.h"
 #include "button_pictures.h"
 #include "collector_threads.h"
 #include "config.h"
@@ -14,6 +15,7 @@
 #include "scripted_controller.h"
 #include "settings_menu.h"
 #include "setup_screen.h"
+#include "updates.h"
 
 #include "switchport/host/window.h"
 #include "switchport/input/controllers.h"
@@ -40,6 +42,8 @@ constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope from yo
                                    "  --keys=<file>    prod.keys of your Switch\n"
                                    "  --choose-files   ask for the three again\n\n"
                                    "Without the three a window asks for them the first time.\n";
+/// After this many pictures the game runs, so this version works.
+constexpr std::uint64_t kWorkingPictures = 50;
 /// How often the player's input is read.
 constexpr std::chrono::milliseconds kInputPeriod{4};
 
@@ -116,8 +120,16 @@ int run(sparks::Config config) {
   sparks::set_engine_workers(game, config.game.cores);
   sparks::set_picture_size(game, options.picture_lines.get());
   sparks::repair_film_player(game);
+  sparks::repair_battle_groups(game);
   sparks::repair_collector_threads(game);
-  sparks::SettingsMenu menu(game, sparks::menu_entries(options));
+  std::optional<sparks::Updates> updates;
+  if (!self_update::started_by_launcher()) {
+    updates.emplace(config.data_folder, config.release_server);
+    if (options.look_for_updates.get()) {
+      updates->look_quietly();
+    }
+  }
+  sparks::SettingsMenu menu(game, sparks::menu_entries(options, updates ? &*updates : nullptr));
   const sparks::DataPages pages(game, menu.list_rules());
   const sparks::GameText words(game, menu.texts());
   sparks::FrameLimit limit(game);
@@ -127,8 +139,11 @@ int run(sparks::Config config) {
   lucent::info("sparks", "Sparks of Hope {}", game.version());
   game.start();
   while (!game.process().wait(kInputPeriod)) {
-    if (window && !window->update()) {
+    if ((window && !window->update()) || (updates && updates->wants_restart())) {
       break;
+    }
+    if (game.graphics().presented() >= kWorkingPictures) {
+      self_update::confirm_started();
     }
     if (options.update()) {
       apply(options, limit, window ? &*window : nullptr);
@@ -151,12 +166,15 @@ int run(sparks::Config config) {
 
 int main(int count, char **arguments) {
   try {
+    if (const std::optional<int> ended = sparks::begin_updates(count, arguments)) {
+      return *ended;
+    }
     sparks::Config config = sparks::read_config(std::span(arguments, static_cast<std::size_t>(count)).subspan(1));
     if (config.help) {
       std::cout << kHelp;
       return 0;
     }
-    return run(std::move(config));
+    return self_update::finish(run(std::move(config)));
   } catch (const std::exception &error) {
     lucent::error("sparks", "{}", error.what());
     if (!sparks::is_hidden_run()) {

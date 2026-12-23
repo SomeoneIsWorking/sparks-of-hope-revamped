@@ -30,7 +30,11 @@ GameText::GameText(switchport::Game &game, Texts texts) : texts_(std::move(texts
       return;
     }
     if (const auto text = texts_.find(identifier[1]); text != texts_.end()) {
-      core.set_x(1, reinterpret_cast<std::uint64_t>(text->second.c_str()));
+      std::string made = text->second();
+      const std::scoped_lock lock(mutex_);
+      std::string &last = last_[&core];
+      last = std::move(made);
+      core.set_x(1, reinterpret_cast<std::uint64_t>(last.c_str()));
     }
   });
   process.write_code(code,

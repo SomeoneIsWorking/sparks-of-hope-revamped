@@ -163,8 +163,9 @@ Config read_config(std::span<char *const> arguments) {
   config.big_picture = variable("RECOMPLAUNCHER_MODE") == "bigpicture";
   config.setup_trial = read_setup_trial();
   config.game.save_folder = find_save_folder();
-  config.options_file = config.game.save_folder.parent_path() / "options.cfg";
-  config.files_file = config.game.save_folder.parent_path() / "files.cfg";
+  config.data_folder = config.game.save_folder.parent_path();
+  config.options_file = config.data_folder / "options.cfg";
+  config.files_file = config.data_folder / "files.cfg";
   if (const std::string &language = lucent::config::text("LANGUAGE"); !language.empty()) {
     config.game.language = language;
   }
@@ -175,6 +176,7 @@ Config read_config(std::span<char *const> arguments) {
     }
   }
   config.control_port = static_cast<std::uint16_t>(lucent::config::number("CONTROL_PORT", 0));
+  config.release_server = lucent::config::text("RELEASE_SERVER");
   config.virtual_pad = lucent::config::flag("VIRTUAL_PAD");
   config.game.cores = static_cast<std::uint32_t>(lucent::config::number("WORKERS", kMostWorkers));
   if (config.game.cores < kConsoleWorkers || config.game.cores > kMostWorkers) {

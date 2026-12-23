@@ -76,6 +76,8 @@ public:
   Option<long> button_style{"button.style", static_cast<long>(ButtonStyle::Automatic)};
   /// The next start asks for the game's files again.
   Option<bool> choose_files{"files.choose", false};
+  /// The port asks for a newer version of itself once a day.
+  Option<bool> look_for_updates{"updates.look", true};
   /// The bottom button of the four confirms, not the right one.
   Option<bool> bottom_confirms{"button.bottom_confirms", false};
 
@@ -89,6 +91,7 @@ private:
     action(picture_lines);
     action(button_style);
     action(choose_files);
+    action(look_for_updates);
     action(bottom_confirms);
   }
 

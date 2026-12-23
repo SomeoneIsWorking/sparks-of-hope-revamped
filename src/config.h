@@ -9,6 +9,7 @@
 #include <filesystem>
 #include <optional>
 #include <span>
+#include <string>
 
 namespace sparks {
 
@@ -24,11 +25,15 @@ struct Config {
   bool help = false;
   /// RecompLauncher started the game from its full screen mode.
   bool big_picture = false;
+  /// Holds the saves, the options and the choice of files.
+  std::filesystem::path data_folder;
   /// The player's own choices, `PlayerOptions`.
   std::filesystem::path options_file;
   /// The player's choice of game files, `GameFiles`.
   std::filesystem::path files_file;
   std::uint16_t control_port = 0;
+  /// For tests: where new versions are looked for; empty for GitHub.
+  std::string release_server;
   /// For tests: a controller of SDL's that the control channel moves.
   bool virtual_pad = false;
   std::optional<SetupTrial> setup_trial;

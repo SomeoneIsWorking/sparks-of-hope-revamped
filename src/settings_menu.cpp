@@ -1,5 +1,6 @@
 #include "settings_menu.h"
 
+#include "guest_value.h"
 #include "known_build.h"
 
 #include "switchport/cpu/arm64_code.h"
@@ -32,15 +33,25 @@ inline constexpr std::array kPages{
     ListPage{.size = 19720, .place = 12385, .category = "mySettingMenuCategory Interface"},
 };
 inline constexpr std::string_view kEntries = "mySettingComponents";
-/// Notes for the game's makers, which take the space of the new entries. The rules of the language after the settings
-/// stay whole.
+/// Notes for the game's makers, which take the space of the new entries.
 inline constexpr std::string_view kNote = "contextComment = \\\"";
 inline constexpr std::string_view kNoteEnd = "\\\", ";
 inline constexpr std::string_view kWords = "text = \\\"";
 inline constexpr std::string_view kWordsEnd = "\\\"\"";
+/// The name of a text in a list, which nothing else mentions.
+inline constexpr std::string_view kListText = "\r\nvarmap ";
+inline constexpr std::string_view kListTextEnd = " \"contextComment";
 inline constexpr std::string_view kAfterSettings = "LanguageSyntaxRelatedSettings";
 
-/// Identities the game has and shows no entry for, with their places in its list.
+/// The file that lists the identities, and the last name in it.
+inline constexpr std::size_t kIdentityFileSize = 3202;
+inline constexpr std::string_view kLastIdentity = "SubtitleBackground\r\n";
+/// Help for the game's makers, which takes the space of the new names.
+inline constexpr std::string_view kHelp = " tooltip=\"";
+/// Where the names the port adds begin; the scripts know those before it.
+inline constexpr std::uint32_t kFirstAdded = 32;
+
+/// Identities without an entry of the game, with their places in its list.
 struct Identity {
   std::string_view name;
   std::uint32_t place;
@@ -52,6 +63,8 @@ inline constexpr std::array kIdentities{
     Identity{.name = "Vehicle", .place = 12},
     Identity{.name = "SpeakerSetup", .place = 24},
     Identity{.name = "MenuLanguage", .place = 25},
+    Identity{.name = "P1", .place = kFirstAdded},
+    Identity{.name = "P2", .place = kFirstAdded + 1},
 };
 
 /// The parts of an entry's words, in the second half of their identifiers.
@@ -59,26 +72,23 @@ inline constexpr std::uint64_t kTitle = 1;
 inline constexpr std::uint64_t kDescriptions = 0x10;
 inline constexpr std::uint64_t kNames = 0x20;
 
-/// Which inputs and outputs of the two nodes belong to the first identity.
-inline constexpr std::uint32_t kFirstInput = 2;
+/// Which output of a node belongs to the first identity.
 inline constexpr std::uint32_t kFirstOutput = 3;
-/// Where the script's node for a press to either side sends the experience setting.
+/// The output of the experience setting, which the node for a press to either side has wired. It leads to a check of
+/// the value: the one for a press to the left also has the output of a failed check wired.
 inline constexpr std::size_t kExperienceOutput = 4;
-inline constexpr std::int16_t kExperienceLess = 244;
-inline constexpr std::int16_t kExperienceMore = 119;
-/// Where the script's node for a confirmed reset sends each section.
-struct Reset {
-  std::uint64_t output;
-  std::int16_t node;
-  SettingsMenu::Section section;
-};
+inline constexpr std::size_t kCheckPassed = 2;
+inline constexpr std::size_t kCheckFailed = 3;
+/// How many pins the node has that plays the sound of a changed setting; there is one for each side.
+inline constexpr std::size_t kSoundPins = 26;
+/// The outputs of the sections that can be set back, which only the node for a confirmed reset has wired.
+inline constexpr std::array<std::size_t, 6> kResetOutputs{3, 4, 5, 6, 8, 9};
+inline constexpr std::size_t kUnusedResetOutput = 7;
+inline constexpr std::size_t kMostResetOutputs = 16;
 inline constexpr std::array kResets{
-    Reset{.output = 4, .node = 146, .section = SettingsMenu::Section::Controls},
-    Reset{.output = 8, .node = 149, .section = SettingsMenu::Section::Interface},
+    std::pair<std::size_t, SettingsMenu::Section>{4, SettingsMenu::Section::Controls},
+    std::pair<std::size_t, SettingsMenu::Section>{8, SettingsMenu::Section::Interface},
 };
-/// The script's node that plays the sound of a changed setting, and its input for a change.
-inline constexpr std::int16_t kSoundNode = 545;
-inline constexpr std::int16_t kSoundInput = 22;
 
 inline constexpr std::uint64_t kPins = 0x20;
 inline constexpr std::uint64_t kNodeType = 0x28;
@@ -88,15 +98,9 @@ inline constexpr std::uint16_t kInteger = 2;
 inline constexpr std::uint64_t kDataFlags = 0x1F;
 inline constexpr std::uint8_t kElsewhere = 0x10;
 
-template <typename Value> Value read(std::uint64_t address) {
-  Value value{};
-  std::memcpy(&value, reinterpret_cast<const void *>(address), sizeof(value)); // NOLINT(performance-no-int-to-ptr)
-  return value;
-}
-
 /// The data a pin points to, which may itself only name another place.
 std::uint64_t data_of(std::uint64_t pin) {
-  return (read<std::uint8_t>(pin + kDataFlags) & kElsewhere) != 0 ? read<std::uint64_t>(pin) : pin;
+  return (read_guest<std::uint8_t>(pin + kDataFlags) & kElsewhere) != 0 ? read_guest<std::uint64_t>(pin) : pin;
 }
 
 std::uint64_t text_of(std::size_t entry, std::uint64_t part) {
@@ -105,10 +109,89 @@ std::uint64_t text_of(std::size_t entry, std::uint64_t part) {
 
 std::string text_line(std::size_t entry, std::uint64_t part) {
   return std::format(
-      R"("contextComment = \"\", enabled = true, guid = #{:016X}{:016X}, lineVersion = 0, maxLength = 60, )"
-      R"(sectionId = 2005, text = \"\"")",
+      R"("contextComment = \"\", enabled = true, guid = #{:016X}{:016X}, lineVersion = 0, maxLength = 9, )"
+      R"(sectionId = 0, text = \"\"")",
       GameText::kPort,
       text_of(entry, part));
+}
+
+/// Adds the port's identities to the file that lists them.
+void add_identities(std::span<char> page) {
+  std::string text(page.data(), page.size());
+  const std::size_t last = text.find(kLastIdentity);
+  if (last == std::string::npos) {
+    return;
+  }
+  std::string added;
+  for (const Identity &identity : kIdentities) {
+    if (identity.place >= kFirstAdded) {
+      added += std::format("{}\r\n", identity.name);
+    }
+  }
+  text.insert(last + kLastIdentity.size(), added);
+  while (text.size() > page.size()) {
+    const std::size_t help = text.find(kHelp);
+    if (help == std::string::npos) {
+      lucent::warn("settings", "no room for the port's names in the game's list of settings");
+      return;
+    }
+    text.erase(help, text.find('"', help + kHelp.size()) + 1 - help);
+  }
+  text.resize(page.size(), '\n');
+  std::ranges::copy(text, page.begin());
+}
+
+/// Empties what stands between `before` and `after` from the start of a text to its place `end`, until the text fits.
+void leave_out(
+    std::string &text, std::size_t size, std::string_view before, std::string_view after, std::string_view end) {
+  for (std::size_t at = 0; text.size() > size;) {
+    at = text.find(before, at);
+    if (at >= (end.empty() ? std::string::npos : text.find(end))) {
+      return;
+    }
+    at += before.size();
+    text.erase(at, text.find(after, at) - at);
+  }
+}
+
+/// Gives the texts of the lists numbers for names.
+void number_texts(std::string &text) {
+  std::size_t number = 0;
+  for (std::size_t at = text.find(kListText); at != std::string::npos; at = text.find(kListText, at)) {
+    at += kListText.size();
+    text.replace(at, text.find(kListTextEnd, at) - at, std::format("t{}", number++));
+  }
+}
+
+/// Makes a text fit a page by leaving out what the game does not need of it.
+bool shorten(std::string &text, std::size_t size) {
+  leave_out(text, size, kNote, kNoteEnd, {});
+  // The words of the game's own cards, which the player's language has anyway.
+  leave_out(text, size, kWords, kWordsEnd, kAfterSettings);
+  if (text.size() > size) {
+    // The carriage returns have to stay: without them the game drops the whole list.
+    std::erase(text, '\t');
+  }
+  if (text.size() > size) {
+    number_texts(text);
+  }
+  return text.size() <= size;
+}
+
+/// A press to the right or the left of a card; whether it did anything.
+bool press_entry(const SettingsMenu::Entry &entry, bool more) {
+  if (entry.act) {
+    if (more) {
+      entry.act();
+    }
+    return more;
+  }
+  const std::size_t chosen = entry.chosen();
+  if (more ? chosen + 1 >= entry.choices.size() : chosen == 0) {
+    return false;
+  }
+  entry.choose(more ? chosen + 1 : chosen - 1);
+  return true;
 }
 
 } // namespace
@@ -117,9 +200,8 @@ SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Entry> entries) :
   if (entries_.size() > kIdentities.size()) {
     throw std::invalid_argument("the game's settings screen has no room for so many entries");
   }
-  changed_.first = {.node = kSoundNode, .input = kSoundInput};
   const std::uint64_t base = known_program(game).base;
-  identity_type_ = base + symbols::main::setting_identity_type_methods;
+  identities_ = base + symbols::main::setting_identity_type_methods;
   switchport::kernel::Process &process = game.process();
 
   const std::uint64_t pick = base + symbols::main::script_enum_select_pick;
@@ -131,45 +213,67 @@ SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Entry> entries) :
   });
   process.write_code(code,
                      std::array{
-                         0xB9000BE8U, // str w8, [sp, #8]
+                         0xB9000BE0U, // str w0, [sp, #8]
+                         0xF9401689U, // ldr x9, [x20, #0x28]
+                         0xF9400129U, // ldr x9, [x9]
+                         arm64::page_of(10, code, identities_),
+                         arm64::add_offset_of(10, identities_),
+                         0xEB0A013FU, // cmp x9, x10
+                         0x54000221U, // b.ne other
+                         0x7100801FU, // cmp w0, #kFirstAdded
+                         0x52800389U, // mov w9, #28, the input of an identity the script knows
+                         0x1A882128U, // csel w8, w9, w8, hs
                          0x8B284E68U, // add x8, x19, w8, uxtw #3
                          0xF9401101U, // ldr x1, [x8, #0x20]
-                         0xB4000101U, // cbz x1, the last three
+                         0xB4000101U, // cbz x1, back
                          0xF9401260U, // ldr x0, [x19, #0x20]
                          arm64::page_of(17, code, copy),
                          arm64::add_offset_of(17, copy),
                          0xD63F0220U, // blr x17
                          arm64::page_of(17, code, value),
                          arm64::add_offset_of(17, value),
-                         0xD63F0220U, // blr x17
-                         arm64::page_of(16, code, picked),
+                         0xD63F0220U,                      // blr x17
+                         arm64::page_of(16, code, picked), // back:
                          arm64::add_offset_of(16, picked),
                          arm64::jump(16),
+                         0x8B284E68U, // other: add x8, x19, w8, uxtw #3
+                         0xF9401101U, // ldr x1, [x8, #0x20]
+                         0xB4FFFF61U, // cbz x1, back
+                         0xF9401260U, // ldr x0, [x19, #0x20]
+                         arm64::page_of(17, code, copy),
+                         arm64::add_offset_of(17, copy),
+                         0xD63F0220U, // blr x17
+                         0x17FFFFF6U, // b back
                      });
   process.write_code(pick, std::array{arm64::page_of(16, pick, code), arm64::jump(16)});
 
-  const std::uint64_t wires = base + symbols::main::script_enum_impulse_wires;
-  const std::uint64_t next = wires + 2 * sizeof(std::uint32_t);
+  const std::uint64_t choice = base + symbols::main::script_enum_impulse_choice;
+  const std::uint64_t next = choice + 2 * sizeof(std::uint32_t);
+  const std::uint64_t follow = base + symbols::main::script_enum_impulse_wires + 2 * sizeof(std::uint32_t);
   const std::uint64_t press_code = process.add_page();
   const std::uint64_t pressed = process.expose("setting pressed", [this](switchport::cpu::Core &core) {
     press(core);
   });
   process.write_code(press_code,
                      std::array{
-                         0x8B160E68U, // add x8, x19, x22, lsl #3
-                         0xF9401114U, // ldr x20, [x8, #0x20]
                          arm64::page_of(17, press_code, pressed),
                          arm64::add_offset_of(17, pressed),
                          0xD63F0220U, // blr x17
+                         0xB50000C9U, // cbnz x9, chosen
+                         0x11000C08U, // add w8, w0, #3
+                         0x6B15001FU, // cmp w0, w21
                          arm64::page_of(16, press_code, next),
                          arm64::add_offset_of(16, next),
                          arm64::jump(16),
+                         arm64::page_of(16, press_code, follow), // chosen:
+                         arm64::add_offset_of(16, follow),
+                         arm64::jump(16),
                      });
-  process.write_code(wires, std::array{arm64::page_of(16, wires, press_code), arm64::jump(16)});
+  process.write_code(choice, std::array{arm64::page_of(16, choice, press_code), arm64::jump(16)});
 }
 
 std::vector<DataPages::Rule> SettingsMenu::list_rules() const {
-  std::vector<DataPages::Rule> rules;
+  std::vector<DataPages::Rule> rules{{.size = kIdentityFileSize, .edit = add_identities}};
   for (const Section section : {Section::Controls, Section::Interface}) {
     rules.push_back(
         {.size = kPages.at(static_cast<std::size_t>(section)).size, .edit = [this, section](std::span<char> page) {
@@ -182,7 +286,9 @@ std::vector<DataPages::Rule> SettingsMenu::list_rules() const {
 GameText::Texts SettingsMenu::texts() const {
   GameText::Texts texts;
   for (std::size_t entry = 0; entry < entries_.size(); ++entry) {
-    texts.emplace(text_of(entry, kTitle), entries_[entry].title);
+    texts.emplace(text_of(entry, kTitle), [title = entries_[entry].title] {
+      return title;
+    });
     for (std::size_t choice = 0; choice < entries_[entry].choices.size(); ++choice) {
       texts.emplace(text_of(entry, kDescriptions + choice), entries_[entry].choices[choice].description);
       texts.emplace(text_of(entry, kNames + choice), entries_[entry].choices[choice].name);
@@ -191,23 +297,14 @@ GameText::Texts SettingsMenu::texts() const {
   return texts;
 }
 
-void SettingsMenu::add_entries(std::span<char> page, Section section) const {
-  const ListPage &known = kPages.at(static_cast<std::size_t>(section));
-  const std::string_view whole(page.data(), page.size());
-  if (whole.substr(known.place, known.category.size()) != known.category) {
-    return;
-  }
-  std::string text(whole);
-  const std::size_t list = text.find('{', text.find(kEntries, known.place));
+std::string SettingsMenu::written(Section section) const {
   std::string added;
-  std::size_t count = 0;
   for (std::size_t entry = 0; entry < entries_.size(); ++entry) {
     if (entries_[entry].section != section) {
       continue;
     }
-    ++count;
     const std::size_t choices = entries_[entry].choices.size();
-    added += std::format("\r\nSelectorSettingComponent Port{0} < uid=5350524B0000000200000000{0:08X} >\r\n{{\r\n"
+    added += std::format("SelectorSettingComponent P{0} < uid=5350524B0000000200000000{0:08X} >\r\n{{\r\n"
                          "myIdentity {1}\r\nmyTitle {2}\r\nmyGaugeNumber {3}\r\n",
                          entry + 1,
                          kIdentities.at(entry).name,
@@ -221,37 +318,26 @@ void SettingsMenu::add_entries(std::span<char> page, Section section) const {
       }
       added += "}\r\n";
     }
-    added += '}';
+    added += "}\r\n";
   }
-  text.insert(list + 1, added);
-  for (std::size_t note = 0; text.size() > page.size();) {
-    note = text.find(kNote, note);
-    if (note >= text.find(kAfterSettings)) {
-      break;
-    }
-    note += kNote.size();
-    text.erase(note, text.find(kNoteEnd, note) - note);
-  }
-  // Then the words of the game's own cards, which the player's language has anyway.
-  for (std::size_t words = 0; text.size() > page.size();) {
-    words = text.find(kWords, words);
-    if (words >= text.find(kAfterSettings)) {
-      break;
-    }
-    words += kWords.size();
-    text.erase(words, text.find(kWordsEnd, words) - words);
-  }
-  if (text.size() > page.size()) {
-    // The carriage returns have to stay: without them the game drops the whole list.
-    std::erase(text, '\t');
-  }
-  if (text.size() > page.size()) {
-    lucent::warn("settings", "no room for the port's settings in the game's list");
+  return added;
+}
+
+void SettingsMenu::add_entries(std::span<char> page, Section section) const {
+  const ListPage &known = kPages.at(static_cast<std::size_t>(section));
+  const std::string_view whole(page.data(), page.size());
+  if (whole.substr(known.place, known.category.size()) != known.category) {
     return;
   }
+  std::string text(whole);
+  text.insert(text.find('{', text.find(kEntries, known.place)) + 1, "\r\n" + written(section));
+  if (!shorten(text, page.size())) {
+    lucent::warn("settings", "the port's settings need {} bytes more in the game's list", text.size() - page.size());
+    return;
+  }
+  lucent::info("settings", "the port's settings are in the game's list, {} bytes left", page.size() - text.size());
   text.resize(page.size(), '\n');
   std::ranges::copy(text, page.begin());
-  lucent::info("settings", "{} settings of the port are in the game's list", count);
 }
 
 const SettingsMenu::Entry *SettingsMenu::entry_at(std::uint32_t place) const {
@@ -260,14 +346,10 @@ const SettingsMenu::Entry *SettingsMenu::entry_at(std::uint32_t place) const {
   return found == known.end() ? nullptr : &entries_[static_cast<std::size_t>(found - known.begin())];
 }
 
-void SettingsMenu::pick_value(switchport::cpu::Core &core) const {
-  const Entry *entry = entry_at(read<std::uint32_t>(core.sp() + 8) - kFirstInput);
-  if (entry == nullptr) {
-    return;
-  }
-  const std::uint64_t output = read<std::uint64_t>(core.x(19) + kPins);
-  if (read<std::uint64_t>(read<std::uint64_t>(core.x(20) + kNodeType)) != identity_type_ ||
-      (read<std::uint16_t>(output + kDataKind) & kKindMask) != kInteger) {
+void SettingsMenu::pick_value(const switchport::cpu::Core &core) const {
+  const Entry *entry = entry_at(read_guest<std::uint32_t>(core.sp() + 8));
+  const std::uint64_t output = read_guest<std::uint64_t>(core.x(19) + kPins);
+  if (entry == nullptr || (read_guest<std::uint16_t>(output + kDataKind) & kKindMask) != kInteger) {
     return;
   }
   const auto chosen = static_cast<std::int32_t>(entry->chosen());
@@ -275,31 +357,50 @@ void SettingsMenu::pick_value(switchport::cpu::Core &core) const {
 }
 
 void SettingsMenu::press(switchport::cpu::Core &core) {
-  reset(core);
-  const Entry *entry = entry_at(static_cast<std::uint32_t>(core.x(22)) - kFirstOutput);
-  const std::uint64_t experience = read<std::uint64_t>(core.x(19) + kPins + kExperienceOutput * sizeof(std::uint64_t));
-  if (entry == nullptr || experience == 0) {
+  const std::uint64_t pins = core.x(19);
+  const auto place = static_cast<std::uint32_t>(core.x(0));
+  const auto places = static_cast<std::uint32_t>(core.x(21));
+  core.set_x(9, 0);
+  if (place < places) {
+    reset(pins, {.pin = place + kFirstOutput, .pins = places + kFirstOutput});
+  }
+  const Entry *entry = entry_at(place);
+  if (entry == nullptr || read_guest<std::uint64_t>(read_guest<std::uint64_t>(core.x(20) + kNodeType)) != identities_) {
     return;
   }
-  const auto target = read<std::int16_t>(data_of(experience));
-  if (target != kExperienceLess && target != kExperienceMore) {
+  const auto experience = ScriptNodes::wires_of(pins, kExperienceOutput);
+  if (experience.empty()) {
     return;
   }
-  const std::size_t chosen = entry->chosen();
-  if (target == kExperienceLess ? chosen == 0 : chosen + 1 >= entry->choices.size()) {
+  const ScriptNodes nodes(pins, kExperienceOutput);
+  const auto check = nodes.outputs(experience.front().node);
+  if (check.size() <= kCheckPassed || check[kCheckPassed].empty()) {
+    lucent::warn("settings", "the game's script does not say which side was pressed");
     return;
   }
-  entry->choose(target == kExperienceLess ? chosen - 1 : chosen + 1);
-  core.set_x(20, reinterpret_cast<std::uint64_t>(&changed_));
+  const bool more = check.size() <= kCheckFailed || check[kCheckFailed].empty();
+  core.set_x(9, 1);
+  core.set_x(20, 0);
+  if (!press_entry(*entry, more)) {
+    return;
+  }
+  if (const auto sound = nodes.find(experience, kSoundPins)) {
+    changed_.first = *sound;
+    core.set_x(20, reinterpret_cast<std::uint64_t>(&changed_));
+  }
 }
 
-void SettingsMenu::reset(const switchport::cpu::Core &core) const {
-  const auto known = std::ranges::find(kResets, core.x(22), &Reset::output);
-  if (known == kResets.end() || read<std::int16_t>(data_of(core.x(20))) != known->node) {
+void SettingsMenu::reset(std::uint64_t pins, const Chosen &output) const {
+  const auto wired = [&](std::size_t other) {
+    return other < output.pins && !ScriptNodes::wires_of(pins, other).empty();
+  };
+  const auto known = std::ranges::find(kResets, output.pin, &std::pair<std::size_t, Section>::first);
+  if (known == kResets.end() || output.pins > kMostResetOutputs || !std::ranges::all_of(kResetOutputs, wired) ||
+      wired(kUnusedResetOutput)) {
     return;
   }
   for (const Entry &entry : entries_) {
-    if (entry.section == known->section) {
+    if (entry.section == known->second && entry.reset) {
       entry.reset();
     }
   }

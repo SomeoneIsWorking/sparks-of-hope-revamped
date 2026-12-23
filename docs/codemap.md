@@ -5,6 +5,7 @@
 | `src/main.cpp` | Putting the parts together |
 | `src/engine_workers.*` | How many threads share the work of a picture, `docs/engine-workers.md` |
 | `src/known_build.*` | The one version of the program whose addresses are known |
+| `src/battle_groups.*` | A repair of how battles place objects, `docs/battle-groups.md` |
 | `src/film_player.*` | A repair of the game's film player, `docs/film-player.md` |
 | `src/collector_threads.*` | A repair of how two threads of the game start, `docs/collector-threads.md` |
 | `src/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
@@ -17,6 +18,9 @@
 | `src/picture_size.*` | The size of the game's pictures, `docs/picture-size.md` |
 | `src/button_pictures.*` | Xbox or Switch pictures of buttons, `docs/button-pictures.md` |
 | `src/settings_menu.*` | The port's settings in the game's own menu, `docs/settings-menu.md` |
+| `src/script_nodes.*` | How the nodes of a loaded script of the game are wired |
+| `src/guest_value.h` | Reading a value from the program's memory |
+| `src/updates.*` | The program's updates as the menu shows them, `docs/updates.md` |
 | `src/game_text.*` | The port's words in the game, `docs/game-text.md` |
 | `src/data_pages.*` | Changes to the game's data as it is unpacked, `docs/data-pages.md` |
 | `src/control_channel.*` | The loopback port tools use |
@@ -34,5 +38,6 @@
 | `external/decomp` | What is known of the game's program: symbol map and notes |
 | `external/port-assets` | Shared art, here the pictures of buttons |
 | `external/setup-ui`, `external/RmlUi` | The shared window that asks for files, and what draws it |
+| `external/self-update` | Finds and installs newer releases |
 | `external/symbol-constants` | Makes `main_symbols.hpp` from the decomp's symbol map during the build |
 | `external/switchport` | The Switch runtime; its own codemap says where things are |
