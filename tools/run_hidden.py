@@ -10,7 +10,9 @@ import pathlib
 import resource
 import subprocess
 import sys
+import time
 
+TICK = 0.5
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -23,6 +25,21 @@ def read_settings() -> dict[str, str]:
             if separator:
                 settings[name.strip()] = value.strip()
     return settings | dict(os.environ)
+
+
+def wait_running(process: subprocess.Popen, seconds: float) -> bool:
+    """Waits for the end of the process; False when it ran for `seconds`. Time the whole job was paused does not count."""
+    ran = 0.0
+    last = time.monotonic()
+    while ran < seconds:
+        try:
+            process.wait(TICK)
+            return True
+        except subprocess.TimeoutExpired:
+            now = time.monotonic()
+            ran += min(now - last, 4 * TICK)
+            last = now
+    return False
 
 
 def main() -> int:
@@ -41,9 +58,9 @@ def main() -> int:
     environment.setdefault("SPARKS_SAVE_FOLDER", str(saves))
     with log.open("wb") as output:
         process = subprocess.Popen([ROOT / arguments.build / "sparks-of-hope"], env=environment, stdout=output, stderr=output)
-        try:
-            ending = f"exited with {process.wait(arguments.seconds)}"
-        except subprocess.TimeoutExpired:
+        if wait_running(process, arguments.seconds):
+            ending = f"exited with {process.returncode}"
+        else:
             process.kill()
             process.wait()
             ending = f"stopped after {arguments.seconds:g} s"
