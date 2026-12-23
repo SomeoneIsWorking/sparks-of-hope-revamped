@@ -20,4 +20,9 @@ translated functions where that pays.
 
 ## Progress
 
+- A saved game is readable text and names its world, and for a battle each enemy (`external/decomp/docs/notes/scenes.md`):
+  `tools/scene_save.py` makes a save that starts in any of the game's 134 worlds, or a battle with other enemies.
+- The port's own largest cost went first: textures were compared on every picture though none had changed. On the ROG Ally, alone:
+  standing on Beacon Beach 145 to 133 million cycles a picture, walking there 52.7 and 53.9 to 54.1 and 56.2 pictures a second.
+- No translated function costs more than 1.8% of a walk on Beacon Beach; the first 26 together cost 15%.
 - Nothing replaced yet.
