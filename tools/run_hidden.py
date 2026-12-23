@@ -1,30 +1,19 @@
 """Runs the built game without a visible window, for a limited time, and leaves its log in scratch/run/.
 
-Prints the log's path, how the run ended and the most memory it used. While it runs, the control port answers
+Prints the log's path, how the run ended and the most memory it used. While it runs, control port 7391 answers
 (see src/control_channel.cpp). Settings come from the environment, then from .env.
 """
 
 import argparse
-import os
-import pathlib
 import resource
 import subprocess
 import sys
 import time
 
+import settings
+
 TICK = 0.5
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-
-
-def read_settings() -> dict[str, str]:
-    settings = {}
-    file = ROOT / ".env"
-    if file.exists():
-        for line in file.read_text().splitlines():
-            name, separator, value = line.partition("=")
-            if separator:
-                settings[name.strip()] = value.strip()
-    return settings | dict(os.environ)
+CONTROL_PORT = "7391"
 
 
 def wait_running(process: subprocess.Popen, seconds: float) -> bool:
@@ -50,14 +39,15 @@ def main() -> int:
     parser.add_argument("--name", default="run", help="name of the log in scratch/run/")
     arguments = parser.parse_args()
 
-    folder = ROOT / "scratch/run"
+    folder = settings.ROOT / "scratch/run"
     saves = folder / "saves"
     saves.mkdir(parents=True, exist_ok=True)
     log = folder / f"{arguments.name}.log"
-    environment = read_settings() | {"SPARKS_HIDDEN": "1", "SPARKS_LUCENT_DEBUG": arguments.debug}
+    environment = settings.read_settings() | {"SPARKS_HIDDEN": "1", "SPARKS_LUCENT_DEBUG": arguments.debug}
     environment.setdefault("SPARKS_SAVE_FOLDER", str(saves))
+    environment.setdefault("SPARKS_CONTROL_PORT", CONTROL_PORT)
     with log.open("wb") as output:
-        process = subprocess.Popen([ROOT / arguments.build / "sparks-of-hope"], env=environment, stdout=output, stderr=output)
+        process = subprocess.Popen([settings.ROOT / arguments.build / "sparks-of-hope"], env=environment, stdout=output, stderr=output)
         if wait_running(process, arguments.seconds):
             ending = f"exited with {process.returncode}"
         else:

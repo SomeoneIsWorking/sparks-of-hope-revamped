@@ -6,6 +6,10 @@
 | `src/config.*` | The only reader of the environment |
 | `src/control_channel.*` | The loopback port tools use |
 | `src/scripted_controller.*` | Player one's controller as tools hold it, otherwise the player's own |
+| `run.sh`, `bootstrap.py` | The player's start: build, log, window |
+| `tools/player_build.py` | Building `build/player` from the pinned submodules |
+| `tools/settings.py` | Reading `.env` for the tools |
+| `tools/install_shortcut.py` | This machine's menu and desktop entry |
 | `tools/run_hidden.py` | One hidden run with its log |
 | `tools/survey_modules.py` | What the game's modules import and export |
 | `external/switchport` | The Switch runtime; its own codemap says where things are |

@@ -13,6 +13,9 @@ struct Config {
   std::uint16_t control_port = 0;
 };
 
+/// A run by tools, which shows nothing on the screen.
+[[nodiscard]] bool is_hidden_run();
+
 /// Reads the `SPARKS_*` variables. Throws `std::runtime_error` naming what is missing.
 [[nodiscard]] Config read_config();
 

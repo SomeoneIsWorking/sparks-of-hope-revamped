@@ -7,3 +7,4 @@ env-assets/
 *.nca
 *.keys
 .venv/
+__pycache__/

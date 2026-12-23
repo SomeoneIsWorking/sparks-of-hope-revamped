@@ -13,15 +13,15 @@
 
 namespace {
 
+constexpr std::string_view kTitle = "Sparks of Hope: Revamped";
 /// How often the player's input is read.
 constexpr std::chrono::milliseconds kInputPeriod{4};
 
-int run() {
-  const sparks::Config config = sparks::read_config();
+int run(const sparks::Config &config) {
   std::optional<switchport::host::Window> window;
   if (!config.game.hidden || switchport::host::Window::available()) {
     window.emplace(switchport::host::WindowOptions{
-        .title = "Sparks of Hope: Revamped", .fullscreen = config.fullscreen, .hidden = config.game.hidden});
+        .title = std::string(kTitle), .fullscreen = config.fullscreen, .hidden = config.game.hidden});
   } else {
     lucent::info("window", "no display, so pictures only reach the control channel");
   }
@@ -50,9 +50,12 @@ int run() {
 
 int main() {
   try {
-    return run();
+    return run(sparks::read_config());
   } catch (const std::exception &error) {
     lucent::error("sparks", "{}", error.what());
+    if (!sparks::is_hidden_run()) {
+      switchport::host::show_error(kTitle, error.what());
+    }
     return 1;
   }
 }
