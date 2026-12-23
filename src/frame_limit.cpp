@@ -1,8 +1,7 @@
 #include "frame_limit.h"
 
-#include "guest_symbols.h"
-
 #include <lucent/log.h>
+#include <main_symbols.hpp>
 
 #include <atomic>
 #include <stdexcept>
@@ -21,7 +20,7 @@ FrameLimit::FrameLimit(const switchport::Game &game) {
     throw std::runtime_error("this is not update 1.6.2225577 of the game");
   }
   // The engine's own "fpslimit" option, read at every frame ahead of what the game's modes ask for.
-  limit_ = main.base + guest::main::g_fps_option_most;
+  limit_ = main.base + symbols::main::g_fps_option_most;
 }
 
 void FrameLimit::set(float pictures_per_second) {

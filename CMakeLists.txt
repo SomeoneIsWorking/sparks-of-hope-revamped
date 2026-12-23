@@ -13,6 +13,6 @@ add_executable(sparks-of-hope src/main.cpp src/config.cpp src/control_channel.cp
 target_compile_options(sparks-of-hope PRIVATE -Wall -Wextra -Wpedantic -Werror)
 target_link_libraries(sparks-of-hope PRIVATE switchport::switchport)
 
-include("${SWITCHPORT_DIR}/cmake/GuestSymbols.cmake")
-add_guest_symbols(sparks-of-hope NAMESPACE sparks::guest
-  main=${CMAKE_CURRENT_SOURCE_DIR}/external/decomp/symbols/main.csv)
+include(external/symbol-constants/cmake/symbol_constants.cmake)
+symbol_constants(sparks_symbols IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/external/decomp/config/images.toml" NAMESPACE sparks::symbols)
+target_link_libraries(sparks-of-hope PRIVATE sparks_symbols)

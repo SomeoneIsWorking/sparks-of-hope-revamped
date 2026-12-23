@@ -13,5 +13,6 @@
 | `tools/install_shortcut.py` | This machine's menu and desktop entry |
 | `tools/run_hidden.py` | One hidden run with its log |
 | `tools/survey_modules.py` | What the game's modules import and export |
-| `external/decomp` | What is known of the game's program: symbol map, notes; `guest_symbols.h` is generated from it |
+| `external/decomp` | What is known of the game's program: symbol map and notes |
+| `external/symbol-constants` | Makes `main_symbols.hpp` from the decomp's symbol map during the build |
 | `external/switchport` | The Switch runtime; its own codemap says where things are |

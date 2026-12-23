@@ -4,3 +4,6 @@
 [submodule "external/decomp"]
 	path = external/decomp
 	url = https://github.com/SomeoneIsWorking/sparks-of-hope-decomp.git
+[submodule "external/symbol-constants"]
+	path = external/symbol-constants
+	url = https://github.com/SomeoneIsWorking/symbol-constants.git
