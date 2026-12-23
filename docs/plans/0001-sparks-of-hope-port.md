@@ -23,6 +23,12 @@ Each one is shown with frames from the running product.
 4. The first battle.
 5. 60 fps, Xbox prompts, and the port's own options inside the game's look.
 
+## Buttons
+
+Relayed through the coordinator on 2026-12-23: the hints on screen show Xbox pictures. Whether A and B keep their Switch
+positions or follow the letters is the player's choice, so the layout is a setting; its default is asked of the user once the
+game is playable.
+
 ## Progress
 
-Milestones 1 to 3 are shown. Next is milestone 4.
+Milestones 1 to 4 are shown. Next come the window, controller, keyboard and sound on the Fedora PC, then milestone 5.
