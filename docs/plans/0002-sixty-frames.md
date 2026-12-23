@@ -19,7 +19,8 @@ so nothing else is changed. `external/decomp/docs/notes/frame-rate.md` has the d
   Beacon Beach; 55 to 58 while walking there. The first seconds after loading are slower, while shaders are compiled.
 - The largest cost was the runtime's (switchport issue 0015); a fourth worker thread adds a little (`docs/engine-workers.md`).
 - Game time over real time is 0.998 to 1.006 at both rates.
-- Left: the Fedora PC, the speed of films and sound, and walking at a steady 60 on the Ally.
+- Three walks of 1.5 s at the castle end in the same places at 30 and at 60; the start-up films are within about a second of each other.
+- Left: the Fedora PC, sound at 60 by ear, and walking at a steady 60 on the Ally.
 
 ## Done when
 
