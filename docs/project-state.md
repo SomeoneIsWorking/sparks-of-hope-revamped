@@ -12,7 +12,7 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S002 | Title screen with correct colours | verified | S001 | G001 | `tools/run_hidden.py --seconds 90` and `/frame`: films, logo, prompt; judged by eye, not beside a console |
 | S003 | Peach's Castle opening, walking around | verified | S002 | G001 | New file, Y at the prologue question, then the control channel: walking, camera, coins; judged by eye. |
 | S004 | First battle | verified | S003 | G001 | Beacon Beach's first battle won through the control channel: aiming, technique, enemy turns, explosion, rewards, back to the map; judged by eye, without sound |
-| S005 | Sound | missing | S001 | G001 | |
+| S005 | Sound | partial | S001 | G001 | Fedora, the game's stream recorded: title music and the beach without gaps or clipping, 5.1 stream with only front left and right in use; not listened to, and the skill tree's first notice was silent, unexplained |
 | S006 | Saves | partial | S001 | G001 | A new file is saved and listed at the next start; it loads into the ship, Beacon Beach and the battle there |
 | S007 | DLC | missing | S003 | G001 | |
 | S008 | 60 fps | missing | S003 | G002 | |
@@ -20,5 +20,5 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S010 | Xbox prompts on an Xbox pad | missing | S002 | G001 | |
 | S011 | The port's options in the game's own menus | missing | S002 | G001 | |
 | S012 | 60 fps on the ROG Ally | missing | S008 | G003 | |
-| S014 | A window, a controller and the keyboard | missing | S002 | G001 | Written, not tried yet |
+| S014 | A window, a controller and the keyboard | partial | S002 | G001 | Fedora, headless Gamescope: window, F11, closing, menus and walking with the keyboard; a controller is not tried yet |
 | S013 | The Switch runtime is a separate shared repository | verified | none | G004 | `external/switchport` |
