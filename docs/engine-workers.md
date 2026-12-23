@@ -7,7 +7,7 @@ How the engine keeps its workers is in `external/decomp/docs/notes/jobs.md`. A f
 program starts:
 
 - the count in the engine's start-up code;
-- a larger table for the workers' graphics contexts, in a page from `Process::add_data_page`;
+- a larger table for the workers' graphics contexts, in a page from `Process::add_page`;
 - a fourth emulated core (`GameOptions::cores`), which the engine asks for by itself.
 
 To check: `/threads` lists "Short Task 3" on core 3, and `tools/read_timeline.py` shows how the work is shared.

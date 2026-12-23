@@ -194,6 +194,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
                    : Response::text(404, "Not Found", "no texture there\n");
   }
   if (path == "/quit") {
+    lucent::info("control", "asked to stop");
     game_.process().stop();
     return Response::text(200, "OK", "stopping\n");
   }

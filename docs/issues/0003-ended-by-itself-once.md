@@ -1,18 +1,21 @@
 ---
 id: 0003
-title: The game ended by itself once while starting
-status: open
-symptom: the process is gone during the first minute, exit code 0, no crash dump
+title: The game sometimes ends by itself while starting
+status: resolved
+symptom: the process is gone within half a minute, during the start-up films
 state_items: [S001]
-tags: [start-up]
+tags: [start-up, films]
 created: 2026-12-23
 updated: 2026-12-23
 ---
 
-Seen once on the ROG Ally, in a hidden run with three workers, the build of switchport's issue 0015. The next run replaced the log,
-so the cause is not known. Exit code 0 means the program stopped itself or had a fault, which the port did not tell apart.
+Seen on the ROG Ally: once in a hidden run, then once in 120 starts, "read of unmapped memory 0x28 at main+0x3553e2c".
 
-Since then 28 starts up to loading the map went well (12 with four workers, 16 with three).
+Cause: `bink_open` in the game's own film player puts a film on its list before the film's file mutex exists, and the player's file
+thread uses it (`external/decomp/docs/notes/films.md`). Code that runs for the first time is translated first, which makes that
+short gap long enough to be hit.
 
-- A fault now ends the port with an error message and exit code 1.
-- To look into it again: the log says "stopped:" with the registers and the call chain.
+Fix: `src/film_player.*` treats a mutex that is not made yet as busy. With the gap held open for 300 ms, 12 of 12 starts ended
+without the fix and none of 18 with it.
+
+The port also returned 0 and said nothing when the game stopped on an error; it now shows a message and returns 1.
