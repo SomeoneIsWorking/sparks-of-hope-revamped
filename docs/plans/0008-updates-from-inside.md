@@ -1,7 +1,7 @@
 ---
 id: 0008
 title: The port finds and installs its own updates
-status: planned
+status: in-progress
 created: 2026-12-23
 ---
 
@@ -15,4 +15,6 @@ Asked for on 2026-12-23 for every port (passed on by the coordinating session): 
 - Release files keep one name in every version, because the module picks them by it.
 - Under RecompLauncher (`RECOMPLAUNCHER=1`) the port neither looks nor installs.
 
-The first release does not wait for the module.
+The module is ready (`self-update`, shared), so it goes into the first release, which can then update itself. In the game's look and never
+during play: a quiet line when there is a new version, what is new, the update, and whether to look by itself. The key that signs a
+release stays on the maintainer's machine and is used through the module's tool.
