@@ -197,10 +197,11 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     game_.process().stop();
     return Response::text(200, "OK", "stopping\n");
   }
-  return Response::text(404,
-                        "Not Found",
-                        "/threads /timeline /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
-                        "/controller?a=1&lx=0.5 /frame-limit?60 /quit\n");
+  return Response::text(
+      404,
+      "Not Found",
+      "/threads /timeline /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
+      "/controller?a=1&lx=0.5 /frame-limit?60 /quit\n");
 }
 
 } // namespace sparks
