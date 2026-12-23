@@ -1,7 +1,7 @@
 ---
 id: 0005
 title: The port's settings inside the game's own options
-status: planned
+status: in-progress
 created: 2026-12-23
 ---
 
@@ -18,4 +18,8 @@ menus, and have them before its first release (plan 0006).
 
 ## Progress
 
-- Not started. Today a window or full screen (F11) and the frame limit exist, as start-up switches only.
+- The settings screen is made from a readable list in the game's data, each entry with its title, choices and descriptions, and every
+  button picture is in one texture (`external/decomp/docs/notes/settings-menu.md`). So the port can hand the game a longer list, made
+  at run time from the player's own file. The game has its own volumes; the port adds none.
+- Next: whether the program accepts entries it does not know, and where it keeps their values.
+- Today a window or full screen (F11) and the frame limit exist, as start-up switches only.

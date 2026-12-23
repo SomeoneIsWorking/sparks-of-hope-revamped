@@ -55,7 +55,7 @@ def main() -> int:
     arguments = parser.parse_args()
     if not player_build.PROGRAM.exists():
         raise SystemExit("no player's build: run tools/player_build.py first")
-    home = remote(arguments.host, "pwd")
+    home = remote(arguments.host, "pwd -P")
     folder = f"{home}/{FOLDER}"
     remote(arguments.host, f"test -d {shlex.quote(arguments.games)} && test -f {shlex.quote(arguments.keys)}/prod.keys")
     if remote(arguments.host, f"readlink /proc/[0-9]*/exe 2>/dev/null | grep -Fx {shlex.quote(folder)}/sparks-of-hope || true"):
