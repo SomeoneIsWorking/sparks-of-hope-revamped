@@ -25,4 +25,4 @@ Each one is shown with frames from the running product.
 
 ## Progress
 
-Design under study; nothing runs yet.
+Milestones 1 and 2 are shown. Next is milestone 3.

@@ -10,14 +10,15 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 |---|---|---|---|---|---|
 | S001 | The game loads from the player's files and reaches its first draw | verified | none | G001 | Warning screen, `tools/run_hidden.py --seconds 60` and `/frame` |
 | S002 | Title screen with correct colours | verified | S001 | G001 | `tools/run_hidden.py --seconds 90` and `/frame`: films, logo, prompt; judged by eye, not beside a console |
-| S003 | Peach's Castle opening, walking around | missing | S002 | G001 | |
+| S003 | Peach's Castle opening, walking around | missing | S002 | G001 | A story scene aboard the ship runs at 30 fps but is too dark (switchport issue 0013) |
 | S004 | First battle | missing | S003 | G001 | |
 | S005 | Sound | missing | S001 | G001 | |
-| S006 | Saves | partial | S001 | G001 | A new file is saved and listed at the next start; loading it is untried |
+| S006 | Saves | partial | S001 | G001 | A new file is saved and listed at the next start; it loads into the first scene aboard the ship |
 | S007 | DLC | missing | S003 | G001 | |
 | S008 | 60 fps | missing | S003 | G002 | |
 | S009 | Higher resolution and wide screen | missing | S003 | G002 | |
 | S010 | Xbox prompts on an Xbox pad | missing | S002 | G001 | |
 | S011 | The port's options in the game's own menus | missing | S002 | G001 | |
 | S012 | 60 fps on the ROG Ally | missing | S008 | G003 | |
+| S014 | A window, a controller and the keyboard | missing | S002 | G001 | Written, not tried yet |
 | S013 | The Switch runtime is a separate shared repository | verified | none | G004 | `external/switchport` |

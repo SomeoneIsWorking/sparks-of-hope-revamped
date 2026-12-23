@@ -6,17 +6,21 @@
 
 namespace sparks {
 
-/// Player one's controller, held by whoever drives the run.
+/// Lets whoever drives the run hold player one's controller; the player's own counts while nothing is held.
 class ScriptedController final : public switchport::input::ControllerSource {
 public:
-    void hold(const switchport::input::ControllerState& state);
+  /// `player` may be null and outlives this.
+  explicit ScriptedController(switchport::input::ControllerSource *player) : player_(player) {}
 
-    switchport::input::ControllerStates sample() override;
-    void rumble(std::size_t player, bool right_side, const switchport::input::Rumble& value) override;
+  void hold(const switchport::input::ControllerState &state);
+
+  switchport::input::ControllerStates sample() override;
+  void rumble(std::size_t player, bool right_side, const switchport::input::Rumble &value) override;
 
 private:
-    std::mutex mutex_;
-    switchport::input::ControllerState state_{.connected = true};
+  switchport::input::ControllerSource *player_;
+  std::mutex mutex_;
+  switchport::input::ControllerState state_{.connected = true};
 };
 
 } // namespace sparks

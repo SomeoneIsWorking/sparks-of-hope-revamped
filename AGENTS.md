@@ -10,6 +10,8 @@ re-harness; this file holds only this repository's facts.
 - Build: `cmake --build build/agent`, configured with `-DSWITCHPORT_DIR=<shared/switchport>` for work on both at once.
 - Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
   port 7391 answers `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
+- `SPARKS_FULLSCREEN=1` starts full screen; F11 or Alt+Enter changes it. A hidden run opens a hidden window when there is a
+  desktop session, and takes input from the control channel only.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
 - `SPARKS_SHADER_FOLDER=<folder>` keeps every shader as SPIR-V, named by hash and stage; `/draws` lists one frame's
   draws with their shaders and textures, and `/texture?at=<address>` returns a texture's texels.

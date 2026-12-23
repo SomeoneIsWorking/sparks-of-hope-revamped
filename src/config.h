@@ -8,8 +8,9 @@ namespace sparks {
 
 /// Everything a run is told from outside, read once at start-up.
 struct Config {
-    switchport::GameOptions game;
-    std::uint16_t control_port = 0;
+  switchport::GameOptions game;
+  bool fullscreen = false;
+  std::uint16_t control_port = 0;
 };
 
 /// Reads the `SPARKS_*` variables. Throws `std::runtime_error` naming what is missing.
