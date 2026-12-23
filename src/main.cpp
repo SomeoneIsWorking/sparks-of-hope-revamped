@@ -1,5 +1,6 @@
 #include "config.h"
 #include "control_channel.h"
+#include "frame_limit.h"
 #include "scripted_controller.h"
 
 #include "switchport/host/window.h"
@@ -32,7 +33,9 @@ int run(const sparks::Config &config) {
   }
   sparks::ScriptedController controller(player ? &*player : nullptr);
   switchport::Game game(config.game, controller, window ? &*window : nullptr);
-  const sparks::ControlChannel control(config.control_port, game, controller);
+  sparks::FrameLimit limit(game);
+  limit.set(config.frame_limit);
+  const sparks::ControlChannel control(config.control_port, game, controller, limit);
   lucent::info("sparks", "Sparks of Hope {}", game.version());
   game.start();
   while (!game.process().wait(kInputPeriod)) {

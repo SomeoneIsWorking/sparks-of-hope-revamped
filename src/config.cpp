@@ -78,6 +78,10 @@ Config read_config() {
     }
   }
   config.control_port = static_cast<std::uint16_t>(lucent::config::number("CONTROL_PORT", 0));
+  config.frame_limit = static_cast<float>(lucent::config::number("FRAME_LIMIT", 60));
+  if (config.frame_limit < 30) {
+    throw std::runtime_error("SPARKS_FRAME_LIMIT is at least 30");
+  }
   return config;
 }
 

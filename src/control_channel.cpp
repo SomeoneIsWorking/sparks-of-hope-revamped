@@ -134,8 +134,12 @@ std::string write_raw(const switchport::nvn::RawPicture &picture) {
 
 } // namespace
 
-ControlChannel::ControlChannel(std::uint16_t port, switchport::Game &game, ScriptedController &controller)
-    : game_(game), controller_(controller), server_({.port = port}, [this](const lucent::http::Request &request) {
+ControlChannel::ControlChannel(std::uint16_t port,
+                               switchport::Game &game,
+                               ScriptedController &controller,
+                               FrameLimit &limit)
+    : game_(game), controller_(controller), limit_(limit),
+      server_({.port = port}, [this](const lucent::http::Request &request) {
         return answer(request);
       }) {
   if (!server_.start()) {
@@ -153,6 +157,15 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   if (path == "/controller") {
     controller_.hold(parse_controller(request.query()));
     return Response::text(200, "OK", "held\n");
+  }
+  if (path == "/frame-limit") {
+    float limit = 0;
+    const std::string_view query = request.query();
+    if (std::from_chars(query.data(), query.data() + query.size(), limit).ec != std::errc() || limit < 30) {
+      return Response::text(400, "Bad Request", "/frame-limit?60, at least 30\n");
+    }
+    limit_.set(limit);
+    return Response::text(200, "OK", "set\n");
   }
   if (path == "/graphics") {
     return Response::text(200, "OK", game_.graphics().describe());
@@ -184,7 +197,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   return Response::text(404,
                         "Not Found",
                         "/threads /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
-                        "/controller?a=1&lx=0.5 /quit\n");
+                        "/controller?a=1&lx=0.5 /frame-limit?60 /quit\n");
 }
 
 } // namespace sparks

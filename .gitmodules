@@ -1,3 +1,6 @@
 [submodule "external/switchport"]
 	path = external/switchport
 	url = https://github.com/SomeoneIsWorking/switchport.git
+[submodule "external/decomp"]
+	path = external/decomp
+	url = https://github.com/SomeoneIsWorking/sparks-of-hope-decomp.git

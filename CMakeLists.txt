@@ -9,6 +9,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(SWITCHPORT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/switchport" CACHE PATH "switchport checkout")
 add_subdirectory("${SWITCHPORT_DIR}" switchport)
 
-add_executable(sparks-of-hope src/main.cpp src/config.cpp src/control_channel.cpp src/scripted_controller.cpp)
+add_executable(sparks-of-hope src/main.cpp src/config.cpp src/control_channel.cpp src/frame_limit.cpp src/scripted_controller.cpp)
 target_compile_options(sparks-of-hope PRIVATE -Wall -Wextra -Wpedantic -Werror)
 target_link_libraries(sparks-of-hope PRIVATE switchport::switchport)
+
+include("${SWITCHPORT_DIR}/cmake/GuestSymbols.cmake")
+add_guest_symbols(sparks-of-hope NAMESPACE sparks::guest
+  main=${CMAKE_CURRENT_SOURCE_DIR}/external/decomp/symbols/main.csv)

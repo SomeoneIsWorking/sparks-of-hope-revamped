@@ -11,6 +11,8 @@ struct Config {
   switchport::GameOptions game;
   bool fullscreen = false;
   std::uint16_t control_port = 0;
+  /// The most pictures a second; the console's game has 30.
+  float frame_limit = 60;
 };
 
 /// A run by tools, which shows nothing on the screen.

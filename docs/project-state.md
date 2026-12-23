@@ -15,10 +15,11 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S005 | Sound | partial | S001 | G001 | Fedora, the game's stream recorded: title music and the beach without gaps or clipping, 5.1 stream; the skill tree is silent because the game stops its own streams there and hands over zeros, with no call refused (`--debug audio,ipc`), not compared with a console; not listened to |
 | S006 | Saves | partial | S001 | G001 | A new file is saved and listed at the next start; it loads into the ship, Beacon Beach and the battle there |
 | S007 | DLC | missing | S003 | G001 | |
-| S008 | 60 fps | missing | S003 | G002 | Plan 0002 |
+| S008 | 60 fps | partial | S003 | G002 | Plan 0002: 60 a second at the title screen; the map, a battle, the castle, films and sound at 60 are not measured |
 | S009 | Higher resolution and wide screen | missing | S003 | G002 | |
 | S010 | Xbox prompts on an Xbox pad | missing | S002 | G001 | |
 | S011 | The port's options in the game's own menus | missing | S002 | G001 | |
 | S012 | 60 fps on the ROG Ally | missing | S008 | G003 | |
 | S014 | A window, a controller and the keyboard | partial | S002 | G001 | Fedora, headless Gamescope: window, F11, closing, menus and walking with the keyboard; `bootstrap.py --built` and the desktop entry start it and it closes cleanly; a controller is not tried yet |
 | S013 | The Switch runtime is a separate shared repository | verified | none | G004 | `external/switchport` |
+| S015 | The knowledge of the game's program is a repository of its own | verified | none | G004 | `external/decomp` |

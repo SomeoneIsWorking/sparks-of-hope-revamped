@@ -10,7 +10,12 @@ instead of the console's 30.
 
 ## Design
 
-Being worked out: first what holds the game at 30, then whether its own time step allows 60.
+The engine has a limit of its own that the game leaves unset, which means 30; the port sets it. The game's clock follows real time,
+so nothing else is changed. `external/decomp/docs/notes/frame-rate.md` has the details.
+
+## Progress
+
+The title screen shows 60 a second.
 
 ## Done when
 

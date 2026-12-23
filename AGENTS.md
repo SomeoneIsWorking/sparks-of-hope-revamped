@@ -3,7 +3,8 @@
 The PC port of Mario + Rabbids Sparks of Hope (0100317013770000, update 1.6.2225577). Global rules come from
 re-harness; this file holds only this repository's facts.
 
-- `docs/design.md`: the decisions. `docs/codemap.md`: where code goes. Everything that is not about this title goes in
+- `docs/design.md`: the decisions. Findings about the game's program go to
+  `external/decomp` (its checkout beside this one: `sparks-of-hope-decomp`) first, never here. `docs/codemap.md`: where code goes. Everything that is not about this title goes in
   `external/switchport`.
 - The player's files are named in `.env`: `SPARKS_GAME_FOLDER`, `SPARKS_KEY_FOLDER`. Read only. No game file, key or
   anything made from them enters git or leaves the machine it is on. The Ally holds the player's own copy and keys, so it may run the game from those.
@@ -15,6 +16,7 @@ re-harness; this file holds only this repository's facts.
   port and logs it.
 - Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
   port 7391 answers `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
+- `SPARKS_FRAME_LIMIT=30` starts at the console's rate (60 without it); `/frame-limit?30` changes it during a run.
 - `SPARKS_FULLSCREEN=1` starts full screen; F11 or Alt+Enter changes it. A hidden run opens a hidden window when there is a
   desktop session, and takes input from the control channel only.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
