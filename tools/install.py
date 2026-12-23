@@ -72,7 +72,11 @@ def main() -> int:
                                 ([ICON], f"{folder}/icon.png"), ([entry], f"{home}/.local/share/applications/"),
                                 ([entry], f"{home}/Desktop/")):
             subprocess.run(["rsync", "-a", *sources, f"{arguments.host}:{target}"], check=True)
-    print(remote(arguments.host, f"~/.local/bin/opensu games add ~/.local/share/applications/{NAME}.desktop --title {shlex.quote(TITLE)}"))
+    # openSU keeps a shortcut under the program it starts, so adding the shortcut again would list the game twice.
+    listed = [line.split("\t") for line in remote(arguments.host, "~/.local/bin/opensu games list").splitlines()]
+    if not any(game[-1] == f"{folder}/play.sh" for game in listed):
+        remote(arguments.host, f"~/.local/bin/opensu games add ~/.local/share/applications/{NAME}.desktop --title {shlex.quote(TITLE)}")
+    print(f"installed in {folder} and in openSU")
     return 0
 
 
