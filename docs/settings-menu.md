@@ -12,7 +12,7 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
 | The choices and their file | `PlayerOptions`, `src/player_options.*` |
 
 - **The cards.** The game's list of settings is text; `list_rule` adds an entry for each setting (`docs/data-pages.md`). The space comes
-  from the layout of the list, the notes its makers left and the words that have translations. The fields must stay but may be empty,
+  from the layout of the list, the notes its makers left, the words that have translations and the words the list itself gives, which the translations replace. The fields must stay but may be empty,
   and so must the carriage returns: without either the game drops the whole list.
 - **Identities.** Each card needs an identity the game knows. Six are in its list without an entry: `ColorBlind`, `SubtitleBackground`,
   `BoatSteering` and `Vehicle`, which nothing uses, and `SpeakerSetup` and `MenuLanguage`, which the script still answers to until the

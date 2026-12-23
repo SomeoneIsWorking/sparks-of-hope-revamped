@@ -43,7 +43,7 @@ struct Replacement {
 };
 /// The Joy-Con's four direction buttons are a cross on every other controller. A and B are apart, they can change
 /// places.
-const std::array kXbox{
+constexpr std::array kXbox{
     Replacement{.place = button(2, 0), .glyph = glyphs::kLt},
     Replacement{.place = button(3, 0), .glyph = glyphs::kRt},
     Replacement{.place = button(4, 0), .glyph = glyphs::kLb},
@@ -101,8 +101,11 @@ private:
     return (std::size_t{y} * width_ + x) * kTexelBytes;
   }
 
-  [[nodiscard]] Share
-  covered(const Place &place, std::span<const std::uint32_t> glyph, std::uint32_t x, std::uint32_t y) const {
+  [[nodiscard]] Share covered(const Place &place,
+                              std::span<const std::uint32_t> glyph,
+                              // NOLINTNEXTLINE(bugprone-easily-swappable-parameters): a texel
+                              std::uint32_t x,
+                              std::uint32_t y) const {
     Share share;
     for (std::uint32_t row = std::max(y * step_, place.y); row < std::min((y + 1) * step_, place.y + place.size);
          ++row) {

@@ -22,5 +22,7 @@ RecompLauncher. Both need a public repository with a release.
 
 ## Progress
 
-- Part 1 but for choosing the files again, and part 2 but for a try with a real pad.
+- Parts 1 and 2. Part 3 with good files and wrong ones, without its file dialog (`docs/game-files.md`).
+- Part 4 in the menus, with a pad of SDL's; a battle is left.
+- Part 6: `recomplauncher.json` and the README's table of files.
 - Installed copies on Fedora and the ROG Ally, both in openSU; the Ally's by `tools/install.py`.

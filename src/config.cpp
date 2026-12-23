@@ -3,12 +3,16 @@
 #include "engine_workers.h"
 
 #include <lucent/config.h>
+#include <lucent/log.h>
 #include <lucent/platform.h>
 
 #include <algorithm>
+#include <cstdlib>
 #include <optional>
 #include <ranges>
 #include <stdexcept>
+#include <string>
+#include <string_view>
 
 namespace sparks {
 
@@ -18,6 +22,12 @@ namespace {
 
 inline constexpr std::string_view kPrefix = "SPARKS_";
 inline constexpr std::string_view kDataFolder = "sparks-of-hope-revamped";
+inline constexpr std::uint64_t kMostLogBytes = 32U << 20U;
+
+std::string_view variable(const char *name) {
+  const char *value = std::getenv(name);
+  return value == nullptr ? std::string_view() : std::string_view(value);
+}
 
 fs::path required_folder(std::string_view name, std::string_view what) {
   const std::string &value = lucent::config::text(name);
@@ -27,20 +37,93 @@ fs::path required_folder(std::string_view name, std::string_view what) {
   return value;
 }
 
+/// Where everything the port writes goes under RecompLauncher; empty otherwise.
+fs::path launcher_folder() {
+  const char *folder = std::getenv("RECOMPLAUNCHER_DATA");
+  return folder == nullptr ? fs::path() : fs::path(folder);
+}
+
+fs::path make_folder(const fs::path &folder, std::string_view what) {
+  if (std::string error; !lucent::platform::ensure_user_data_directory(folder, error)) {
+    throw std::runtime_error("the folder of " + std::string(what) + " cannot be made: " + error);
+  }
+  return folder;
+}
+
 /// The folder the settings name, otherwise the one in the player's data folder.
 fs::path find_save_folder() {
   if (!lucent::config::text("SAVE_FOLDER").empty()) {
     return required_folder("SAVE_FOLDER", "the saves");
   }
+  if (const fs::path folder = launcher_folder(); !folder.empty()) {
+    return make_folder(folder / "saves", "the saves");
+  }
   const std::optional<fs::path> data = lucent::platform::user_data_directory(kDataFolder);
   if (!data) {
     throw std::runtime_error("no folder for the saves: set SPARKS_SAVE_FOLDER");
   }
-  fs::path saves = *data / "saves";
-  if (std::string error; !lucent::platform::ensure_user_data_directory(saves, error)) {
-    throw std::runtime_error("the save folder cannot be made: " + error);
+  return make_folder(*data / "saves", "the saves");
+}
+
+/// Sends the log to a file of its own and keeps the one before it.
+void open_log() {
+  lucent::platform::Environment environment{};
+  environment.home = variable("HOME");
+  environment.xdg_state_home = variable("XDG_STATE_HOME");
+  const std::optional<fs::path> state = launcher_folder().empty()
+                                            ? lucent::platform::resolve_state_directory(kDataFolder, environment)
+                                            : launcher_folder() / "logs";
+  if (!state) {
+    return;
   }
-  return saves;
+  const fs::path log = make_folder(*state, "the logs") / "game.log";
+  if (std::error_code none; fs::exists(log, none)) {
+    fs::rename(log, *state / "previous.log");
+  }
+  lucent::set_log_outputs({.file = log.string(), .max_bytes = kMostLogBytes});
+}
+
+/// "--game=/path": the value after the name, if the argument is of that name.
+std::optional<std::string_view> value_of(std::string_view argument, std::string_view name) {
+  if (!argument.starts_with(name) || argument.substr(name.size(), 1) != "=") {
+    return std::nullopt;
+  }
+  return argument.substr(name.size() + 1);
+}
+
+void read_arguments(std::span<char *const> arguments, Config &config) {
+  for (const std::string_view argument : arguments) {
+    if (const auto game = value_of(argument, "--game")) {
+      config.named_files.game = *game;
+    } else if (const auto update = value_of(argument, "--update")) {
+      config.named_files.update = *update;
+    } else if (const auto keys = value_of(argument, "--keys")) {
+      config.named_files.keys = *keys;
+    } else if (argument == "--choose-files") {
+      config.choose_files = true;
+    } else if (argument == "--help") {
+      config.help = true;
+    } else {
+      throw std::runtime_error("unknown argument " + std::string(argument) + "; --help lists them");
+    }
+  }
+}
+
+std::optional<SetupTrial> read_setup_trial() {
+  const std::string &picture = lucent::config::text("SETUP_PICTURE");
+  if (picture.empty()) {
+    return std::nullopt;
+  }
+  SetupTrial trial;
+  trial.picture = picture;
+  for (const auto file : std::views::split(lucent::config::text("SETUP_FILES"), ':')) {
+    if (!file.empty()) {
+      trial.chosen.emplace_back(std::string(file.begin(), file.end()));
+    }
+  }
+  trial.width = static_cast<int>(lucent::config::number("SETUP_WIDTH", trial.width));
+  trial.height = static_cast<int>(lucent::config::number("SETUP_HEIGHT", trial.height));
+  return trial;
 }
 
 std::vector<fs::path> find_packages(const fs::path &folder) {
@@ -62,17 +145,29 @@ bool is_hidden_run() {
   return lucent::config::number("HIDDEN", 0) != 0;
 }
 
-Config read_config() {
+Config read_config(std::span<char *const> arguments) {
   lucent::config::set_prefix(kPrefix);
   Config config;
-  config.game.packages = find_packages(required_folder("GAME_FOLDER", "the game's XCI and NSP files"));
-  config.game.key_folder = required_folder("KEY_FOLDER", "prod.keys");
+  read_arguments(arguments, config);
+  if (config.help) {
+    return config;
+  }
+  config.game.hidden = is_hidden_run();
+  if (!config.game.hidden) {
+    open_log();
+  }
+  if (lucent::config::present("GAME_FOLDER")) {
+    config.game.packages = find_packages(required_folder("GAME_FOLDER", "the game's XCI and NSP files"));
+    config.game.key_file = required_folder("KEY_FOLDER", "prod.keys") / "prod.keys";
+  }
+  config.big_picture = variable("RECOMPLAUNCHER_MODE") == "bigpicture";
+  config.setup_trial = read_setup_trial();
   config.game.save_folder = find_save_folder();
   config.options_file = config.game.save_folder.parent_path() / "options.cfg";
+  config.files_file = config.game.save_folder.parent_path() / "files.cfg";
   if (const std::string &language = lucent::config::text("LANGUAGE"); !language.empty()) {
     config.game.language = language;
   }
-  config.game.hidden = is_hidden_run();
   config.game.shader_folder = lucent::config::text("SHADER_FOLDER");
   for (const auto place : std::views::split(lucent::config::text("WATCH"), ',')) {
     if (!place.empty()) {
@@ -80,6 +175,7 @@ Config read_config() {
     }
   }
   config.control_port = static_cast<std::uint16_t>(lucent::config::number("CONTROL_PORT", 0));
+  config.virtual_pad = lucent::config::flag("VIRTUAL_PAD");
   config.game.cores = static_cast<std::uint32_t>(lucent::config::number("WORKERS", kMostWorkers));
   if (config.game.cores < kConsoleWorkers || config.game.cores > kMostWorkers) {
     throw std::runtime_error("SPARKS_WORKERS is 3 or 4");

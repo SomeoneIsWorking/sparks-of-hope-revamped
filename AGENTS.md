@@ -23,6 +23,10 @@ re-harness; this file holds only this repository's facts.
 - `tools/read_timeline.py` shows where the time of a picture goes in a run: cores, threads, renderer, graphics card.
 - `SPARKS_FULLSCREEN=1` starts full screen; F11 or Alt+Enter changes it. A hidden run opens a hidden window when there is a
   desktop session, and takes input from the control channel only.
+- `SPARKS_VIRTUAL_PAD=1` adds an Xbox pad of SDL's to a run, hidden ones too, which nothing else on the machine sees:
+  `/pad?a=1&leftx=0.5` with SDL's names holds it, through the code a real one goes through. `/pad` lets go.
+- `SPARKS_SETUP_PICTURE=<file>` shows the screen that asks for the game files without a window, gives it `SPARKS_SETUP_FILES`
+  (paths parted by `:`) at `SPARKS_SETUP_WIDTH` and `_HEIGHT`, and leaves its picture for `external/setup-ui/tools/frame_png.py`.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
 - `SPARKS_SHADER_FOLDER=<folder>` keeps every shader as SPIR-V, named by hash and stage; `/draws` lists one frame's
   draws with their shaders and textures, and `/texture?at=<address>&before=<shader hash>&layer=<n>` returns a texture's

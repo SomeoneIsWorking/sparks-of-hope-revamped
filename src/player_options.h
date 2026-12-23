@@ -20,6 +20,11 @@ public:
   void set(Value value) {
     chosen_ = value;
   }
+  /// The choice for this run alone, which the file does not keep.
+  void set_for_this_run(Value value) {
+    kept_.set(value, lucent::cvar::Layer::Override);
+    chosen_ = value;
+  }
   void reset() {
     chosen_ = first_;
   }
@@ -69,6 +74,8 @@ public:
   Option<long> picture_lines{"picture.lines", kConsoleLines};
   /// A `ButtonStyle`.
   Option<long> button_style{"button.style", static_cast<long>(ButtonStyle::Automatic)};
+  /// The next start asks for the game's files again.
+  Option<bool> choose_files{"files.choose", false};
   /// The bottom button of the four confirms, not the right one.
   Option<bool> bottom_confirms{"button.bottom_confirms", false};
 
@@ -81,6 +88,7 @@ private:
     action(frame_rate);
     action(picture_lines);
     action(button_style);
+    action(choose_files);
     action(bottom_confirms);
   }
 

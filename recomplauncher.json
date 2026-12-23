@@ -1,0 +1,80 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "SomeoneIsWorking/sparks-of-hope-revamped",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Mario + Rabbids Sparks of Hope (.xci or .nsp)",
+      "formats": [{ "type": "file", "extensions": ["xci", "nsp"] }],
+      "dumps": [{ "name": "Game card (World), full size", "size": 7985954816, "crc32": "8c52bb25" }]
+    },
+    {
+      "id": "update",
+      "label": "Its update 1.6.2225577 (.nsp)",
+      "role": "update",
+      "formats": [{ "type": "file", "extensions": ["nsp"] }],
+      "dumps": [{ "name": "Update 1.6.2225577 (World)", "size": 613439662, "crc32": "41c4fa64" }]
+    },
+    {
+      "id": "keys",
+      "label": "prod.keys from your own Switch",
+      "help": "The game's files are encrypted; the console's keys open them.",
+      "role": "key",
+      "formats": [{ "type": "file", "extensions": ["keys"] }]
+    }
+  ],
+  "start": {
+    "program": ["Sparks_of_Hope_Revamped-x86_64.AppImage", "AppRun"],
+    "args": ["--game={input:game}", "--update={input:update}", "--keys={input:keys}"]
+  },
+  "saves": ["{data}/saves", "{data}/options.cfg"],
+  "config": [{ "id": "main", "format": "ini", "file": [{ "path": "{data}/options.cfg" }] }],
+  "settings": [
+    {
+      "id": "fullscreen", "label": "Window", "group": "Display",
+      "help": "F11 switches it in the game.",
+      "choices": [
+        { "label": "Windowed", "set": { "fullscreen": "false" } },
+        { "label": "Full screen", "set": { "fullscreen": "true" } }
+      ],
+      "defaults": { "fullscreen": "false" }
+    },
+    {
+      "id": "resolution", "label": "Resolution", "group": "Display",
+      "choices": [
+        { "label": "720p", "set": { "picture.lines": "720" } },
+        { "label": "1080p", "set": { "picture.lines": "1080" } },
+        { "label": "1440p", "set": { "picture.lines": "1440" } },
+        { "label": "4K", "set": { "picture.lines": "2160" } }
+      ],
+      "defaults": { "picture.lines": "1080" }
+    },
+    {
+      "id": "framerate", "label": "Frame rate", "group": "Display",
+      "choices": [
+        { "label": "30", "set": { "frame.limit": "30" } },
+        { "label": "60", "set": { "frame.limit": "60" } }
+      ],
+      "defaults": { "frame.limit": "60" }
+    },
+    {
+      "id": "buttons", "label": "Button pictures", "group": "Controls",
+      "choices": [
+        { "label": "Automatic", "set": { "button.style": "0" } },
+        { "label": "Xbox", "set": { "button.style": "1" } },
+        { "label": "Switch", "set": { "button.style": "2" } }
+      ],
+      "defaults": { "button.style": "0" }
+    },
+    {
+      "id": "confirm", "label": "Confirm button", "group": "Controls",
+      "choices": [
+        { "label": "Right, as on the console", "set": { "button.bottom_confirms": "false" } },
+        { "label": "Bottom", "set": { "button.bottom_confirms": "true" } }
+      ],
+      "defaults": { "button.bottom_confirms": "false" }
+    }
+  ],
+  "system": { "linux": { "glibc": "2.35" } }
+}

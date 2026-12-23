@@ -6,19 +6,24 @@ game files, with the console's system and graphics driver replaced by native one
 Early work: the opening at Peach's Castle, the flight to Beacon Beach and the first battle there have been played
 through, at 60 frames a second. Of what follows only single places and battles have been looked at. [docs/project-state.md](docs/project-state.md) has the exact state.
 
+## Your own files
+
+No game file, key or asset is included. Three files are needed, and a window asks for them the first time:
+
+| File | Known copy | CRC32 |
+|---|---|---|
+| The game, XCI or NSP | Game card (World), full size | `8C52BB25` |
+| Its last update, NSP | 1.6.2225577 (World) | `41C4FA64` |
+| `prod.keys` | from your own Switch | every console's differs |
+
+Other copies work too if they hold the same game: a file is judged by what it opens to, not by its name or CRC32. The files
+stay where they are and are only read. Add-ons that lie beside them are loaded as well. Settings, Interface, Game files asks
+for the three again at the next start.
+
 ## Starting it
 
-Linux with a Vulkan graphics card. No game file, key or asset is included: a copy of the game (XCI or NSP) with update
-1.6 and the console's own `prod.keys` are needed.
-
-1. Write the two folders into a file named `.env` in this folder:
-
-   ```
-   SPARKS_GAME_FOLDER=/path/to/the/game/files
-   SPARKS_KEY_FOLDER=/path/to/the/keys
-   ```
-2. Run `./run.sh`. It builds what is needed and starts the game; a missing build tool is named with the command that
-   installs it.
+Linux on a 64-bit PC with a Vulkan graphics card. `./run.sh` builds what is needed and starts the game; a missing build tool is
+named with the command that installs it.
 
 Saves are kept in `~/.config/sparks-of-hope-revamped/saves`, the last run's log in `~/.local/state/sparks-of-hope-revamped`.
 

@@ -1,0 +1,24 @@
+#pragma once
+
+#include "game_files.h"
+
+#include <filesystem>
+#include <optional>
+#include <vector>
+
+namespace sparks {
+
+/// For tests: the screen without a window. It is given `chosen` as if the player chose them, then leaves its picture.
+struct SetupTrial {
+  std::vector<std::filesystem::path> chosen;
+  /// Raw ARGB pixels, for `external/setup-ui/tools/frame_png.py`.
+  std::filesystem::path picture;
+  int width = 960;
+  int height = 540;
+};
+
+/// Asks the player for their game files in a window of its own until the three open together.
+/// Returns nothing when the player closes it. Throws `std::runtime_error` when it cannot be shown.
+[[nodiscard]] std::optional<GameFiles> ask_for_game_files(const std::optional<SetupTrial> &trial);
+
+} // namespace sparks

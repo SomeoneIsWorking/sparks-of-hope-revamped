@@ -36,6 +36,8 @@ inline constexpr std::string_view kEntries = "mySettingComponents";
 /// stay whole.
 inline constexpr std::string_view kNote = "contextComment = \\\"";
 inline constexpr std::string_view kNoteEnd = "\\\", ";
+inline constexpr std::string_view kWords = "text = \\\"";
+inline constexpr std::string_view kWordsEnd = "\\\"\"";
 inline constexpr std::string_view kAfterSettings = "LanguageSyntaxRelatedSettings";
 
 /// Identities the game has and shows no entry for, with their places in its list.
@@ -229,6 +231,15 @@ void SettingsMenu::add_entries(std::span<char> page, Section section) const {
     }
     note += kNote.size();
     text.erase(note, text.find(kNoteEnd, note) - note);
+  }
+  // Then the words of the game's own cards, which the player's language has anyway.
+  for (std::size_t words = 0; text.size() > page.size();) {
+    words = text.find(kWords, words);
+    if (words >= text.find(kAfterSettings)) {
+      break;
+    }
+    words += kWords.size();
+    text.erase(words, text.find(kWordsEnd, words) - words);
   }
   if (text.size() > page.size()) {
     // The carriage returns have to stay: without them the game drops the whole list.

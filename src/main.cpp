@@ -6,27 +6,40 @@
 #include "engine_workers.h"
 #include "film_player.h"
 #include "frame_limit.h"
+#include "game_files.h"
 #include "game_text.h"
 #include "menu_entries.h"
 #include "picture_size.h"
 #include "player_options.h"
 #include "scripted_controller.h"
 #include "settings_menu.h"
+#include "setup_screen.h"
 
 #include "switchport/host/window.h"
 #include "switchport/input/controllers.h"
+#include "switchport/input/virtual_pad.h"
 
 #include <lucent/log.h>
 
 #include <chrono>
 #include <exception>
+#include <iostream>
 #include <optional>
+#include <span>
 #include <stdexcept>
 #include <string>
+#include <string_view>
+#include <utility>
 
 namespace {
 
 constexpr std::string_view kTitle = "Sparks of Hope: Revamped";
+constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope from your own files.\n\n"
+                                   "  --game=<file>    the game, XCI or NSP\n"
+                                   "  --update=<file>  its update 1.6.2225577, NSP\n"
+                                   "  --keys=<file>    prod.keys of your Switch\n"
+                                   "  --choose-files   ask for the three again\n\n"
+                                   "Without the three a window asks for them the first time.\n";
 /// How often the player's input is read.
 constexpr std::chrono::milliseconds kInputPeriod{4};
 
@@ -50,8 +63,38 @@ bool shows_xbox(const sparks::PlayerOptions &options, const switchport::input::C
   }
 }
 
-int run(const sparks::Config &config) {
+/// Fills in the game's files: those the command line names, else the choice kept from before, else what the player
+/// chooses now. False when the player chose nothing.
+bool find_game(sparks::Config &config, sparks::PlayerOptions &options) {
+  sparks::GameFiles files = config.named_files;
+  if (!files.present()) {
+    files = sparks::read_game_files(config.files_file);
+  }
+  if (config.setup_trial || config.choose_files || options.choose_files.get() || !files.present()) {
+    if (config.game.hidden && !config.setup_trial) {
+      throw std::runtime_error("set SPARKS_GAME_FOLDER and SPARKS_KEY_FOLDER");
+    }
+    const auto chosen = sparks::ask_for_game_files(config.setup_trial);
+    if (!chosen) {
+      return false;
+    }
+    files = *chosen;
+    sparks::keep_game_files(files, config.files_file);
+    options.choose_files.set(false);
+  }
+  config.game.key_file = files.keys;
+  config.game.packages = sparks::packages_of(files);
+  return true;
+}
+
+int run(sparks::Config config) {
   sparks::PlayerOptions options(config.options_file);
+  if (config.big_picture) {
+    options.full_screen.set_for_this_run(true);
+  }
+  if (config.game.packages.empty() && !find_game(config, options)) {
+    return 0;
+  }
   std::optional<switchport::host::Window> window;
   if (!config.game.hidden || switchport::host::Window::available()) {
     window.emplace(switchport::host::WindowOptions{
@@ -59,9 +102,13 @@ int run(const sparks::Config &config) {
   } else {
     lucent::info("window", "no display, so pictures only reach the control channel");
   }
-  // A hidden run takes its input from the control channel alone.
+  std::optional<switchport::input::VirtualPad> pad;
+  if (config.virtual_pad) {
+    pad.emplace();
+  }
+  // Any other hidden run takes its input from the control channel alone.
   std::optional<switchport::input::Controllers> player;
-  if (!config.game.hidden) {
+  if (!config.game.hidden || pad) {
     player.emplace();
   }
   sparks::ScriptedController controller(player ? &*player : nullptr);
@@ -76,7 +123,7 @@ int run(const sparks::Config &config) {
   sparks::FrameLimit limit(game);
   apply(options, limit, nullptr);
   sparks::ButtonPictures buttons(game);
-  const sparks::ControlChannel control(config.control_port, game, controller, limit);
+  const sparks::ControlChannel control(config.control_port, game, controller, limit, pad ? &*pad : nullptr);
   lucent::info("sparks", "Sparks of Hope {}", game.version());
   game.start();
   while (!game.process().wait(kInputPeriod)) {
@@ -102,9 +149,14 @@ int run(const sparks::Config &config) {
 
 } // namespace
 
-int main() {
+int main(int count, char **arguments) {
   try {
-    return run(sparks::read_config());
+    sparks::Config config = sparks::read_config(std::span(arguments, static_cast<std::size_t>(count)).subspan(1));
+    if (config.help) {
+      std::cout << kHelp;
+      return 0;
+    }
+    return run(std::move(config));
   } catch (const std::exception &error) {
     lucent::error("sparks", "{}", error.what());
     if (!sparks::is_hidden_run()) {

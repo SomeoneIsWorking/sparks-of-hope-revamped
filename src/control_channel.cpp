@@ -137,8 +137,9 @@ std::string write_raw(const switchport::nvn::RawPicture &picture) {
 ControlChannel::ControlChannel(std::uint16_t port,
                                switchport::Game &game,
                                ScriptedController &controller,
-                               FrameLimit &limit)
-    : game_(game), controller_(controller), limit_(limit),
+                               FrameLimit &limit,
+                               switchport::input::VirtualPad *pad)
+    : game_(game), controller_(controller), limit_(limit), pad_(pad),
       server_({.port = port}, [this](const lucent::http::Request &request) {
         return answer(request);
       }) {
@@ -157,6 +158,9 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   if (path == "/controller") {
     controller_.hold(parse_controller(request.query()));
     return Response::text(200, "OK", "held\n");
+  }
+  if (path == "/pad") {
+    return move_pad(request.query());
   }
   if (path == "/frame-limit") {
     float limit = 0;
@@ -202,7 +206,26 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
       404,
       "Not Found",
       "/threads /timeline /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
-      "/controller?a=1&lx=0.5 /frame-limit?60 /quit\n");
+      "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /quit\n");
+}
+
+lucent::http::Response ControlChannel::move_pad(std::string_view query) const {
+  using lucent::http::Response;
+  if (pad_ == nullptr) {
+    return Response::text(404, "Not Found", "started without SPARKS_VIRTUAL_PAD=1\n");
+  }
+  std::vector<lucent::http::FormField> fields;
+  std::string error;
+  lucent::http::parse_form_urlencoded(query, fields, error);
+  pad_->release();
+  for (const auto &field : fields) {
+    float value = 0;
+    std::from_chars(field.value.data(), field.value.data() + field.value.size(), value);
+    if (!pad_->move(field.name, value)) {
+      return Response::text(400, "Bad Request", "no button or axis is called " + field.name + "\n");
+    }
+  }
+  return Response::text(200, "OK", "held\n");
 }
 
 } // namespace sparks
