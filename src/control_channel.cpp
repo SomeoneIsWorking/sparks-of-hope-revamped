@@ -167,6 +167,9 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     limit_.set(limit);
     return Response::text(200, "OK", "set\n");
   }
+  if (path == "/timeline") {
+    return Response::text(200, "OK", game_.process().timeline().describe());
+  }
   if (path == "/graphics") {
     return Response::text(200, "OK", game_.graphics().describe());
   }
@@ -196,7 +199,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   }
   return Response::text(404,
                         "Not Found",
-                        "/threads /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
+                        "/threads /timeline /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
                         "/controller?a=1&lx=0.5 /frame-limit?60 /quit\n");
 }
 

@@ -15,7 +15,11 @@ so nothing else is changed. `external/decomp/docs/notes/frame-rate.md` has the d
 
 ## Progress
 
-The title screen shows 60 a second.
+- ROG Ally, nothing else running, 2026-12-23: 60 a second at the title screen, at Peach's Castle, in the first battle and standing on
+  Beacon Beach; 55 to 58 while walking there. The first seconds after loading are slower, while shaders are compiled.
+- The largest cost was the runtime's (switchport issue 0015); a fourth worker thread adds a little (`docs/engine-workers.md`).
+- Game time over real time is 0.998 to 1.006 at both rates.
+- Left: the Fedora PC, the speed of films and sound, and walking at a steady 60 on the Ally.
 
 ## Done when
 

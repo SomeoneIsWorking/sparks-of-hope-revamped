@@ -17,6 +17,8 @@ re-harness; this file holds only this repository's facts.
 - Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
   port 7391 answers `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
 - `SPARKS_FRAME_LIMIT=30` starts at the console's rate (60 without it); `/frame-limit?30` changes it during a run.
+- `SPARKS_WORKERS=3` gives the engine the console's three threads for a picture (4 without it).
+- `tools/read_timeline.py` shows where the time of a picture goes in a run: cores, threads, renderer, graphics card.
 - `SPARKS_FULLSCREEN=1` starts full screen; F11 or Alt+Enter changes it. A hidden run opens a hidden window when there is a
   desktop session, and takes input from the control channel only.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.

@@ -1,5 +1,6 @@
 #include "config.h"
 #include "control_channel.h"
+#include "engine_workers.h"
 #include "frame_limit.h"
 #include "scripted_controller.h"
 
@@ -11,6 +12,7 @@
 #include <chrono>
 #include <exception>
 #include <optional>
+#include <stdexcept>
 
 namespace {
 
@@ -33,6 +35,7 @@ int run(const sparks::Config &config) {
   }
   sparks::ScriptedController controller(player ? &*player : nullptr);
   switchport::Game game(config.game, controller, window ? &*window : nullptr);
+  sparks::set_engine_workers(game, config.game.cores);
   sparks::FrameLimit limit(game);
   limit.set(config.frame_limit);
   const sparks::ControlChannel control(config.control_port, game, controller, limit);
@@ -45,6 +48,9 @@ int run(const sparks::Config &config) {
     if (player) {
       player->update();
     }
+  }
+  if (game.process().faulted()) {
+    throw std::runtime_error("The game stopped because of an error. The log has the details.");
   }
   return 0;
 }

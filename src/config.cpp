@@ -1,5 +1,7 @@
 #include "config.h"
 
+#include "engine_workers.h"
+
 #include <lucent/config.h>
 #include <lucent/platform.h>
 
@@ -81,6 +83,10 @@ Config read_config() {
   config.frame_limit = static_cast<float>(lucent::config::number("FRAME_LIMIT", 60));
   if (config.frame_limit < 30) {
     throw std::runtime_error("SPARKS_FRAME_LIMIT is at least 30");
+  }
+  config.game.cores = static_cast<std::uint32_t>(lucent::config::number("WORKERS", kMostWorkers));
+  if (config.game.cores < kConsoleWorkers || config.game.cores > kMostWorkers) {
+    throw std::runtime_error("SPARKS_WORKERS is 3 or 4");
   }
   return config;
 }
