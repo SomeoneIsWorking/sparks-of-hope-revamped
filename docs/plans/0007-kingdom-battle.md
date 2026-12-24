@@ -50,10 +50,15 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
   time over real time is 0.9995 to 1.0000 at both; a walk of 1.5 s and back ends in the same places; an idle animation takes 2.65 s; the opening
   film plays its 25 pictures a second at both.
 - Resolution: the second battle at 3840x2160 with 60 a second, the scene drawn at the whole size instead of the console's five sixths.
-  720p and 1440p are right too. Both options work from the environment and the file of options; the game's menu has no entries for them yet.
+  720p and 1440p are right too.
 - The window that asks for the files takes either game and names what is wrong for the game at hand (setup trial, 2026-12-24: each game's right
   files, Kingdom Battle with the other game's update, an add-on). RecompLauncher's entry knows both. Kingdom Battle has its own lists of what
   to translate in advance, from runs over title, opening film, first scenes and the first two battles: 415,904 blocks and 559 shaders.
   A start without a history of its own used them: title, menu, file, chapter and pause menu needed 40 blocks and no shader beyond them.
+- The game's own Options page has the port's settings below its own rows, scrolling, with no menu beside it (`docs/options-page.md`): full screen, frame
+  rate, resolution, game files, button pictures, confirm button and the updates. Hidden run of 2026-12-24 in the pause menu of a chapter: each
+  row shows its name, choice and description, changes with left and right, and the choice is kept in the file. Not seen: the page
+  with its Credits row, and the pause menu of Donkey Kong Adventure.
+- Buttons have Xbox pictures or Switch ones, and A and B change places with the confirm button, at once (`docs/button-pictures.md`).
 - To look into: in the scenes after the opening film, a smeared texture on the ring of the washing machine and one close view of Rabbid
   Peach without eyes and hair. Seen once each, cause not known.

@@ -8,20 +8,23 @@
 | `src/snowdrop/` | What the port does to the engine in both games, whatever the addresses: |
 | `src/snowdrop/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
 | `src/snowdrop/picture_size.*` | The size of the pictures and the memory they need, `docs/picture-size.md` |
+| `src/snowdrop/button_pictures.*`, `button_sheet.*` | Xbox or Switch pictures of buttons, `docs/button-pictures.md` |
+| `src/snowdrop/graph_nodes.*` | Changing single nodes of the engine's graphs, `docs/graph-nodes.md` |
+| `src/snowdrop/guest_value.h` | Reading and writing a value in the program's memory |
 | `config/` | The symbol map of Kingdom Battle, until it has a decomp repository of its own |
 | `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007, `docs/kingdom-battle-program.md` |
+| `src/kingdom_battle/options_page.*` | The port's settings in the game's own menu, `docs/options-page.md` |
+| `src/kingdom_battle/button_pictures.*` | Which textures of this game are buttons |
 | `src/sparks_of_hope/` | What belongs to Sparks of Hope alone, tied to the addresses and data of its one known version: |
 | `src/sparks_of_hope/sparks_of_hope.*` | Putting that part together |
 | `src/sparks_of_hope/engine_workers.*` | How many threads share the work of a picture, `docs/engine-workers.md` |
 | `src/sparks_of_hope/battle_groups.*` | A repair of how battles place objects, `docs/battle-groups.md` |
 | `src/sparks_of_hope/film_player.*` | A repair of the game's film player, `docs/film-player.md` |
 | `src/sparks_of_hope/collector_threads.*` | A repair of how two threads of the game start, `docs/collector-threads.md` |
-| `src/sparks_of_hope/menu_entries.*` | Which of the player's options the menu shows, in which words |
 | `src/sparks_of_hope/picture_size.*` | Where the size of the pictures goes in this program |
-| `src/sparks_of_hope/button_pictures.*` | Xbox or Switch pictures of buttons, `docs/button-pictures.md` |
+| `src/sparks_of_hope/button_pictures.*` | Where the buttons are on this game's sheets |
 | `src/sparks_of_hope/settings_menu.*` | The port's settings in the game's own menu, `docs/settings-menu.md` |
 | `src/sparks_of_hope/script_nodes.*` | How the nodes of a loaded script of the game are wired |
-| `src/sparks_of_hope/guest_value.h` | Reading a value from the program's memory |
 | `src/sparks_of_hope/game_text.*` | The port's words in the game, `docs/game-text.md` |
 | `src/sparks_of_hope/data_pages.*` | Changes to the game's data as it is unpacked, `docs/data-pages.md` |
 | `src/config.*` | What a run is told by the command line, the environment and RecompLauncher; the file of its log |
@@ -29,6 +32,7 @@
 | `src/file_judge.*` | What a chosen file is, and what is wrong with it |
 | `src/setup_screen.*` | The window that asks for the files |
 | `src/player_options.*` | What the player chose for the port, kept in a file, `docs/settings-menu.md` |
+| `src/port_settings.*` | Which of the player's options the games' menus show, in which words |
 | `src/updates.*` | The program's updates as the menu shows them, `docs/updates.md` |
 | `src/control_channel.*` | The loopback port tools use |
 | `src/scripted_controller.*` | Player one's controller as tools hold it, otherwise the player's own |

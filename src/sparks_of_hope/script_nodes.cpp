@@ -1,12 +1,14 @@
 #include "script_nodes.h"
 
-#include "guest_value.h"
+#include "snowdrop/guest_value.h"
 
 #include <deque>
 #include <set>
 #include <utility>
 
 namespace sparks::sparks_of_hope {
+
+using snowdrop::read_guest;
 
 namespace {
 

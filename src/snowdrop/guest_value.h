@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <cstring>
 
-namespace sparks::sparks_of_hope {
+namespace sparks::snowdrop {
 
 /// A value in the program's memory.
 template <typename Value> Value read_guest(std::uint64_t address) {
@@ -12,4 +12,8 @@ template <typename Value> Value read_guest(std::uint64_t address) {
   return value;
 }
 
-} // namespace sparks::sparks_of_hope
+template <typename Value> void write_guest(std::uint64_t address, const Value &value) {
+  std::memcpy(reinterpret_cast<void *>(address), &value, sizeof(value)); // NOLINT(performance-no-int-to-ptr)
+}
+
+} // namespace sparks::snowdrop

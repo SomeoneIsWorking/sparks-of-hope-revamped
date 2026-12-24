@@ -6,7 +6,7 @@ start. The port only gives it the program's facts and shows its state.
 | Part | Owner |
 |---|---|
 | The program's facts, the words for each state, what a press does | `Updates`, `src/updates.*` |
-| The cards "Updates" and "Look for updates" under Interface | `menu_entries`, `docs/settings-menu.md` |
+| The cards "Updates" and "Look for updates" under Interface | `port_settings`, `docs/settings-menu.md` |
 | Version, public keys, and whether a build may replace itself | `CMakeLists.txt` |
 
 - `begin_updates` is the first thing `main` does; it ends an update that was begun. `confirm_started` follows after 50 pictures: until then the

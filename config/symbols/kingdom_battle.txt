@@ -25,3 +25,19 @@ scene_scale_set = 0x00abf250; // type:func s0 = the part of the picture's width 
 g_scene_scale = 0x02f231f8; // type:data float
 graphics_heap_table = 0x02fd83e8; // type:data five entries of 0x20 bytes: kind, +8 most bytes
 graphics_heap_most_render_targets = 0x02fd8470; // type:data 64 bits, 300 MB: the most bytes of kind 5
+string_assign = 0x00f3d0b8; // type:func x0 = the string (16 bytes, up to 15 letters inside), x1 = the letters
+graph_load = 0x00eeb438; // type:func makes the nodes of a graph from its file; x0 = the graph
+graph_nodes_made = 0x00eeb794; // type:label ldr x8, [x19, #0x78]; mov w21, wzr; x19 = the graph, whose nodes are there and not wired yet
+graph_node_shared = 0x00eeae74; // type:label ldrb w8, [x0, #0x154]; cbz w8, graph_node_kept; x25 = a node, x0 = its type: whether it goes for the one its type shares
+graph_node_kept = 0x00eeaebc; // type:label where a node that stays gets its first call, method 0x80
+graph_run_node = 0x00ef66ec; // type:label calls the node's method at 0x78 with x0 = the node, x1 = its pins
+node_not_methods = 0x030d0808; // type:data methods of native:Not
+node_or_methods = 0x030d1c08; // type:data methods of native:Or
+node_add_int_methods = 0x030d4508; // type:data methods of native:AddInt
+node_equal_int_methods = 0x03136768; // type:data methods of native:EqualInt
+node_less_int_methods = 0x0313a568; // type:data methods of native:LessInt
+node_select_int_methods = 0x031387c8; // type:data methods of native:SelectInt
+node_loop_index_methods = 0x03144348; // type:data methods of native:ForLoopIndex
+node_multi_select_execute_methods = 0x02fcf688; // type:data methods of native:MultiSelectExecute
+node_loc_string_to_string_methods = 0x02db61c8; // type:data methods of native:LocStringtoString
+node_inputs_methods = 0x02f63828; // type:data methods of UI:Inputs

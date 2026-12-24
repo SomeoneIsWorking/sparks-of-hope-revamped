@@ -1,12 +1,14 @@
 # The port's settings in the game's menu
 
+This is Sparks of Hope; `docs/options-page.md` is Kingdom Battle.
+
 The settings screen is the game's own, reached from the ship and from the pause menu. The port's settings are cards under Interface
 and Controls.
 What the screen is made of is described in the decomp, `docs/notes/settings-menu.md`.
 
 | Part | Owner |
 |---|---|
-| Which settings there are, and what a choice does | `menu_entries`, `src/sparks_of_hope/menu_entries.*` |
+| Which settings there are, and what a choice does | `port_settings`, `src/port_settings.*`, for both games |
 | The cards and the presses | `SettingsMenu`, `src/sparks_of_hope/settings_menu.*` |
 | Their words | `GameText`, `docs/game-text.md` |
 | The choices and their file | `PlayerOptions`, `src/player_options.*` |
@@ -23,7 +25,7 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
 - **The value shown.** The screen's script picks a card's number by identity (`script_enum_select`); for these the port gives it.
 - **A press to either side.** The script has one node for less and one for more, both choosing by identity. For these the port
   changes its own option there and sends the script on to the sound of a change. A card can also stand for a state instead of a choice
-  (`Entry::act`): then only a press to the right does something.
+  (`Setting::act`): then only a press to the right does something.
 - **Which node is which** is read from the wires of the loaded script (`ScriptNodes`, `src/sparks_of_hope/script_nodes.*`), never from node numbers: those differ
   between the title's menu and the pause menu.
 - **Reset** (confirmed) leads through one node of the script with an output for each section. The port sets back its own

@@ -22,13 +22,19 @@ add_executable(sparks-of-hope
   src/help.cpp
   src/known_build.cpp
   src/player_options.cpp
+  src/port_settings.cpp
   src/scripted_controller.cpp
   src/setup_screen.cpp
   src/title.cpp
   src/updates.cpp
+  src/kingdom_battle/button_pictures.cpp
   src/kingdom_battle/kingdom_battle.cpp
+  src/kingdom_battle/options_page.cpp
   src/kingdom_battle/picture_size.cpp
+  src/snowdrop/button_pictures.cpp
+  src/snowdrop/button_sheet.cpp
   src/snowdrop/frame_limit.cpp
+  src/snowdrop/graph_nodes.cpp
   src/snowdrop/picture_size.cpp
   src/sparks_of_hope/battle_groups.cpp
   src/sparks_of_hope/button_pictures.cpp
@@ -37,7 +43,6 @@ add_executable(sparks-of-hope
   src/sparks_of_hope/engine_workers.cpp
   src/sparks_of_hope/film_player.cpp
   src/sparks_of_hope/game_text.cpp
-  src/sparks_of_hope/menu_entries.cpp
   src/sparks_of_hope/picture_size.cpp
   src/sparks_of_hope/script_nodes.cpp
   src/sparks_of_hope/settings_menu.cpp
@@ -76,7 +81,8 @@ symbol_constants(kingdom_battle_symbols IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/conf
 target_link_libraries(sparks-of-hope PRIVATE sparks_symbols kingdom_battle_symbols)
 
 find_program(UV uv REQUIRED)
-file(GLOB button_art CONFIGURE_DEPENDS external/port-assets/sets/gamepad-flat/*)
+file(GLOB button_art CONFIGURE_DEPENDS
+  external/port-assets/sets/devices/* external/port-assets/sets/gamepad-flat/* external/port-assets/sets/gamepad-xbox360/*)
 set(button_glyphs "${CMAKE_CURRENT_BINARY_DIR}/made/button_glyphs")
 add_custom_command(OUTPUT "${button_glyphs}.h" "${button_glyphs}.cpp"
   COMMAND "${UV}" run --frozen --project "${CMAKE_CURRENT_SOURCE_DIR}" python "${CMAKE_CURRENT_SOURCE_DIR}/tools/draw_buttons.py" "${button_glyphs}"

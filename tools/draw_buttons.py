@@ -1,6 +1,6 @@
 """Draws the shared pictures of an Xbox controller and its buttons for the program: <out>.h and <out>.cpp.
 
-Each is a square of RGBA pixels, as large as its cell on the game's sheets.
+Each is a square of RGBA pixels, as large as its cell on the games' sheets.
 """
 
 import argparse
@@ -18,13 +18,16 @@ import port_assets  # noqa: E402
 
 BUTTONS = "gamepad-xbox360"
 BUTTON_SIZE = 128
+LETTERS = "gamepad-flat"
 DEVICES = "devices"
 DEVICE_SIZE = 100
+# The set, its picture, the size and the name in the program.
 PICTURES = [
-    *((BUTTONS, name, BUTTON_SIZE) for name in (
+    *((BUTTONS, name, BUTTON_SIZE, name) for name in (
         "face_a", "face_b", "face_x", "face_y", "lb", "rb", "lt", "rt", "view", "menu", "dpad", "dpad_left", "dpad_right",
         "dpad_up", "dpad_down", "dpad_horizontal", "dpad_vertical")),
-    *((DEVICES, name, DEVICE_SIZE) for name in ("gamepad_flat", "gamepad_picture")),
+    *((LETTERS, name, BUTTON_SIZE, f"cut_{name}") for name in ("face_a", "face_b")),
+    *((DEVICES, name, DEVICE_SIZE, name) for name in ("gamepad_flat", "gamepad_picture")),
 ]
 
 
@@ -49,13 +52,13 @@ def main() -> None:
         "#pragma once\n\n#include <array>\n#include <cstdint>\n\n"
         "/// Made by tools/draw_buttons.py.\nnamespace sparks::button_glyphs {\n\n"
         "/// Pixels with red in the lowest byte and alpha in the highest.\n"
-        + "".join(f"extern const std::array<std::uint32_t, {size * size}> {constant(name)};\n" for _, name, size in PICTURES)
+        + "".join(f"extern const std::array<std::uint32_t, {size * size}> {constant(made)};\n" for _, _, size, made in PICTURES)
         + "\n} // namespace sparks::button_glyphs\n")
     with out.with_suffix(".cpp").open("w") as source:
         source.write(f'#include "{out.name}.h"\n\nnamespace sparks::button_glyphs {{\n')
-        for assets, name, size in PICTURES:
+        for assets, name, size, made in PICTURES:
             pixels = ",".join(map(str, memoryview(draw(port_assets.path(assets, name), size)).cast("I")))
-            source.write(f"\nconst std::array<std::uint32_t, {size * size}> {constant(name)}{{{pixels}}};\n")
+            source.write(f"\nconst std::array<std::uint32_t, {size * size}> {constant(made)}{{{pixels}}};\n")
         source.write("\n} // namespace sparks::button_glyphs\n")
 
 

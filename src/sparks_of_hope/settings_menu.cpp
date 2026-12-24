@@ -1,7 +1,7 @@
 #include "settings_menu.h"
 
 #include "build.h"
-#include "guest_value.h"
+#include "snowdrop/guest_value.h"
 
 #include "switchport/cpu/arm64_code.h"
 
@@ -19,6 +19,7 @@
 namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
+using snowdrop::read_guest;
 
 namespace {
 
@@ -86,8 +87,8 @@ inline constexpr std::array<std::size_t, 6> kResetOutputs{3, 4, 5, 6, 8, 9};
 inline constexpr std::size_t kUnusedResetOutput = 7;
 inline constexpr std::size_t kMostResetOutputs = 16;
 inline constexpr std::array kResets{
-    std::pair<std::size_t, SettingsMenu::Section>{4, SettingsMenu::Section::Controls},
-    std::pair<std::size_t, SettingsMenu::Section>{8, SettingsMenu::Section::Interface},
+    std::pair<std::size_t, Setting::Section>{4, Setting::Section::Controls},
+    std::pair<std::size_t, Setting::Section>{8, Setting::Section::Interface},
 };
 
 inline constexpr std::uint64_t kPins = 0x20;
@@ -179,7 +180,7 @@ bool shorten(std::string &text, std::size_t size) {
 }
 
 /// A press to the right or the left of a card; whether it did anything.
-bool press_entry(const SettingsMenu::Entry &entry, bool more) {
+bool press_entry(const Setting &entry, bool more) {
   if (entry.act) {
     if (more) {
       entry.act();
@@ -196,7 +197,7 @@ bool press_entry(const SettingsMenu::Entry &entry, bool more) {
 
 } // namespace
 
-SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Entry> entries) : entries_(std::move(entries)) {
+SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Setting> entries) : entries_(std::move(entries)) {
   if (entries_.size() > kIdentities.size()) {
     throw std::invalid_argument("the game's settings screen has no room for so many entries");
   }
@@ -274,7 +275,7 @@ SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Entry> entries) :
 
 std::vector<DataPages::Rule> SettingsMenu::list_rules() const {
   std::vector<DataPages::Rule> rules{{.size = kIdentityFileSize, .edit = add_identities}};
-  for (const Section section : {Section::Controls, Section::Interface}) {
+  for (const Setting::Section section : {Setting::Section::Controls, Setting::Section::Interface}) {
     rules.push_back(
         {.size = kPages.at(static_cast<std::size_t>(section)).size, .edit = [this, section](std::span<char> page) {
            add_entries(page, section);
@@ -297,7 +298,7 @@ GameText::Texts SettingsMenu::texts() const {
   return texts;
 }
 
-std::string SettingsMenu::written(Section section) const {
+std::string SettingsMenu::written(Setting::Section section) const {
   std::string added;
   for (std::size_t entry = 0; entry < entries_.size(); ++entry) {
     if (entries_[entry].section != section) {
@@ -323,7 +324,7 @@ std::string SettingsMenu::written(Section section) const {
   return added;
 }
 
-void SettingsMenu::add_entries(std::span<char> page, Section section) const {
+void SettingsMenu::add_entries(std::span<char> page, Setting::Section section) const {
   const ListPage &known = kPages.at(static_cast<std::size_t>(section));
   const std::string_view whole(page.data(), page.size());
   if (whole.substr(known.place, known.category.size()) != known.category) {
@@ -340,14 +341,14 @@ void SettingsMenu::add_entries(std::span<char> page, Section section) const {
   std::ranges::copy(text, page.begin());
 }
 
-const SettingsMenu::Entry *SettingsMenu::entry_at(std::uint32_t place) const {
+const Setting *SettingsMenu::entry_at(std::uint32_t place) const {
   const auto known = std::span(kIdentities).first(entries_.size());
   const auto found = std::ranges::find(known, place, &Identity::place);
   return found == known.end() ? nullptr : &entries_[static_cast<std::size_t>(found - known.begin())];
 }
 
 void SettingsMenu::pick_value(const switchport::cpu::Core &core) const {
-  const Entry *entry = entry_at(read_guest<std::uint32_t>(core.sp() + 8));
+  const Setting *entry = entry_at(read_guest<std::uint32_t>(core.sp() + 8));
   const std::uint64_t output = read_guest<std::uint64_t>(core.x(19) + kPins);
   if (entry == nullptr || (read_guest<std::uint16_t>(output + kDataKind) & kKindMask) != kInteger) {
     return;
@@ -364,7 +365,7 @@ void SettingsMenu::press(switchport::cpu::Core &core) {
   if (place < places) {
     reset(pins, {.pin = place + kFirstOutput, .pins = places + kFirstOutput});
   }
-  const Entry *entry = entry_at(place);
+  const Setting *entry = entry_at(place);
   if (entry == nullptr || read_guest<std::uint64_t>(read_guest<std::uint64_t>(core.x(20) + kNodeType)) != identities_) {
     return;
   }
@@ -394,12 +395,12 @@ void SettingsMenu::reset(std::uint64_t pins, const Chosen &output) const {
   const auto wired = [&](std::size_t other) {
     return other < output.pins && !ScriptNodes::wires_of(pins, other).empty();
   };
-  const auto known = std::ranges::find(kResets, output.pin, &std::pair<std::size_t, Section>::first);
+  const auto known = std::ranges::find(kResets, output.pin, &std::pair<std::size_t, Setting::Section>::first);
   if (known == kResets.end() || output.pins > kMostResetOutputs || !std::ranges::all_of(kResetOutputs, wired) ||
       wired(kUnusedResetOutput)) {
     return;
   }
-  for (const Entry &entry : entries_) {
+  for (const Setting &entry : entries_) {
     if (entry.section == known->second && entry.reset) {
       entry.reset();
     }

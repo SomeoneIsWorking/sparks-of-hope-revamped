@@ -1,29 +1,49 @@
 #include "kingdom_battle/kingdom_battle.h"
 
+#include "kingdom_battle/button_pictures.h"
+#include "kingdom_battle/options_page.h"
 #include "kingdom_battle/picture_size.h"
+#include "port_settings.h"
+#include "snowdrop/button_pictures.h"
 #include "snowdrop/frame_limit.h"
+#include "snowdrop/graph_nodes.h"
 
 #include <kingdom_battle_symbols.hpp>
+
+#include <cstdint>
+#include <memory>
 
 namespace sparks::kingdom_battle {
 
 namespace {
 
-/// Has no pictures of buttons and no settings of the port yet, see docs/plans/0007-kingdom-battle.md.
 class KingdomBattle final : public TitlePart {
 public:
   explicit KingdomBattle(const TitleSetup &setup)
-      : limit_(known_program(setup.game, kBuild).base + symbols::kingdom_battle::g_fps_option_most) {
+      : base_(known_program(setup.game, kBuild).base), page_(port_settings(setup.options, setup.updates)),
+        graphs_(setup.game,
+                {.nodes_made = base_ + symbols::kingdom_battle::graph_nodes_made,
+                 .node_shared = base_ + symbols::kingdom_battle::graph_node_shared,
+                 .node_kept = base_ + symbols::kingdom_battle::graph_node_kept,
+                 .string_assign = base_ + symbols::kingdom_battle::string_assign},
+                page_.changes(base_)),
+        limit_(base_ + symbols::kingdom_battle::g_fps_option_most), buttons_(setup.game, button_pictures()) {
     set_picture_size(setup.game, setup.options.picture_lines.get());
   }
 
   void limit_frames(float pictures_per_second) override {
     limit_.set(pictures_per_second);
   }
-  void show_buttons(bool /*xbox*/, bool /*bottom_is_a*/) override {}
+  void show_buttons(bool xbox, bool bottom_is_a) override {
+    buttons_.show({.xbox = xbox, .bottom_is_a = bottom_is_a});
+  }
 
 private:
+  std::uint64_t base_;
+  OptionsPage page_;
+  snowdrop::GraphNodes graphs_;
   snowdrop::FrameLimit limit_;
+  snowdrop::ButtonPictures buttons_;
 };
 
 } // namespace

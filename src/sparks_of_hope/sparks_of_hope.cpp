@@ -7,8 +7,8 @@
 #include "engine_workers.h"
 #include "film_player.h"
 #include "game_text.h"
-#include "menu_entries.h"
 #include "picture_size.h"
+#include "port_settings.h"
 #include "settings_menu.h"
 #include "snowdrop/frame_limit.h"
 
@@ -31,15 +31,16 @@ switchport::Game &repair(const TitleSetup &setup) {
 class SparksOfHope final : public TitlePart {
 public:
   explicit SparksOfHope(const TitleSetup &setup)
-      : menu_(repair(setup), menu_entries(setup.options, setup.updates)), pages_(setup.game, menu_.list_rules()),
+      : menu_(repair(setup), port_settings(setup.options, setup.updates)), pages_(setup.game, menu_.list_rules()),
         words_(setup.game, menu_.texts()),
-        limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most), buttons_(setup.game) {}
+        limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
+        buttons_(setup.game, button_pictures()) {}
 
   void limit_frames(float pictures_per_second) override {
     limit_.set(pictures_per_second);
   }
   void show_buttons(bool xbox, bool bottom_is_a) override {
-    buttons_.show(xbox, bottom_is_a);
+    buttons_.show({.xbox = xbox, .bottom_is_a = bottom_is_a});
   }
 
 private:
@@ -47,7 +48,7 @@ private:
   DataPages pages_;
   GameText words_;
   snowdrop::FrameLimit limit_;
-  ButtonPictures buttons_;
+  snowdrop::ButtonPictures buttons_;
 };
 
 } // namespace
