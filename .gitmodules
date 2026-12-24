@@ -22,3 +22,6 @@
 [submodule "external/target-platform"]
 	path = external/target-platform
 	url = https://github.com/SomeoneIsWorking/target-platform.git
+[submodule "external/kingdom-battle-decomp"]
+	path = external/kingdom-battle-decomp
+	url = https://github.com/SomeoneIsWorking/kingdom-battle-decomp.git

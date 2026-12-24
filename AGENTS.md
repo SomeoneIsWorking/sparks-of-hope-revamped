@@ -4,7 +4,8 @@ The PC port of Mario + Rabbids Sparks of Hope (0100317013770000, update 1.6.2225
 re-harness; this file holds only this repository's facts.
 
 - `docs/design.md`: the decisions. Findings about the game's program go to
-  `external/decomp` (its checkout beside this one: `sparks-of-hope-decomp`) first, never here. `docs/codemap.md`: where code goes. Everything that is not about this title goes in
+  `external/decomp` or, for Kingdom Battle, `external/kingdom-battle-decomp` (checkouts beside this one: `sparks-of-hope-decomp`,
+  `kingdom-battle-decomp`) first, never here. `docs/codemap.md`: where code goes. Everything that is not about this title goes in
   `external/switchport`.
 - The player's files are named in `.env`: `SPARKS_GAME_FOLDER`, `SPARKS_KEY_FOLDER`. Read only. No game file, key or
   anything made from them enters git or leaves the machine it is on. The Ally holds the player's own copy and keys, so it may run the game from those.

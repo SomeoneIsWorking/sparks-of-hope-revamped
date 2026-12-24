@@ -76,8 +76,7 @@ target_link_libraries(sparks-of-hope PRIVATE setup_ui::setup_ui)
 
 include(external/symbol-constants/cmake/symbol_constants.cmake)
 symbol_constants(sparks_symbols IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/external/decomp/config/images.toml" NAMESPACE sparks::symbols)
-# In this repository until the game has a decomp of its own, plan 0007.
-symbol_constants(kingdom_battle_symbols IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/config/images.toml" NAMESPACE sparks::symbols)
+symbol_constants(kingdom_battle_symbols IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/external/kingdom-battle-decomp/config/images.toml" NAMESPACE sparks::symbols)
 target_link_libraries(sparks-of-hope PRIVATE sparks_symbols kingdom_battle_symbols)
 
 find_program(UV uv REQUIRED)

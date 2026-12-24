@@ -11,8 +11,7 @@
 | `src/snowdrop/button_pictures.*`, `button_sheet.*` | Xbox or Switch pictures of buttons, `docs/button-pictures.md` |
 | `src/snowdrop/graph_nodes.*` | Changing single nodes of the engine's graphs, `docs/graph-nodes.md` |
 | `src/snowdrop/guest_value.h` | Reading and writing a value in the program's memory |
-| `config/` | The symbol map of Kingdom Battle, until it has a decomp repository of its own |
-| `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007, `docs/kingdom-battle-program.md` |
+| `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007, `external/kingdom-battle-decomp` |
 | `src/kingdom_battle/options_page.*` | The port's settings in the game's own menu, `docs/options-page.md` |
 | `src/kingdom_battle/button_pictures.*` | Which textures of this game are buttons |
 | `src/sparks_of_hope/` | What belongs to Sparks of Hope alone, tied to the addresses and data of its one known version: |
@@ -53,7 +52,8 @@
 | `tools/run_hidden.py` | One hidden run with its log |
 | `tools/read_timeline.py` | Where the time of a picture goes in a running game |
 | `tools/survey_modules.py` | What the game's modules import and export |
-| `external/decomp` | What is known of the game's program: symbol map and notes |
+| `external/decomp` | What is known of Sparks of Hope's program: symbol map and notes |
+| `external/kingdom-battle-decomp` | The same for Kingdom Battle |
 | `external/port-assets` | Shared art, here the pictures of buttons |
 | `external/setup-ui`, `external/RmlUi` | The shared window that asks for files, and what draws it |
 | `external/self-update` | Finds and installs newer releases |

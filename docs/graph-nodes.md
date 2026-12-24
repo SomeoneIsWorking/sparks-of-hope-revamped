@@ -1,7 +1,7 @@
 # Nodes of the engine's graphs
 
 The menus of Kingdom Battle are graphs of small nodes in `.muigraph` files; how a file and a loaded graph look is described in
-`docs/kingdom-battle-program.md`. `GraphNodes` (`src/snowdrop/graph_nodes.*`) changes what single nodes give and find.
+`external/kingdom-battle-decomp/docs/notes/graphs.md`. `GraphNodes` (`src/snowdrop/graph_nodes.*`) changes what single nodes give and find.
 
 - **Input**: a list of `NodeChange`. A graph is told by how many nodes it has, a node by its place in the file, which is its place in the
   loaded graph too. The program is one known version, so both are fixed.

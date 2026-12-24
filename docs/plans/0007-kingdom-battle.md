@@ -62,3 +62,4 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 - Buttons have Xbox pictures or Switch ones, and A and B change places with the confirm button, at once (`docs/button-pictures.md`).
 - To look into: in the scenes after the opening film, a smeared texture on the ring of the washing machine and one close view of Rabbid
   Peach without eyes and hair. Seen once each, cause not known.
+- Its findings have a repository of their own since 2026-12-25, `external/kingdom-battle-decomp`, and the port takes the addresses from there.
