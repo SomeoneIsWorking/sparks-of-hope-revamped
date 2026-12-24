@@ -73,6 +73,7 @@ def main() -> int:
     program = next(source.glob("*.exe"))
     for file in (program, *source.glob("*.dll")):
         shutil.copy2(file, folder)
+    shutil.copytree(source / "needed", folder / "needed", dirs_exist_ok=True)
     LOGS.mkdir(parents=True, exist_ok=True)
     log = LOGS / f"{options.name}.log"
     values = environment() | {"SPARKS_LUCENT_DEBUG": options.debug}
