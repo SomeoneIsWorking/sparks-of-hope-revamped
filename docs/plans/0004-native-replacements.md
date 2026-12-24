@@ -53,3 +53,5 @@ and work goes on only where one of them stays below 60.
 - Nothing replaced: what is left is 1 to 2 ms too much of the workers' code, with no function that stands out.
 - Off again by default on 2026-12-24: the user doubts that 2 to 3 pictures a second are worth the risk, and threads that shared a core on
   the console can now overlap. It stays a switch for test runs; any wider use needs the user's word and long clean runs.
+- One run of 24 minutes with free cores ended without a fault: 11 minutes of walking and swimming on the beach, 12 in the team menu. It never
+  reached a battle.
