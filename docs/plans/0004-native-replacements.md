@@ -6,7 +6,8 @@ created: 2026-12-23
 ---
 
 Asked for on 2026-12-23: try the heaviest scenes of the game, and make them faster by putting native code in the place of
-translated functions where that pays.
+translated functions where that pays. Confirmed on 2026-12-24, during the work on the first minutes' stutter: anything heavy may be
+made native wherever it fits, there too.
 
 ## Design
 
