@@ -1,12 +1,12 @@
 ---
 id: 0007
 title: Mario + Rabbids Kingdom Battle in the same port
-status: planned
+status: in-progress
 created: 2026-12-23
 ---
 
 Asked for on 2026-12-23: the first game belongs in this project too. It is much lighter, and emulators run it with ease, so little is
-wanted beyond it: a frame rate setting and a resolution setting.
+wanted beyond it: a frame rate setting and a resolution setting. Asked about again on 2026-12-24: it is expected now, beside the other work.
 
 ## What is known
 
@@ -30,4 +30,5 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 
 ## Progress
 
-- Not started. The settings and the first release (plans 0005 and 0006) come first.
+- Started on 2026-12-24, on the branch `kingdom-battle` in a worktree of its own, landing on `main` in small steps.
+- What a title remembers between runs and the lists of what to translate in advance (plan 0011) are kept for each title apart.
