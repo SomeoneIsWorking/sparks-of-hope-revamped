@@ -44,5 +44,7 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 - On 2026-12-24 a hidden run went from the language choice over the title screen, the menu and a new file through the opening film and
   the first scenes to walking in Ancient Gardens and the scene before the first battle, with nothing refused or skipped. Judged by eye,
   not beside a console, without sound.
-- The next run the same day loaded that file and won the first battle (Learn the Basics), then walked on; the graphics skipped nothing.
+- The next run the same day loaded that file and won the first battle (Learn the Basics); the graphics skipped nothing.
   The three missing graphics functions are still never called.
+- To look into: in the scenes after the opening film, a smeared texture on the ring of the washing machine and one close view of Rabbid
+  Peach without eyes and hair. Seen once each, cause not known.
