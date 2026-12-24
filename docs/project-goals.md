@@ -22,6 +22,13 @@ the game's own menus.
 
 The ROG Ally plays it at 60 fps.
 
+## G006 — Not slower than a static recompilation
+
+Running the original program through a dynamic recompiler costs the player nothing they would notice against code translated ahead of
+time: neither in the first minutes nor in heavy scenes.
+
+- Success: a second start has no stutter from translating code or building shaders, and heavy scenes are limited by the game's own work.
+
 ## G004 — A Switch runtime other titles can use
 
 Everything that is not about this title lives in a shared, permissively licensed runtime, so a second

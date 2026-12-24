@@ -18,7 +18,7 @@ translated already; 623 shaders took 0.9 s to translate and 3.7 s in the graphic
 1. Translated code is shared by all cores, and cores translate at the same time (switchport `docs/translation.md`).
 2. The translator itself does less for each block.
 3. Kept between starts, in the player's data folder: which blocks of code were reached, and which shaders with which state. At the next
-   start, threads of low priority translate and build them while the logos show. The translated code itself is not kept: a new version
+   start, threads of low priority translate and build them while the logos show. Preparing shaders ahead was asked for too, on the same day. The translated code itself is not kept: a new version
    of the port could not use it. These files are the player's own and never leave the PC.
 4. On the very first start, shaders are built on other threads as soon as the game loads them.
 
