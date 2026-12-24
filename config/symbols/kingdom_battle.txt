@@ -1,0 +1,27 @@
+has_option = 0x00e8875c; // type:func x0 = the command line's words, x1 = a name; returns whether it is there
+option_int = 0x00e88870; // type:func x0 = the command line's words, x1 = a name, x2 = where its number goes
+read_engine_options = 0x010912ec; // type:func noboom, unattended, fpslimit, nofpslimit, perfstudio
+g_no_fps_limit = 0x03415c20; // type:data byte; set by nofpslimit and perfstudio
+g_fps_option_least = 0x02fee6b8; // type:data float; -1 unless the command line has fpslimit or nofpslimit
+g_fps_option_most = 0x02fee6bc; // type:data float; -1 unless the command line has fpslimit or nofpslimit
+g_fps_setting_most = 0x02fee6c0; // type:data float; -1, or 30, 60 or 120 from a graphics setting; asked for with priority 0
+fps_setting_apply = 0x00abf194; // type:func x0 = the setting; +0x58 = 1 to 3 for 30, 60 and 120
+application_run_frame = 0x01091f38; // type:func one turn of the main loop; returns whether to go on
+swapchain_present = 0x011084d4; // type:func x0 = the swapchain, x1 = the queue; picks the present interval
+timer_begin_frame = 0x00f76218; // type:func measures the frame and moves the game's time on; x0 = the timer
+timer_set_max_rate = 0x00f765c4; // type:func stores 1/s0 at timer+0x14, -1 when s0 <= 0
+timer_set_min_rate = 0x00f765e8; // type:func stores 1/s0 at timer+0x18, -1 when s0 <= 0
+g_timer = 0x033fdaa8; // type:data pointer to the timer
+g_frame_time = 0x033fdab0; // type:data float; the frame's step in seconds
+display_create = 0x01098344; // type:func makes the device and the swapchain
+display_size_height = 0x010985a0; // type:label mov w8, #1080, the height of the pictures the engine makes
+display_size_width = 0x010985ac; // type:label mov w9, #1920, their width
+swapchain_add_small_size = 0x011086b8; // type:func x1 = a second size, 1280x720, for the console in the hand
+swapchain_use_small_size = 0x01108660; // type:func x0 = the swapchain, w1 = whether to use it
+graphics_for_hand = 0x00760ae8; // type:func scene scale and details for the console in the hand
+graphics_for_dock = 0x00760c38; // type:func the same on a television
+docked_scene_scale = 0x00760c90; // type:label fcsel s0, s1, s0, ne: 5/6, or 1 with the option 720p
+scene_scale_set = 0x00abf250; // type:func s0 = the part of the picture's width and height a scene is drawn at
+g_scene_scale = 0x02f231f8; // type:data float
+graphics_heap_table = 0x02fd83e8; // type:data five entries of 0x20 bytes: kind, +8 most bytes
+graphics_heap_most_render_targets = 0x02fd8470; // type:data 64 bits, 300 MB: the most bytes of kind 5

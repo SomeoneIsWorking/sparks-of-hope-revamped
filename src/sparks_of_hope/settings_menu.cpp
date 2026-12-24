@@ -1,7 +1,7 @@
 #include "settings_menu.h"
 
+#include "build.h"
 #include "guest_value.h"
-#include "known_build.h"
 
 #include "switchport/cpu/arm64_code.h"
 
@@ -200,7 +200,7 @@ SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Entry> entries) :
   if (entries_.size() > kIdentities.size()) {
     throw std::invalid_argument("the game's settings screen has no room for so many entries");
   }
-  const std::uint64_t base = known_program(game).base;
+  const std::uint64_t base = known_program(game, kBuild).base;
   identities_ = base + symbols::main::setting_identity_type_methods;
   switchport::kernel::Process &process = game.process();
 

@@ -1,6 +1,5 @@
 #include "file_judge.h"
 
-#include "sparks_of_hope/known_build.h"
 #include "sparks_of_hope/sparks_of_hope.h"
 
 #include "switchport/loader/game_packages.h"
@@ -133,7 +132,7 @@ std::string judge(const GameFiles &files) {
     if (!program) {
       return "The game's file is damaged: its program is missing.";
     }
-    if (!sparks_of_hope::is_known_build(switchport::loader::unpack_program("main", *program).build_id)) {
+    if (!sparks_of_hope::kBuild.matches(switchport::loader::unpack_program("main", *program).build_id)) {
       return files.update.filename().string() + " is not update 1.6.2225577, the last one, which is needed.";
     }
     return {};

@@ -1,6 +1,6 @@
 #include "collector_threads.h"
 
-#include "known_build.h"
+#include "build.h"
 
 #include "switchport/cpu/arm64_code.h"
 
@@ -35,7 +35,7 @@ void start_after_event(switchport::kernel::Process &process,
 } // namespace
 
 void repair_collector_threads(switchport::Game &game) {
-  const std::uint64_t base = known_program(game).base;
+  const std::uint64_t base = known_program(game, kBuild).base;
   const std::uint64_t create_event = base + symbols::main::event_create;
   start_after_event(game.process(),
                     base + symbols::main::load_object_gc_start,

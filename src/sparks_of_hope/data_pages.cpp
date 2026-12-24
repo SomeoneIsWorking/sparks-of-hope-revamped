@@ -1,6 +1,6 @@
 #include "data_pages.h"
 
-#include "known_build.h"
+#include "build.h"
 
 #include "switchport/cpu/arm64_code.h"
 #include "switchport/cpu/core.h"
@@ -26,7 +26,7 @@ struct Unpacked {
 } // namespace
 
 DataPages::DataPages(switchport::Game &game, std::vector<Rule> rules) : rules_(std::move(rules)) {
-  const std::uint64_t base = known_program(game).base;
+  const std::uint64_t base = known_program(game, kBuild).base;
   switchport::kernel::Process &process = game.process();
   const std::uint64_t call = base + symbols::main::sdf_unpack_zstd_call;
   const std::uint64_t unpack = base + symbols::main::sdf_unpack_zstd;

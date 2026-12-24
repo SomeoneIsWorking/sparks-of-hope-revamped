@@ -4,17 +4,20 @@
 |---|---|
 | `src/main.cpp` | Putting the parts together |
 | `src/title.*` | The games the port plays, and what it asks of the part for each; the game is told by its packages |
+| `src/known_build.*` | Checking that a game's program is the one version whose addresses are known; each title's `build.h` names it |
+| `src/snowdrop/` | What the port does to the engine in both games, whatever the addresses: |
+| `src/snowdrop/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
+| `src/snowdrop/picture_size.*` | The size of the pictures and the memory they need, `docs/picture-size.md` |
+| `config/` | The symbol map of Kingdom Battle, until it has a decomp repository of its own |
 | `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007, `docs/kingdom-battle-program.md` |
 | `src/sparks_of_hope/` | What belongs to Sparks of Hope alone, tied to the addresses and data of its one known version: |
 | `src/sparks_of_hope/sparks_of_hope.*` | Putting that part together |
 | `src/sparks_of_hope/engine_workers.*` | How many threads share the work of a picture, `docs/engine-workers.md` |
-| `src/sparks_of_hope/known_build.*` | The one version of the program whose addresses are known |
 | `src/sparks_of_hope/battle_groups.*` | A repair of how battles place objects, `docs/battle-groups.md` |
 | `src/sparks_of_hope/film_player.*` | A repair of the game's film player, `docs/film-player.md` |
 | `src/sparks_of_hope/collector_threads.*` | A repair of how two threads of the game start, `docs/collector-threads.md` |
-| `src/sparks_of_hope/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
 | `src/sparks_of_hope/menu_entries.*` | Which of the player's options the menu shows, in which words |
-| `src/sparks_of_hope/picture_size.*` | The size of the game's pictures, `docs/picture-size.md` |
+| `src/sparks_of_hope/picture_size.*` | Where the size of the pictures goes in this program |
 | `src/sparks_of_hope/button_pictures.*` | Xbox or Switch pictures of buttons, `docs/button-pictures.md` |
 | `src/sparks_of_hope/settings_menu.*` | The port's settings in the game's own menu, `docs/settings-menu.md` |
 | `src/sparks_of_hope/script_nodes.*` | How the nodes of a loaded script of the game are wired |

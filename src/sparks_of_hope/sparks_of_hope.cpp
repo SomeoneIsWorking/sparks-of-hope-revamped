@@ -6,11 +6,13 @@
 #include "data_pages.h"
 #include "engine_workers.h"
 #include "film_player.h"
-#include "frame_limit.h"
 #include "game_text.h"
 #include "menu_entries.h"
 #include "picture_size.h"
 #include "settings_menu.h"
+#include "snowdrop/frame_limit.h"
+
+#include <main_symbols.hpp>
 
 namespace sparks::sparks_of_hope {
 
@@ -30,7 +32,8 @@ class SparksOfHope final : public TitlePart {
 public:
   explicit SparksOfHope(const TitleSetup &setup)
       : menu_(repair(setup), menu_entries(setup.options, setup.updates)), pages_(setup.game, menu_.list_rules()),
-        words_(setup.game, menu_.texts()), limit_(setup.game), buttons_(setup.game) {}
+        words_(setup.game, menu_.texts()),
+        limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most), buttons_(setup.game) {}
 
   void limit_frames(float pictures_per_second) override {
     limit_.set(pictures_per_second);
@@ -43,7 +46,7 @@ private:
   SettingsMenu menu_;
   DataPages pages_;
   GameText words_;
-  FrameLimit limit_;
+  snowdrop::FrameLimit limit_;
   ButtonPictures buttons_;
 };
 

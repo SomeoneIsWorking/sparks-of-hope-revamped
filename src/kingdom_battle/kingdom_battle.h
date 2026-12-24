@@ -1,5 +1,6 @@
 #pragma once
 
+#include "kingdom_battle/build.h"
 #include "title.h"
 
 namespace sparks::kingdom_battle {
@@ -11,6 +12,7 @@ inline constexpr Title kTitle{.program_id = 0x010067300059A000,
                               .window_title = "Mario + Rabbids Kingdom Battle",
                               .folder = "kingdom-battle",
                               .most_workers = kConsoleWorkers,
+                              .build = kBuild,
                               .make_part = make_part};
 
 } // namespace sparks::kingdom_battle

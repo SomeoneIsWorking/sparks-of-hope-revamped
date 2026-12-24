@@ -20,21 +20,23 @@ add_executable(sparks-of-hope
   src/file_judge.cpp
   src/game_files.cpp
   src/help.cpp
+  src/known_build.cpp
   src/player_options.cpp
   src/scripted_controller.cpp
   src/setup_screen.cpp
   src/title.cpp
   src/updates.cpp
   src/kingdom_battle/kingdom_battle.cpp
+  src/kingdom_battle/picture_size.cpp
+  src/snowdrop/frame_limit.cpp
+  src/snowdrop/picture_size.cpp
   src/sparks_of_hope/battle_groups.cpp
   src/sparks_of_hope/button_pictures.cpp
   src/sparks_of_hope/collector_threads.cpp
   src/sparks_of_hope/data_pages.cpp
   src/sparks_of_hope/engine_workers.cpp
   src/sparks_of_hope/film_player.cpp
-  src/sparks_of_hope/frame_limit.cpp
   src/sparks_of_hope/game_text.cpp
-  src/sparks_of_hope/known_build.cpp
   src/sparks_of_hope/menu_entries.cpp
   src/sparks_of_hope/picture_size.cpp
   src/sparks_of_hope/script_nodes.cpp
@@ -69,7 +71,9 @@ target_link_libraries(sparks-of-hope PRIVATE setup_ui::setup_ui)
 
 include(external/symbol-constants/cmake/symbol_constants.cmake)
 symbol_constants(sparks_symbols IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/external/decomp/config/images.toml" NAMESPACE sparks::symbols)
-target_link_libraries(sparks-of-hope PRIVATE sparks_symbols)
+# In this repository until the game has a decomp of its own, plan 0007.
+symbol_constants(kingdom_battle_symbols IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/config/images.toml" NAMESPACE sparks::symbols)
+target_link_libraries(sparks-of-hope PRIVATE sparks_symbols kingdom_battle_symbols)
 
 find_program(UV uv REQUIRED)
 file(GLOB button_art CONFIGURE_DEPENDS external/port-assets/sets/gamepad-flat/*)

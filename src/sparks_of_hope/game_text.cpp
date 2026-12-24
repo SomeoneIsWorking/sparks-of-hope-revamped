@@ -1,6 +1,6 @@
 #include "game_text.h"
 
-#include "known_build.h"
+#include "build.h"
 
 #include "switchport/cpu/arm64_code.h"
 #include "switchport/cpu/core.h"
@@ -16,7 +16,7 @@ namespace sparks::sparks_of_hope {
 namespace arm64 = switchport::cpu::arm64;
 
 GameText::GameText(switchport::Game &game, Texts texts) : texts_(std::move(texts)) {
-  const std::uint64_t base = known_program(game).base;
+  const std::uint64_t base = known_program(game, kBuild).base;
   switchport::kernel::Process &process = game.process();
   const std::uint64_t found = base + symbols::main::localization_text_found;
   const std::uint64_t assign = base + symbols::main::string_assign;

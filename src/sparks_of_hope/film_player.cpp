@@ -1,6 +1,6 @@
 #include "film_player.h"
 
-#include "known_build.h"
+#include "build.h"
 
 #include "switchport/cpu/arm64_code.h"
 
@@ -13,7 +13,7 @@ namespace sparks::sparks_of_hope {
 namespace arm64 = switchport::cpu::arm64;
 
 void repair_film_player(switchport::Game &game) {
-  const std::uint64_t base = known_program(game).base;
+  const std::uint64_t base = known_program(game, kBuild).base;
   switchport::kernel::Process &process = game.process();
   const std::uint64_t load = base + symbols::main::bink_mutex_try_lock_load;
   const std::uint64_t next = base + symbols::main::bink_mutex_try_lock_thread;

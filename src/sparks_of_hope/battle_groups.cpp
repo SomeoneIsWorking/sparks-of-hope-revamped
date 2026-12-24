@@ -1,6 +1,6 @@
 #include "battle_groups.h"
 
-#include "known_build.h"
+#include "build.h"
 
 #include "switchport/cpu/arm64_code.h"
 
@@ -80,7 +80,7 @@ void check_next(switchport::kernel::Process &process, std::uint64_t base, const 
 } // namespace
 
 void repair_battle_groups(switchport::Game &game) {
-  const std::uint64_t base = known_program(game).base;
+  const std::uint64_t base = known_program(game, kBuild).base;
   switchport::kernel::Process &process = game.process();
   check_group(process, base);
   check_next(process,

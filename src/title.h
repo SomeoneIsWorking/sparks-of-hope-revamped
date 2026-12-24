@@ -1,5 +1,6 @@
 #pragma once
 
+#include "known_build.h"
 #include "player_options.h"
 #include "updates.h"
 
@@ -47,6 +48,8 @@ struct Title {
   std::string_view folder;
   /// The most threads its engine can use for a picture, which is what it gets.
   std::uint32_t most_workers;
+  /// The version the port plays.
+  KnownBuild build;
   /// Before the game starts. Throws `std::runtime_error` when the program is not the version the port knows.
   std::unique_ptr<TitlePart> (*make_part)(const TitleSetup &setup);
 };

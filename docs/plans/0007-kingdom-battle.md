@@ -46,5 +46,10 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
   not beside a console, without sound.
 - The next run the same day loaded that file and won the first battle (Learn the Basics); the graphics skipped nothing.
   The three missing graphics functions are still never called.
+- Frame rate, 2026-12-24, Fedora PC: 60 pictures a second at the title, walking and in the second battle, 30 with the option at 30. Game
+  time over real time is 0.9995 to 1.0000 at both; a walk of 1.5 s and back ends in the same places; an idle animation takes 2.65 s; the opening
+  film plays its 25 pictures a second at both.
+- Resolution: the second battle at 3840x2160 with 60 a second, the scene drawn at the whole size instead of the console's five sixths.
+  720p is right too, 1440p is not tried. Both options work from the environment and the file of options; the game's menu has no entries for them yet.
 - To look into: in the scenes after the opening film, a smeared texture on the ring of the washing machine and one close view of Rabbid
   Peach without eyes and hair. Seen once each, cause not known.

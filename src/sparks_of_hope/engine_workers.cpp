@@ -1,6 +1,6 @@
 #include "engine_workers.h"
 
-#include "known_build.h"
+#include "build.h"
 #include "title.h"
 
 #include "switchport/cpu/arm64_code.h"
@@ -21,7 +21,7 @@ inline constexpr std::uint32_t kAddWorkerToX10 = 0x8B334D4A; // add x10, x10, w1
 } // namespace
 
 void set_engine_workers(switchport::Game &game, std::uint32_t count) {
-  const std::uint64_t base = known_program(game).base;
+  const std::uint64_t base = known_program(game, kBuild).base;
   switchport::kernel::Process &process = game.process();
   if (count != kConsoleWorkers) {
     // Each worker's graphics context has a place in a table that ends after the third: move it to a page of its own.
