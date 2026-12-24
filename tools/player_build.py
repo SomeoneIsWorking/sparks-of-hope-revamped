@@ -33,15 +33,15 @@ def check_tools() -> None:
         raise SystemExit(f"missing: {', '.join(missing)}\n{command}")
 
 
-def publish_managed() -> None:
-    """Publishes the .NET libraries unless the ones there come from the same revisions."""
+def publish_managed(runtime: str = "linux-x64") -> None:
+    """Publishes the .NET libraries for the system unless the ones there come from the same revisions."""
     revisions = subprocess.run(
         ["git", "-C", SWITCHPORT, "rev-parse", *(f"HEAD:{source}" for source in MANAGED_SOURCES)],
         check=True, capture_output=True, text=True).stdout
-    stamp = SWITCHPORT / "build/managed/revisions"
+    stamp = SWITCHPORT / f"build/managed/revisions-{runtime}"
     if stamp.exists() and stamp.read_text() == revisions:
         return
-    subprocess.run([sys.executable, SWITCHPORT / "tools/build_managed.py"], check=True)
+    subprocess.run([sys.executable, SWITCHPORT / "tools/build_managed.py", "--runtime", runtime], check=True)
     stamp.write_text(revisions)
 
 

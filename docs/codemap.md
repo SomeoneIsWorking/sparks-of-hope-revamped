@@ -25,14 +25,19 @@
 | `src/data_pages.*` | Changes to the game's data as it is unpacked, `docs/data-pages.md` |
 | `src/control_channel.*` | The loopback port tools use |
 | `src/scripted_controller.*` | Player one's controller as tools hold it, otherwise the player's own |
+| `src/help.*` | The words of `--help`, on Windows in the console that started it |
 | `run.sh`, `bootstrap.py` | The player's start from a clone: build, then the game |
 | `recomplauncher.json` | What RecompLauncher asks for, passes on and shows as settings |
 | `tools/player_build.py` | Building `build/player` from the pinned submodules |
-| `tools/build_appimage.py`, `packaging/` | The Linux package, its checks, and its icon and menu entry, `docs/linux-package.md` |
+| `tools/package_parts.py` | What the packages share: compiler and libraries, build, licences, checks |
+| `tools/build_appimage.py`, `packaging/` | The Linux package, and its icon and menu entry, `docs/linux-package.md` |
+| `tools/build_windows_zip.py` | The Windows package, `docs/windows-package.md` |
+| `tools/draw_icon.py` | The Windows program's icon from the one in `packaging/`, during the build |
 | `tools/draw_buttons.py` | The pictures of buttons as masks, during the build |
 | `tools/list_accepted_files.py` | The CRC32 list of the setup window, from `recomplauncher.json`, during the build |
 | `tools/settings.py` | Reading `.env` for the tools |
 | `tools/install_shortcut.py` | This machine's menu and desktop entry |
+| `tools/run_wine.py` | One run of the Windows program under Wine, unseen, with its log |
 | `tools/run_hidden.py` | One hidden run with its log |
 | `tools/read_timeline.py` | Where the time of a picture goes in a running game |
 | `tools/survey_modules.py` | What the game's modules import and export |

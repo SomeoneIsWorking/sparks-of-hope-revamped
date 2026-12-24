@@ -27,3 +27,4 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S013 | The Switch runtime is a separate shared repository | verified | none | G004 | `external/switchport` |
 | S015 | The knowledge of the game's program is a repository of its own | verified | none | G004 | `external/decomp` |
 | S019 | A Linux package that starts on other systems | partial | S014, S017 | G001 | `docs/linux-package.md`: glibc 2.35, no library of the build machine; started on the ROG Ally; a visible window and other distributions are not tried |
+| S020 | A Windows version | partial | S014, S017 | G001 | Plan 0010, `docs/windows-package.md`: under Wine the setup window, the title, a world and a battle, and an update of itself; no real Windows PC has run it |

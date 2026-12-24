@@ -11,7 +11,12 @@ self_update::Options options(std::filesystem::path state_folder, const std::stri
   wanted.product = "Sparks of Hope: Revamped";
   wanted.repository = "SomeoneIsWorking/sparks-of-hope-revamped";
   wanted.version = SPARKS_VERSION;
+#ifdef _WIN32
+  wanted.asset = "Sparks_of_Hope_Revamped-windows-x86_64.zip";
+  wanted.program = "Sparks of Hope Revamped.exe";
+#else
   wanted.asset = "Sparks_of_Hope_Revamped-x86_64.AppImage";
+#endif
   wanted.keys = {SPARKS_UPDATE_KEYS};
   wanted.state_dir = std::move(state_folder);
 #ifdef SPARKS_RELEASE_BUILD

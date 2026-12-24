@@ -9,6 +9,7 @@
 #include "frame_limit.h"
 #include "game_files.h"
 #include "game_text.h"
+#include "help.h"
 #include "menu_entries.h"
 #include "picture_size.h"
 #include "player_options.h"
@@ -25,7 +26,6 @@
 
 #include <chrono>
 #include <exception>
-#include <iostream>
 #include <optional>
 #include <span>
 #include <stdexcept>
@@ -171,7 +171,7 @@ int main(int count, char **arguments) {
     }
     sparks::Config config = sparks::read_config(std::span(arguments, static_cast<std::size_t>(count)).subspan(1));
     if (config.help) {
-      std::cout << kHelp;
+      sparks::print_help(kHelp);
       return 0;
     }
     return self_update::finish(run(std::move(config)));

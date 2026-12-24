@@ -70,6 +70,7 @@ void open_log() {
   lucent::platform::Environment environment{};
   environment.home = variable("HOME");
   environment.xdg_state_home = variable("XDG_STATE_HOME");
+  environment.local_appdata = variable("LOCALAPPDATA");
   const std::optional<fs::path> state = launcher_folder().empty()
                                             ? lucent::platform::resolve_state_directory(kDataFolder, environment)
                                             : launcher_folder() / "logs";

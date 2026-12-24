@@ -1,15 +1,19 @@
 cmake_minimum_required(VERSION 3.24)
-project(sparks_of_hope VERSION 0.1.0 LANGUAGES C CXX)
+project(sparks_of_hope VERSION 0.1.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# The updater unpacks a ZIP on Windows.
+if(WIN32)
+  set(LUCENT_BUILD_ZIP ON CACHE BOOL "" FORCE)
+endif()
 set(SWITCHPORT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/switchport" CACHE PATH "switchport checkout")
 add_subdirectory("${SWITCHPORT_DIR}" switchport)
 
-add_executable(sparks-of-hope src/main.cpp src/button_pictures.cpp src/collector_threads.cpp src/config.cpp src/data_pages.cpp src/game_text.cpp src/picture_size.cpp src/menu_entries.cpp src/player_options.cpp src/settings_menu.cpp src/control_channel.cpp src/engine_workers.cpp src/film_player.cpp src/battle_groups.cpp src/file_judge.cpp src/game_files.cpp src/setup_screen.cpp src/frame_limit.cpp src/known_build.cpp src/updates.cpp src/script_nodes.cpp src/scripted_controller.cpp)
+add_executable(sparks-of-hope src/main.cpp src/button_pictures.cpp src/collector_threads.cpp src/config.cpp src/data_pages.cpp src/game_text.cpp src/help.cpp src/picture_size.cpp src/menu_entries.cpp src/player_options.cpp src/settings_menu.cpp src/control_channel.cpp src/engine_workers.cpp src/film_player.cpp src/battle_groups.cpp src/file_judge.cpp src/game_files.cpp src/setup_screen.cpp src/frame_limit.cpp src/known_build.cpp src/updates.cpp src/script_nodes.cpp src/scripted_controller.cpp)
 target_compile_options(sparks-of-hope PRIVATE -Wall -Wextra -Wpedantic -Werror)
 target_link_libraries(sparks-of-hope PRIVATE switchport::switchport)
 
@@ -52,3 +56,19 @@ add_custom_command(OUTPUT "${accepted_files}"
   DEPENDS tools/list_accepted_files.py recomplauncher.json README.md VERBATIM)
 target_sources(sparks-of-hope PRIVATE "${accepted_files}" "${button_glyphs}.cpp" "${button_glyphs}.h")
 target_include_directories(sparks-of-hope PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/made")
+
+if(WIN32)
+  target_platform_utf8_manifest(sparks-of-hope)
+  # Every thread's stack has the size the program's file names; Linux gives 8 MB.
+  target_link_options(sparks-of-hope PRIVATE -Wl,--stack,8388608)
+  set_target_properties(sparks-of-hope PROPERTIES WIN32_EXECUTABLE ON)
+  set(icon "${CMAKE_CURRENT_BINARY_DIR}/made/icon")
+  file(GENERATE OUTPUT "${icon}.rc" CONTENT "1 ICON \"icon.ico\"\n")
+  add_custom_command(OUTPUT "${icon}.ico"
+    COMMAND "${UV}" run --frozen --project "${CMAKE_CURRENT_SOURCE_DIR}" python "${CMAKE_CURRENT_SOURCE_DIR}/tools/draw_icon.py" "${icon}.ico"
+    DEPENDS tools/draw_icon.py packaging/icon.svg VERBATIM)
+  set_source_files_properties("${icon}.rc" PROPERTIES OBJECT_DEPENDS "${icon}.ico")
+  target_sources(sparks-of-hope PRIVATE "${icon}.rc")
+  add_custom_command(TARGET sparks-of-hope POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_RUNTIME_DLLS:sparks-of-hope> $<TARGET_FILE_DIR:sparks-of-hope> COMMAND_EXPAND_LISTS)
+endif()

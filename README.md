@@ -15,7 +15,8 @@ What does not, or is not known yet:
 - the add-ons are loaded, but none has been played
 - wide screens show black bars
 - the first minutes stutter now and then, while the game's code and shaders are translated for the PC
-- other systems than Linux on a 64-bit PC; it has run on two machines, both with AMD graphics
+- a real Windows PC: the Windows version has been tried under Wine only, up to the first world and a battle there
+- NVIDIA and Intel graphics: it has run on two machines, both with AMD graphics
 
 [docs/project-state.md](docs/project-state.md) has the exact state.
 
@@ -53,14 +54,21 @@ for the three again at the next start.
 
 ## Starting it
 
-Linux with glibc 2.35 or newer (Ubuntu 22.04 and later) on a 64-bit PC with a Vulkan graphics card. Download
-`Sparks_of_Hope_Revamped-x86_64.AppImage` from the [releases](https://github.com/SomeoneIsWorking/sparks-of-hope-revamped/releases),
-allow it to run (`chmod +x`, or the file's properties) and start it. It keeps itself up to date from Settings, Interface, Updates.
+A 64-bit PC with a Vulkan graphics card. Downloads are on the [releases](https://github.com/SomeoneIsWorking/sparks-of-hope-revamped/releases) page.
+Both keep themselves up to date from Settings, Interface, Updates.
 
-From source: `./run.sh` in a clone builds what is needed and starts the game; a missing build tool is named with the command
+**Windows 10 or 11:** unpack `Sparks_of_Hope_Revamped-windows-x86_64.zip` into a folder of its own and start
+`Sparks of Hope Revamped.exe`. Windows may warn about an unknown publisher; "More info", "Run anyway" starts it.
+
+**Linux** with glibc 2.35 or newer (Ubuntu 22.04 and later): allow
+`Sparks_of_Hope_Revamped-x86_64.AppImage` to run (`chmod +x`, or the file's properties) and start it. On Linux it is much faster
+than the Windows version under Wine or Proton.
+
+From source, on Linux: `./run.sh` in a clone builds what is needed and starts the game; a missing build tool is named with the command
 that installs it.
 
 Saves are kept in `~/.config/sparks-of-hope-revamped/saves`, the last run's log in `~/.local/state/sparks-of-hope-revamped`.
+On Windows they are in `%APPDATA%\sparks-of-hope-revamped\saves` and `%LOCALAPPDATA%\sparks-of-hope-revamped\state`.
 
 ## Controls
 
