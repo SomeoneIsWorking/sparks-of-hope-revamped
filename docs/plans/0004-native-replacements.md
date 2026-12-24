@@ -38,4 +38,16 @@ and work goes on only where one of them stays below 60.
 - The winter world, 48 to 55, settled spring world 60. In winter the four workers' own code is most of the path, no function above 0.4 ms
   of a picture of 20.7; 4 ms of it a ready worker waits for its core, 2.8 of them behind the drawing thread (#16) on core 2.
 - Letting threads take any idle core was tried: 54.7 and 50.0 without, 55.2 and 53.7 with, and more processor time. Not proven, not landed.
-- Nothing replaced yet.
+- Measured again after 0.1.2 (2026-12-24, ROG Ally, alone, balanced power, stretches of 24 s): walking on Beacon Beach 56.7,
+  56.4 in one run and 56.3, 54.1 in another, standing there 60; the winter world 50.3, 52.0 walking, and 47 to 50 in the conversation before
+  it in another run. Neither holds 60, so work went on.
+- What the pictures wait for, one after another: 15 ms of the workers' own code, spread over many functions, 1 ms of the main thread, and 2.9 ms
+  in which a ready worker waits for its own core although on average half of the four are idle, half of it behind the drawing thread on core 2.
+- Free cores landed: a ready thread takes any idle core (`Title::free_cores`, switchport `docs/threads.md`). Compared within one run, turned on
+  and off every 8 s, four times each: Beacon Beach 58.7, 59.1, 58.9, 57.6 with it and 56.7, 56.4, 55.1, 54.7 without; the winter world 51.7,
+  55.1, 55.2, 56.7 with it and 49.1, 51.4, 54.6, 53.7 without, in another run 53.6 to 55.1 against 48.6 to 52.0. The waiting falls to 1.2 ms. It costs a
+  tenth more processor time a second. That it helps now and did not before may be due to the translations all cores share since 0.1.2.
+- Free cores in other places, one run each: the battle with four large enemies and the castle hold 60, and all five starts went well.
+- Tried and left out: one or two spare cores beside the four, 53.2 to 54.7 in the winter world against 53.6 to 55.1 without. The drawing thread's sleep
+  of 1 ms between two looks at its queue stands for less than 0.2 ms of the path, and the main thread waits less than 0.1 ms for a core, so neither was changed.
+- Nothing replaced: what is left is 1 to 2 ms too much of the workers' code, with no function that stands out.

@@ -28,6 +28,10 @@ picture of 20.7.
 - An earlier trial, letting threads take any idle one of the four cores, gave 55.2 and 53.7 pictures a second against 54.7 and 50.0, with
   more processor time: inside the spread, not landed. That trial still had one translation cache for each core.
 
+- With the shared translations the same trial does pay: 2 to 3 pictures a second more, landed on 2026-12-24 (plan 0004). Two more threads of the PC
+  beside the four brought nothing on top, so this plan has little left to win in those scenes: about 1 ms of waiting, most of it handing over.
+- The program never asks which core it is on, so it keeps no data for each core (`external/decomp/docs/notes/threads.md`).
+
 ## Proof
 
 A small test without the game first: many threads with the kernel's locks, for right results and time. Then the winter world and the walk on

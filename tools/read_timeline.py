@@ -54,6 +54,8 @@ def chain(spans: list[Span], start: int, stop: int) -> list[Step]:
     presents = [span.end for span in spans if span.track == PRESENT]
     presenter = collections.Counter(
         span.id for span in spans if span.track < CORES for time in presents if span.begin <= time <= span.end)
+    if not presenter:
+        return []  # the thread that shows it is still in its turn, which is not in the timeline yet
     thread = presenter.most_common(1)[0][0]
     steps, held_up = [], []
     time, index = stop, at(thread, stop)
@@ -135,10 +137,11 @@ def main() -> int:
         print(f"  #{thread:<3} {names.get(thread, ''):28} {ran[thread]:6.2f} ms in {len(waits) / pictures:5.1f} runs; "
               f"started {waits[len(waits) // 2]:.3f} ms after it could, 95% within {waits[int(len(waits) * 0.95)]:.3f}")
     if arguments.chain:
-        print("the path to the last picture, ms a picture:")
+        print("the path from each picture back to the one before, ms a picture:")
         spent = collections.Counter()
-        for step in chain(spans, start, stop):
-            spent[f"#{step.thread} {step.what}"] += max(step.end - max(step.begin, start), 0)
+        for before, after in zip(shown, shown[1:]):
+            for step in chain([span for span in spans if span.end > before and span.begin <= after], before, after):
+                spent[f"#{step.thread} {step.what}"] += max(step.end - max(step.begin, before), 0)
         for what, ticks in spent.most_common(20):
             print(f"  {ticks / TICKS_PER_MS / pictures:6.2f} {what}")
     if arguments.picture:

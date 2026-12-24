@@ -172,6 +172,10 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     title_.limit_frames(limit);
     return Response::text(200, "OK", "set\n");
   }
+  if (path == "/free-cores") {
+    game_.process().scheduler().set_free_cores(request.query() != "0");
+    return Response::text(200, "OK", "set\n");
+  }
   if (path == "/timeline") {
     return Response::text(200, "OK", game_.process().timeline().describe());
   }
@@ -207,7 +211,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
       404,
       "Not Found",
       "/threads /timeline /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
-      "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /quit\n");
+      "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /free-cores?0 /quit\n");
 }
 
 lucent::http::Response ControlChannel::move_pad(std::string_view query) const {
