@@ -11,7 +11,6 @@ inline constexpr Title kTitle{.program_id = 0x010067300059A000,
                               .window_title = "Mario + Rabbids Kingdom Battle",
                               .folder = "kingdom-battle",
                               .most_workers = kConsoleWorkers,
-                              .free_cores = false,
                               .make_part = make_part};
 
 } // namespace sparks::kingdom_battle

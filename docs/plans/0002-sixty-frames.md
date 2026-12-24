@@ -20,7 +20,7 @@ so nothing else is changed. `external/decomp/docs/notes/frame-rate.md` has the d
 - The largest cost was the runtime's (switchport issue 0015); a fourth worker thread adds a little (`docs/engine-workers.md`).
 - Game time over real time is 0.998 to 1.006 at both rates.
 - Three walks of 1.5 s at the castle end in the same places at 30 and at 60; the start-up films are within about a second of each other.
-- With free cores, 2026-12-24 (plan 0004): walking on Beacon Beach 56 to 59, the longest of 552 pictures 22 ms.
+- With free cores, which are off by default (2026-12-24, plan 0004): walking on Beacon Beach 56 to 59, the longest of 552 pictures 22 ms.
 - Left: the Fedora PC, sound at 60 by ear, and walking at a steady 60 on the Ally.
 
 ## Done when

@@ -151,7 +151,6 @@ void Config::use(const Title &title) {
   if (!needed_folder.empty()) {
     game.shipped_history_folder = needed_folder / title.folder;
   }
-  game.free_cores = title.free_cores;
   game.cores = workers.value_or(title.most_workers);
   if (game.cores < kConsoleWorkers || game.cores > title.most_workers) {
     throw std::runtime_error(
