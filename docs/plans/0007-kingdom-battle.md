@@ -51,5 +51,9 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
   film plays its 25 pictures a second at both.
 - Resolution: the second battle at 3840x2160 with 60 a second, the scene drawn at the whole size instead of the console's five sixths.
   720p and 1440p are right too. Both options work from the environment and the file of options; the game's menu has no entries for them yet.
+- The window that asks for the files takes either game and names what is wrong for the game at hand (setup trial, 2026-12-24: each game's right
+  files, Kingdom Battle with the other game's update, an add-on). RecompLauncher's entry knows both. Kingdom Battle has its own lists of what
+  to translate in advance, from runs over title, opening film, first scenes and the first two battles: 415,904 blocks and 559 shaders.
+  A start without a history of its own used them: title, menu, file, chapter and pause menu needed 40 blocks and no shader beyond them.
 - To look into: in the scenes after the opening film, a smeared texture on the ring of the washing machine and one close view of Rabbid
   Peach without eyes and hair. Seen once each, cause not known.

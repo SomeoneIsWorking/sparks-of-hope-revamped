@@ -90,10 +90,15 @@ target_sources(sparks-of-hope PRIVATE "${accepted_files}" "${button_glyphs}.cpp"
 target_include_directories(sparks-of-hope PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/made")
 
 # What earlier runs of the game needed, beside the program.
-file(GLOB needed_lists CONFIGURE_DEPENDS data/needed/*)
-add_custom_target(needed_lists ALL
-  COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/needed"
-  COMMAND "${CMAKE_COMMAND}" -E copy_if_different ${needed_lists} "${CMAKE_CURRENT_BINARY_DIR}/needed" VERBATIM)
+file(GLOB_RECURSE needed_lists CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/data/needed" data/needed/*)
+set(copy_needed_lists)
+foreach(list IN LISTS needed_lists)
+  cmake_path(GET list PARENT_PATH folder)
+  list(APPEND copy_needed_lists
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/needed/${folder}"
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/data/needed/${list}" "${CMAKE_CURRENT_BINARY_DIR}/needed/${list}")
+endforeach()
+add_custom_target(needed_lists ALL ${copy_needed_lists} VERBATIM)
 
 if(WIN32)
   target_platform_utf8_manifest(sparks-of-hope)

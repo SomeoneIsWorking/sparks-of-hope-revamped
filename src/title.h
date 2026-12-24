@@ -8,6 +8,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <span>
 #include <string_view>
 
 namespace sparks {
@@ -41,6 +42,7 @@ struct TitleSetup {
 /// One of the games the port plays.
 struct Title {
   std::uint64_t program_id;
+  /// After "Mario + Rabbids".
   std::string_view name;
   std::string_view window_title;
   /// Where its saves, its history and its list of what to translate are, within the port's folders. The first game's is
@@ -53,6 +55,11 @@ struct Title {
   /// Before the game starts. Throws `std::runtime_error` when the program is not the version the port knows.
   std::unique_ptr<TitlePart> (*make_part)(const TitleSetup &setup);
 };
+
+/// All of them.
+[[nodiscard]] std::span<const Title *const> titles();
+/// Null for a game the port does not play.
+[[nodiscard]] const Title *find_title(std::uint64_t program_id);
 
 /// The title of a game's packages. Throws `std::runtime_error` for a game the port does not play.
 [[nodiscard]] const Title &title_of(const switchport::GameOptions &game);

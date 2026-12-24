@@ -8,6 +8,7 @@ This is early work. What works:
 - the title, the opening at Peach's Castle, the flight to Beacon Beach and the first battle there, played through
 - controllers and the keyboard
 - saves, sound, films
+- the first game, Mario + Rabbids Kingdom Battle, as a beginning: from its title through its first battle, at 60 frames a second and up to 4K
 
 What does not, or is not known yet:
 
@@ -46,8 +47,10 @@ No game file, key or asset is included; you bring your own copy of the game, its
 
 | File | Known copy | CRC32 |
 |---|---|---|
-| The game, XCI or NSP | Game card (World), full size | `8C52BB25` |
-| Its last update, NSP | 1.6.2225577 (World) | `41C4FA64` |
+| Sparks of Hope, XCI or NSP | Game card (World), full size | `8C52BB25` |
+| its last update, NSP | 1.6.2225577 (World) | `41C4FA64` |
+| or Kingdom Battle, XCI or NSP | Game card (USA, Europe), full size | `799D8D9A` |
+| its last update, NSP | 1.9.589692 | `C04FCBEB` |
 | `prod.keys` | from your own Switch | every console's differs |
 
 Other copies work too if they hold the same game: a file is judged by what it opens to, not by its name or CRC32. The files

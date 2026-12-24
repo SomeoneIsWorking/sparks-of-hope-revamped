@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <string>
+#include <vector>
 
 namespace sparks {
 
@@ -15,8 +16,9 @@ enum class FileRole : std::uint8_t { None, Keys, Game, Update };
 [[nodiscard]] FileRole
 recognise(const std::filesystem::path &file, const std::filesystem::path &keys, std::string &reason);
 
-/// Whether a package is an add-on of this game.
-[[nodiscard]] bool is_add_on(const std::filesystem::path &file);
+/// The packages in a folder that are add-ons of the chosen game, by name.
+[[nodiscard]] std::vector<std::filesystem::path> add_ons_beside(const std::filesystem::path &folder,
+                                                                const GameFiles &files);
 
 /// Opens the three together. Returns what is wrong in the player's words, or nothing.
 [[nodiscard]] std::string judge(const GameFiles &files);

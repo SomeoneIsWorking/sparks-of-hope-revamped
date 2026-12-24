@@ -27,9 +27,9 @@
 namespace {
 
 constexpr std::string_view kProduct = "Sparks of Hope: Revamped";
-constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope from your own files.\n\n"
+constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope or Kingdom Battle from your own files.\n\n"
                                    "  --game=<file>    the game, XCI or NSP\n"
-                                   "  --update=<file>  its update 1.6.2225577, NSP\n"
+                                   "  --update=<file>  its last update, NSP\n"
                                    "  --keys=<file>    prod.keys of your Switch\n"
                                    "  --choose-files   ask for the three again\n\n"
                                    "Without the three a window asks for them the first time.\n";

@@ -5,16 +5,23 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Mario + Rabbids Sparks of Hope (.xci or .nsp)",
+      "label": "Mario + Rabbids Sparks of Hope or Kingdom Battle (.xci or .nsp)",
       "formats": [{ "type": "file", "extensions": ["xci", "nsp"] }],
-      "dumps": [{ "name": "Game card (World), full size", "size": 7985954816, "crc32": "8c52bb25" }]
+      "dumps": [
+        { "name": "Sparks of Hope, game card (World), full size", "size": 7985954816, "crc32": "8c52bb25" },
+        { "name": "Kingdom Battle, game card (USA, Europe), full size", "size": 3992977408, "crc32": "799d8d9a" }
+      ]
     },
     {
       "id": "update",
-      "label": "Its update 1.6.2225577 (.nsp)",
+      "label": "Its last update (.nsp)",
+      "help": "1.6.2225577 for Sparks of Hope, 1.9.589692 for Kingdom Battle.",
       "role": "update",
       "formats": [{ "type": "file", "extensions": ["nsp"] }],
-      "dumps": [{ "name": "Update 1.6.2225577 (World)", "size": 613439662, "crc32": "41c4fa64" }]
+      "dumps": [
+        { "name": "Sparks of Hope, update 1.6.2225577 (World)", "size": 613439662, "crc32": "41c4fa64" },
+        { "name": "Kingdom Battle, update 1.9.589692", "size": 1101054335, "crc32": "c04fcbeb" }
+      ]
     },
     {
       "id": "keys",
@@ -28,7 +35,7 @@
     "program": ["Sparks of Hope Revamped.exe", "Sparks_of_Hope_Revamped-x86_64.AppImage", "AppRun"],
     "args": ["--game={input:game}", "--update={input:update}", "--keys={input:keys}"]
   },
-  "saves": ["{data}/saves", "{data}/options.cfg"],
+  "saves": ["{data}/saves", "{data}/kingdom-battle/saves", "{data}/options.cfg"],
   "config": [{ "id": "main", "format": "ini", "file": [{ "path": "{data}/options.cfg" }] }],
   "settings": [
     {

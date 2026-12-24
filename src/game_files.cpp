@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <array>
 #include <fstream>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -25,19 +26,6 @@ struct Line {
 constexpr std::array kLines{Line{.name = "keys", .file = &GameFiles::keys},
                             Line{.name = "game", .file = &GameFiles::game},
                             Line{.name = "update", .file = &GameFiles::update}};
-
-void add_add_ons(const fs::path &folder, std::vector<fs::path> &packages) {
-  std::error_code unreadable;
-  std::vector<fs::path> found;
-  for (const auto &entry : fs::directory_iterator(folder, unreadable)) {
-    if (is_package_named(entry.path(), ".nsp") && entry.is_regular_file(unreadable) &&
-        std::ranges::find(packages, entry.path()) == packages.end() && is_add_on(entry.path())) {
-      found.push_back(entry.path());
-    }
-  }
-  std::ranges::sort(found);
-  packages.insert(packages.end(), found.begin(), found.end());
-}
 
 } // namespace
 
@@ -78,9 +66,9 @@ bool is_package_named(const fs::path &file, std::string_view form) {
 
 std::vector<fs::path> packages_of(const GameFiles &files) {
   std::vector<fs::path> packages{files.game, files.update};
-  add_add_ons(files.game.parent_path(), packages);
-  if (files.update.parent_path() != files.game.parent_path()) {
-    add_add_ons(files.update.parent_path(), packages);
+  for (const fs::path &folder : std::set{files.game.parent_path(), files.update.parent_path()}) {
+    const std::vector<fs::path> add_ons = add_ons_beside(folder, files);
+    packages.insert(packages.end(), add_ons.begin(), add_ons.end());
   }
   lucent::info("files", "{} add-ons beside the game", packages.size() - 2);
   return packages;

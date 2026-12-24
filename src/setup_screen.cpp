@@ -40,7 +40,7 @@ constexpr std::array kAsked{
           .file = &GameFiles::game},
     Asked{.key = "update",
           .name = "the update",
-          .label = "Its update 1.6.2225577 (NSP)",
+          .label = "Its last update (NSP)",
           .role = FileRole::Update,
           .file = &GameFiles::update},
     Asked{.key = "keys",
@@ -105,7 +105,7 @@ private:
 setup_ui::Config screen(std::shared_ptr<fs::path> keys) {
   setup_ui::Config config;
   config.title = "Sparks of Hope: Revamped";
-  config.message = "Choose your own copy of the game, its last update and your Switch's keys.";
+  config.message = "Choose your own copy of Sparks of Hope or Kingdom Battle, its last update and your Switch's keys.";
   config.hint = "You can choose all three at once, or drop them here.";
   for (const AcceptedFile &file : kAcceptedFiles) {
     config.hint += std::format("\n{}: CRC32 {}", file.name, file.crc32);
