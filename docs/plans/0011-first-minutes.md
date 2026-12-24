@@ -18,9 +18,17 @@ translated already; 623 shaders took 0.9 s to translate and 3.7 s in the graphic
 1. Translated code is shared by all cores, and cores translate at the same time (switchport `docs/translation.md`).
 2. The translator itself does less for each block.
 3. Kept between starts, in the player's data folder: which blocks of code were reached, and which shaders with which state. At the next
-   start, threads of low priority translate and build them while the logos show. Preparing shaders ahead was asked for too, on the same day. The translated code itself is not kept: a new version
-   of the port could not use it. These files are the player's own and never leave the PC.
-4. On the very first start, shaders are built on other threads as soon as the game loads them.
+   start, threads of low priority translate and build them while the logos show. Preparing shaders ahead was asked for too, on the same day. These files are the player's own and never leave the PC.
+4. The very first start is covered by a list that comes with the port (asked for on 2026-12-24): which addresses were reached, how
+   often, and facts seen while playing, with no code or bytes of the game. It is gathered from play, the user's own sessions
+   included, one merged file for each version of the game. The port's own recompiler works through it on the player's device before play, with
+   a progress bar that can be skipped, and again when the port, the game's files, the processor or a mod changes. The player's own list
+   stays beside it, and the recompiler still translates whatever neither has.
+5. Shaders join that step as far as a list can name them without holding game data: the shader's hash and its state.
+6. Functions that run often may be optimised more in that step than there is time for during play.
+
+Before 4 is built, the replay shows what the list saves at a first start, how long the preparation takes on the ROG Ally, and whether
+keeping the translated code itself beats translating again.
 
 ## Progress
 
@@ -28,3 +36,6 @@ translated already; 623 shaders took 0.9 s to translate and 3.7 s in the graphic
   run, 22.6 s before, 16.1 with shared code, 11.4 with cores translating at the same time, 6.1 with the lighter translator.
 - Ruled out: translating ahead along the branches of what was reached. The cores had 30% fewer blocks to do, lost the same time, and
   there was 40% more code.
+- Two starts of the game on the ROG Ally, to walking on Beacon Beach, nothing kept before the first: 8.6 s of translating at the first,
+  0.05 s at the second. Of 494 shaders only 256 were written down, because the hash that tells contents apart ignored bytes 8 to 15 when the
+  first eight are zero; fixed.
