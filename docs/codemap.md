@@ -4,7 +4,7 @@
 |---|---|
 | `src/main.cpp` | Putting the parts together |
 | `src/title.*` | The games the port plays, and what it asks of the part for each; the game is told by its packages |
-| `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007 |
+| `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007, `docs/kingdom-battle-program.md` |
 | `src/sparks_of_hope/` | What belongs to Sparks of Hope alone, tied to the addresses and data of its one known version: |
 | `src/sparks_of_hope/sparks_of_hope.*` | Putting that part together |
 | `src/sparks_of_hope/engine_workers.*` | How many threads share the work of a picture, `docs/engine-workers.md` |

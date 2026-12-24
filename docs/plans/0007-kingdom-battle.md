@@ -36,3 +36,8 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 - `SPARKS_GAME_FOLDER` finds a package whose name ends in a checksum, such as `.nsp_c04fcbeb`.
 - What a title remembers between runs, its saves and the lists of what to translate in advance (plan 0011) are kept for each title apart:
   those of Kingdom Battle in the folder `kingdom-battle` beside or below those of Sparks of Hope, which stay where they were.
+- First pictures on 2026-12-24, in the first run: it loads, starts and plays the Snowdrop film (hidden run, `/frame` after 27 s). Of the
+  graphics functions it asks for, the two above were missing and are there now; three more (`nvnDeviceWalkDebugDatabase` and the two for
+  sample locations) are looked up and answered with nothing.
+- Next: its compute shaders are refused (267 in 40 s, "a shader's code starts with"), because their code does not begin with the mark
+  that Sparks of Hope's have, so nothing is computed yet.
