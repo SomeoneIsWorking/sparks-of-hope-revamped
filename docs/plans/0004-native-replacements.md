@@ -9,6 +9,9 @@ Asked for on 2026-12-23: try the heaviest scenes of the game, and make them fast
 translated functions where that pays. Confirmed on 2026-12-24, during the work on the first minutes' stutter: anything heavy may be
 made native wherever it fits, there too.
 
+Added on 2026-12-24: this may be left out where the game already runs well enough. So the slow scenes are measured again with 0.1.2 first,
+and work goes on only where one of them stays below 60.
+
 ## Design
 
 1. A set of heavy scenes, each reached again by the same steps from a kept save: walking on Beacon Beach, a battle with many
