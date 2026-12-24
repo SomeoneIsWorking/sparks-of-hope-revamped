@@ -11,7 +11,7 @@
 #include <cstring>
 #include <utility>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
 
@@ -53,4 +53,4 @@ GameText::GameText(switchport::Game &game, Texts texts) : texts_(std::move(texts
   process.write_code(found, std::array{arm64::page_of(16, {found, code}), arm64::jump(16)});
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

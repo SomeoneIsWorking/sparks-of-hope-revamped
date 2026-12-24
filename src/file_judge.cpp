@@ -1,6 +1,7 @@
 #include "file_judge.h"
 
-#include "known_build.h"
+#include "sparks_of_hope/known_build.h"
+#include "sparks_of_hope/sparks_of_hope.h"
 
 #include "switchport/loader/game_packages.h"
 #include "switchport/loader/program_image.h"
@@ -20,7 +21,7 @@ using switchport::loader::PackageSurvey;
 
 namespace {
 
-inline constexpr std::uint64_t kTitle = 0x0100317013770000;
+inline constexpr std::uint64_t kTitle = sparks_of_hope::kTitle.program_id;
 inline constexpr std::uint64_t kUpdate = kTitle + 0x800;
 inline constexpr std::uint64_t kAddOns = kTitle + 0x1000;
 inline constexpr std::uint64_t kAddOnIndex = 0xFFF;
@@ -132,7 +133,7 @@ std::string judge(const GameFiles &files) {
     if (!program) {
       return "The game's file is damaged: its program is missing.";
     }
-    if (!is_known_build(switchport::loader::unpack_program("main", *program).build_id)) {
+    if (!sparks_of_hope::is_known_build(switchport::loader::unpack_program("main", *program).build_id)) {
       return files.update.filename().string() + " is not update 1.6.2225577, the last one, which is needed.";
     }
     return {};

@@ -6,8 +6,8 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
 
 | Part | Owner |
 |---|---|
-| Which settings there are, and what a choice does | `menu_entries`, `src/menu_entries.*` |
-| The cards and the presses | `SettingsMenu`, `src/settings_menu.*` |
+| Which settings there are, and what a choice does | `menu_entries`, `src/sparks_of_hope/menu_entries.*` |
+| The cards and the presses | `SettingsMenu`, `src/sparks_of_hope/settings_menu.*` |
 | Their words | `GameText`, `docs/game-text.md` |
 | The choices and their file | `PlayerOptions`, `src/player_options.*` |
 
@@ -24,7 +24,7 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
 - **A press to either side.** The script has one node for less and one for more, both choosing by identity. For these the port
   changes its own option there and sends the script on to the sound of a change. A card can also stand for a state instead of a choice
   (`Entry::act`): then only a press to the right does something.
-- **Which node is which** is read from the wires of the loaded script (`ScriptNodes`, `src/script_nodes.*`), never from node numbers: those differ
+- **Which node is which** is read from the wires of the loaded script (`ScriptNodes`, `src/sparks_of_hope/script_nodes.*`), never from node numbers: those differ
   between the title's menu and the pause menu.
 - **Reset** (confirmed) leads through one node of the script with an output for each section. The port sets back its own
   settings of that section there.

@@ -17,6 +17,8 @@ are only read.
   told before the keys are there. With all three the game is opened and its version compared with the known one (`known_build`).
 - **No CRC32 is computed.** It is for the player to compare; reading 8 GB would take long and other good copies exist.
 - **Add-ons** of the game that lie beside the game or the update are loaded too.
+- **Which game** the packages hold decides the title's part (`title_of`, `src/title.*`). The window still knows Sparks of Hope only;
+  Kingdom Battle starts by `SPARKS_GAME_FOLDER`.
 - **RecompLauncher** names the files by argument. All that is written goes to `RECOMPLAUNCHER_DATA`, and its Big Picture mode starts
   full screen for that run.
 

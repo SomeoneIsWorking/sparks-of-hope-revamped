@@ -5,7 +5,7 @@
 #include <optional>
 #include <vector>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 /// The nodes of one of the game's compiled scripts and how they are wired. See docs/settings-menu.md.
 class ScriptNodes {
@@ -32,4 +32,4 @@ private:
   std::uint16_t wires_kind_ = 0;
 };
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

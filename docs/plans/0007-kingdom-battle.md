@@ -31,4 +31,8 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 ## Progress
 
 - Started on 2026-12-24, on the branch `kingdom-battle` in a worktree of its own, landing on `main` in small steps.
-- What a title remembers between runs and the lists of what to translate in advance (plan 0011) are kept for each title apart.
+- The program is split: `src/sparks_of_hope` holds what is tied to that game, `src/kingdom_battle` what will be tied to this one, and
+  `src/title.*` chooses by the title in the player's packages. The window, input, options, updates and control channel are shared.
+- `SPARKS_GAME_FOLDER` finds a package whose name ends in a checksum, such as `.nsp_c04fcbeb`.
+- What a title remembers between runs, its saves and the lists of what to translate in advance (plan 0011) are kept for each title apart:
+  those of Kingdom Battle in the folder `kingdom-battle` beside or below those of Sparks of Hope, which stay where they were.

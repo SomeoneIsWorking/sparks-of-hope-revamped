@@ -1,13 +1,17 @@
 #pragma once
 
-#include "picture_size.h"
-
 #include <lucent/cvar.hpp>
 
 #include <atomic>
+#include <cstdint>
 #include <filesystem>
 
 namespace sparks {
+
+/// The console's lines of a picture on a television.
+inline constexpr long kConsoleLines = 1080;
+inline constexpr long kLeastLines = 720;
+inline constexpr long kMostLines = 2160;
 
 /// One choice of the player. The game's threads read and set it, the main thread keeps it.
 template <typename Value> class Option {

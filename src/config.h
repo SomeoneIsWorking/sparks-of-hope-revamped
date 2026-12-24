@@ -2,6 +2,7 @@
 
 #include "game_files.h"
 #include "setup_screen.h"
+#include "title.h"
 
 #include "switchport/game/game.h"
 
@@ -15,7 +16,7 @@ namespace sparks {
 
 /// Everything a run is told from outside, read once at start-up.
 struct Config {
-  /// Without packages when neither the command line nor the environment names them.
+  /// Without packages when neither the command line nor the environment names them; `use` fills in the rest.
   switchport::GameOptions game;
   /// The files the command line names; the rest is empty.
   GameFiles named_files;
@@ -25,18 +26,27 @@ struct Config {
   bool help = false;
   /// RecompLauncher started the game from its full screen mode.
   bool big_picture = false;
+  /// The saves of the first title.
+  std::filesystem::path save_folder;
   /// Holds the saves, the options and the choice of files.
   std::filesystem::path data_folder;
   /// The player's own choices, `PlayerOptions`.
   std::filesystem::path options_file;
   /// The player's choice of game files, `GameFiles`.
   std::filesystem::path files_file;
+  /// The lists that come with the port of what to translate in advance; empty when it cannot tell where it is.
+  std::filesystem::path needed_folder;
+  /// How many threads share the work of a picture, if a run is to have fewer than its title can use.
+  std::optional<std::uint32_t> workers;
   std::uint16_t control_port = 0;
   /// For tests: where new versions are looked for; empty for GitHub.
   std::string release_server;
   /// For tests: a controller of SDL's that the control channel moves.
   bool virtual_pad = false;
   std::optional<SetupTrial> setup_trial;
+
+  /// Gives the game the folders and the threads of its title. Throws `std::runtime_error` naming what is wrong.
+  void use(const Title &title);
 };
 
 /// A run by tools, which shows nothing on the screen.

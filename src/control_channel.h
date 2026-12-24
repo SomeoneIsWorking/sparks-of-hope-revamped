@@ -1,7 +1,7 @@
 #pragma once
 
-#include "frame_limit.h"
 #include "scripted_controller.h"
+#include "title.h"
 
 #include "switchport/game/game.h"
 #include "switchport/input/virtual_pad.h"
@@ -17,7 +17,7 @@ public:
   ControlChannel(std::uint16_t port,
                  switchport::Game &game,
                  ScriptedController &controller,
-                 FrameLimit &limit,
+                 TitlePart &title,
                  switchport::input::VirtualPad *pad);
 
 private:
@@ -26,7 +26,7 @@ private:
 
   switchport::Game &game_;
   ScriptedController &controller_;
-  FrameLimit &limit_;
+  TitlePart &title_;
   switchport::input::VirtualPad *pad_;
   lucent::http::Server server_;
 };

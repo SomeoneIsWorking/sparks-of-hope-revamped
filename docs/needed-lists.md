@@ -8,6 +8,8 @@
 Both are addresses, hashes and state. They hold no code and no data of the game, and are of use only with the version they were made from,
 1.6.2225577; for another one the port leaves them alone. The formats and what happens with them: switchport `docs/translation.md`.
 
+These two are of Sparks of Hope. Another title's go in a folder of its own below, named as in `src/title.h`.
+
 The build puts them into `needed` beside the program, and so do the packages.
 
 ## Adding runs

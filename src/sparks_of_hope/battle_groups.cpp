@@ -9,7 +9,7 @@
 #include <array>
 #include <cstdint>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
 
@@ -95,4 +95,4 @@ void repair_battle_groups(switchport::Game &game) {
               .count = 2});
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

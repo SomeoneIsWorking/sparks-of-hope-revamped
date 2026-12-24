@@ -7,7 +7,7 @@
 #include <span>
 #include <vector>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 /// Changes the game's data as it is unpacked, a page of at most 64 KiB at a time. See docs/data-pages.md.
 class DataPages {
@@ -30,4 +30,4 @@ private:
   std::vector<Rule> rules_;
 };
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

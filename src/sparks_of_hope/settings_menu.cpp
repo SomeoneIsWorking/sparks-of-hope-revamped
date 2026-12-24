@@ -16,7 +16,7 @@
 #include <string_view>
 #include <utility>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
 
@@ -406,4 +406,4 @@ void SettingsMenu::reset(std::uint64_t pins, const Chosen &output) const {
   }
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

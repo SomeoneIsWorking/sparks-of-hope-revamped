@@ -1,6 +1,6 @@
 # Film player
 
-`src/film_player.*` closes a race in Bink, the game's film player, that is described in `external/decomp/docs/notes/films.md`: its file
+`src/sparks_of_hope/film_player.*` closes a race in Bink, the game's film player, that is described in `external/decomp/docs/notes/films.md`: its file
 thread may use a film's mutex before the film has one. On the console the gap is a few dozen instructions; here code is
 translated when it first runs, which makes it far longer during the start-up films.
 

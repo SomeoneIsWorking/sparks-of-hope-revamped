@@ -1,6 +1,6 @@
 # Engine workers
 
-`src/engine_workers.*` owns how many threads share the work of a picture. The console's game has three, one for each core a
+`src/sparks_of_hope/engine_workers.*` owns how many threads share the work of a picture. The console's game has three, one for each core a
 program may use. With four, walking on Beacon Beach on the ROG Ally shows 2 to 3 more pictures a second. `SPARKS_WORKERS` sets 3 or 4.
 
 How the engine keeps its workers is in `external/decomp/docs/notes/jobs.md`. A fourth needs three things, all done before the

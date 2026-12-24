@@ -1,6 +1,7 @@
 #include "engine_workers.h"
 
 #include "known_build.h"
+#include "title.h"
 
 #include "switchport/cpu/arm64_code.h"
 
@@ -9,7 +10,7 @@
 
 #include <array>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
 
@@ -34,4 +35,4 @@ void set_engine_workers(switchport::Game &game, std::uint32_t count) {
   lucent::info("engine", "{} threads for the work of a picture", count);
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

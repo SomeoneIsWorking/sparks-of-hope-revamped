@@ -1,7 +1,7 @@
 # The pictures of buttons
 
 The game takes every button it shows from one sheet, described in `external/decomp/docs/notes/settings-menu.md`. `ButtonPictures`
-(`src/button_pictures.*`) draws on that sheet before the graphics card gets it. No picture of the game is kept or changed on disk.
+(`src/sparks_of_hope/button_pictures.*`) draws on that sheet before the graphics card gets it. No picture of the game is kept or changed on disk.
 
 - **Which.** Automatic shows the letters of the first controller: Switch letters for a Switch one, Xbox letters for any other and for the
   keyboard. The player can fix either (`PlayerOptions::button_style`).

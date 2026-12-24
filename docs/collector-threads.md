@@ -1,6 +1,6 @@
 # Collector threads
 
-`src/collector_threads.*` closes a race that is described in `external/decomp/docs/notes/collectors.md`: "LoadObjectGC Thread" and
+`src/sparks_of_hope/collector_threads.*` closes a race that is described in `external/decomp/docs/notes/collectors.md`: "LoadObjectGC Thread" and
 "RuntimeDataPackGC Thread" are started before the event they wait for is made. On the console the gap is a few dozen instructions;
 here code is translated when it first runs, which makes it far longer.
 

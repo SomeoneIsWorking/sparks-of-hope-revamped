@@ -11,7 +11,7 @@
 #include <cstring>
 #include <utility>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
 
@@ -70,4 +70,4 @@ void DataPages::unpacked(std::uint64_t page, std::size_t size) const {
   }
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

@@ -4,7 +4,7 @@
 
 #include <cstdint>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 /// The most pictures a second the game makes; its own limit is 30.
 class FrameLimit {
@@ -19,4 +19,4 @@ private:
   std::uint64_t limit_;
 };
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

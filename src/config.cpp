@@ -1,7 +1,5 @@
 #include "config.h"
 
-#include "engine_workers.h"
-
 #include <lucent/config.h>
 #include <lucent/log.h>
 #include <lucent/platform.h>
@@ -10,6 +8,7 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <format>
 #include <optional>
 #include <ranges>
 #include <stdexcept>
@@ -132,8 +131,7 @@ std::optional<SetupTrial> read_setup_trial() {
 std::vector<fs::path> find_packages(const fs::path &folder) {
   std::vector<fs::path> packages;
   for (const auto &entry : fs::directory_iterator(folder)) {
-    const fs::path extension = entry.path().extension();
-    if (extension == ".xci" || extension == ".nsp") {
+    if (is_package_named(entry.path(), ".xci") || is_package_named(entry.path(), ".nsp")) {
       packages.push_back(entry.path());
     }
   }
@@ -142,6 +140,23 @@ std::vector<fs::path> find_packages(const fs::path &folder) {
 }
 
 } // namespace
+
+void Config::use(const Title &title) {
+  if (title.folder.empty()) {
+    game.save_folder = save_folder;
+  } else {
+    game.save_folder = make_folder(data_folder / title.folder / "saves", "the saves");
+  }
+  game.history_folder = data_folder / title.folder / "history";
+  if (!needed_folder.empty()) {
+    game.shipped_history_folder = needed_folder / title.folder;
+  }
+  game.cores = workers.value_or(title.most_workers);
+  if (game.cores < kConsoleWorkers || game.cores > title.most_workers) {
+    throw std::runtime_error(
+        std::format("SPARKS_WORKERS is {} to {} for {}", kConsoleWorkers, title.most_workers, title.name));
+  }
+}
 
 bool is_hidden_run() {
   lucent::config::set_prefix(kPrefix);
@@ -165,13 +180,12 @@ Config read_config(std::span<char *const> arguments) {
   }
   config.big_picture = variable("RECOMPLAUNCHER_MODE") == "bigpicture";
   config.setup_trial = read_setup_trial();
-  config.game.save_folder = find_save_folder();
-  config.data_folder = config.game.save_folder.parent_path();
+  config.save_folder = find_save_folder();
+  config.data_folder = config.save_folder.parent_path();
   config.options_file = config.data_folder / "options.cfg";
   config.files_file = config.data_folder / "files.cfg";
-  config.game.history_folder = config.data_folder / "history";
   if (const char *folder = SDL_GetBasePath(); folder != nullptr) {
-    config.game.shipped_history_folder = fs::path(reinterpret_cast<const char8_t *>(folder)) / "needed";
+    config.needed_folder = fs::path(reinterpret_cast<const char8_t *>(folder)) / "needed";
   }
   if (const std::string &language = lucent::config::text("LANGUAGE"); !language.empty()) {
     config.game.language = language;
@@ -185,9 +199,8 @@ Config read_config(std::span<char *const> arguments) {
   config.control_port = static_cast<std::uint16_t>(lucent::config::number("CONTROL_PORT", 0));
   config.release_server = lucent::config::text("RELEASE_SERVER");
   config.virtual_pad = lucent::config::flag("VIRTUAL_PAD");
-  config.game.cores = static_cast<std::uint32_t>(lucent::config::number("WORKERS", kMostWorkers));
-  if (config.game.cores < kConsoleWorkers || config.game.cores > kMostWorkers) {
-    throw std::runtime_error("SPARKS_WORKERS is 3 or 4");
+  if (lucent::config::present("WORKERS")) {
+    config.workers = static_cast<std::uint32_t>(lucent::config::number("WORKERS", 0));
   }
   return config;
 }

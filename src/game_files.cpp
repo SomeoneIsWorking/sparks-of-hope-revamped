@@ -10,6 +10,7 @@
 #include <fstream>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 
 namespace sparks {
 
@@ -29,7 +30,7 @@ void add_add_ons(const fs::path &folder, std::vector<fs::path> &packages) {
   std::error_code unreadable;
   std::vector<fs::path> found;
   for (const auto &entry : fs::directory_iterator(folder, unreadable)) {
-    if (entry.path().extension() == ".nsp" && entry.is_regular_file(unreadable) &&
+    if (is_package_named(entry.path(), ".nsp") && entry.is_regular_file(unreadable) &&
         std::ranges::find(packages, entry.path()) == packages.end() && is_add_on(entry.path())) {
       found.push_back(entry.path());
     }
@@ -68,6 +69,11 @@ void keep_game_files(const GameFiles &files, const fs::path &to) {
   if (std::string error; !lucent::platform::write_file_atomically(to, text, error)) {
     throw std::runtime_error("the choice of files cannot be kept: " + error);
   }
+}
+
+bool is_package_named(const fs::path &file, std::string_view form) {
+  const std::string extension = file.extension().string();
+  return extension.starts_with(form) && (extension.size() == form.size() || extension[form.size()] == '_');
 }
 
 std::vector<fs::path> packages_of(const GameFiles &files) {

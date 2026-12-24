@@ -1,21 +1,11 @@
-#include "battle_groups.h"
-#include "button_pictures.h"
-#include "collector_threads.h"
 #include "config.h"
 #include "control_channel.h"
-#include "data_pages.h"
-#include "engine_workers.h"
-#include "film_player.h"
-#include "frame_limit.h"
 #include "game_files.h"
-#include "game_text.h"
 #include "help.h"
-#include "menu_entries.h"
-#include "picture_size.h"
 #include "player_options.h"
 #include "scripted_controller.h"
-#include "settings_menu.h"
 #include "setup_screen.h"
+#include "title.h"
 #include "updates.h"
 
 #include "switchport/host/window.h"
@@ -26,6 +16,7 @@
 
 #include <chrono>
 #include <exception>
+#include <memory>
 #include <optional>
 #include <span>
 #include <stdexcept>
@@ -35,7 +26,7 @@
 
 namespace {
 
-constexpr std::string_view kTitle = "Sparks of Hope: Revamped";
+constexpr std::string_view kProduct = "Sparks of Hope: Revamped";
 constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope from your own files.\n\n"
                                    "  --game=<file>    the game, XCI or NSP\n"
                                    "  --update=<file>  its update 1.6.2225577, NSP\n"
@@ -48,8 +39,8 @@ constexpr std::uint64_t kWorkingPictures = 50;
 constexpr std::chrono::milliseconds kInputPeriod{4};
 
 /// Gives the options to those who follow them while the game runs.
-void apply(const sparks::PlayerOptions &options, sparks::FrameLimit &limit, switchport::host::Window *window) {
-  limit.set(static_cast<float>(options.frame_rate.get()));
+void apply(const sparks::PlayerOptions &options, sparks::TitlePart &part, switchport::host::Window *window) {
+  part.limit_frames(static_cast<float>(options.frame_rate.get()));
   if (window != nullptr) {
     window->set_fullscreen(options.full_screen.get());
   }
@@ -99,10 +90,13 @@ int run(sparks::Config config) {
   if (config.game.packages.empty() && !find_game(config, options)) {
     return 0;
   }
+  const sparks::Title &title = sparks::title_of(config.game);
+  config.use(title);
   std::optional<switchport::host::Window> window;
   if (!config.game.hidden || switchport::host::Window::available()) {
-    window.emplace(switchport::host::WindowOptions{
-        .title = std::string(kTitle), .fullscreen = options.full_screen.get(), .hidden = config.game.hidden});
+    window.emplace(switchport::host::WindowOptions{.title = std::string(title.window_title),
+                                                   .fullscreen = options.full_screen.get(),
+                                                   .hidden = config.game.hidden});
   } else {
     lucent::info("window", "no display, so pictures only reach the control channel");
   }
@@ -117,11 +111,6 @@ int run(sparks::Config config) {
   }
   sparks::ScriptedController controller(player ? &*player : nullptr);
   switchport::Game game(config.game, controller, window ? &*window : nullptr);
-  sparks::set_engine_workers(game, config.game.cores);
-  sparks::set_picture_size(game, options.picture_lines.get());
-  sparks::repair_film_player(game);
-  sparks::repair_battle_groups(game);
-  sparks::repair_collector_threads(game);
   std::optional<sparks::Updates> updates;
   if (!self_update::started_by_launcher()) {
     updates.emplace(config.data_folder, config.release_server);
@@ -129,14 +118,11 @@ int run(sparks::Config config) {
       updates->look_quietly();
     }
   }
-  sparks::SettingsMenu menu(game, sparks::menu_entries(options, updates ? &*updates : nullptr));
-  const sparks::DataPages pages(game, menu.list_rules());
-  const sparks::GameText words(game, menu.texts());
-  sparks::FrameLimit limit(game);
-  apply(options, limit, nullptr);
-  sparks::ButtonPictures buttons(game);
-  const sparks::ControlChannel control(config.control_port, game, controller, limit, pad ? &*pad : nullptr);
-  lucent::info("sparks", "Sparks of Hope {} in the port {}", game.version(), sparks::port_version());
+  const std::unique_ptr<sparks::TitlePart> part = title.make_part(
+      {.game = game, .options = options, .updates = updates ? &*updates : nullptr, .workers = config.game.cores});
+  apply(options, *part, nullptr);
+  const sparks::ControlChannel control(config.control_port, game, controller, *part, pad ? &*pad : nullptr);
+  lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
   game.start();
   while (!game.process().wait(kInputPeriod)) {
     if ((window && !window->update()) || (updates && updates->wants_restart())) {
@@ -146,7 +132,7 @@ int run(sparks::Config config) {
       self_update::confirm_started();
     }
     if (options.update()) {
-      apply(options, limit, window ? &*window : nullptr);
+      apply(options, *part, window ? &*window : nullptr);
     } else if (window) {
       options.full_screen.set(window->fullscreen());
     }
@@ -154,7 +140,7 @@ int run(sparks::Config config) {
       player->set_bottom_is_a(options.bottom_confirms.get());
       player->update();
     }
-    buttons.show(shows_xbox(options, player ? &*player : nullptr), options.bottom_confirms.get());
+    part->show_buttons(shows_xbox(options, player ? &*player : nullptr), options.bottom_confirms.get());
   }
   if (game.process().faulted()) {
     throw std::runtime_error("The game stopped because of an error. The log has the details.");
@@ -178,7 +164,7 @@ int main(int count, char **arguments) {
   } catch (const std::exception &error) {
     lucent::error("sparks", "{}", error.what());
     if (!sparks::is_hidden_run()) {
-      switchport::host::show_error(kTitle, error.what());
+      switchport::host::show_error(kProduct, error.what());
     }
     return 1;
   }

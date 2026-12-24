@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <string_view>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace {
 
@@ -23,4 +23,4 @@ const switchport::kernel::Module &known_program(const switchport::Game &game) {
   return main;
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

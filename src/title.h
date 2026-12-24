@@ -1,0 +1,57 @@
+#pragma once
+
+#include "player_options.h"
+#include "updates.h"
+
+#include "switchport/game/game.h"
+
+#include <cstdint>
+#include <memory>
+#include <string_view>
+
+namespace sparks {
+
+/// The console's threads for the work of a picture, one for each core a game gets.
+inline constexpr std::uint32_t kConsoleWorkers = 3;
+
+/// What the port adds to one game's own program, for as long as it runs.
+class TitlePart {
+public:
+  TitlePart() = default;
+  virtual ~TitlePart() = default;
+  TitlePart(const TitlePart &) = delete;
+  TitlePart &operator=(const TitlePart &) = delete;
+
+  /// The most pictures a second, from the game's next one on.
+  virtual void limit_frames(float pictures_per_second) = 0;
+  /// Which pictures of buttons the game shows, and whether the bottom button is its A.
+  virtual void show_buttons(bool xbox, bool bottom_is_a) = 0;
+};
+
+/// What a title's part works with. All of it outlives the part.
+struct TitleSetup {
+  switchport::Game &game;
+  PlayerOptions &options;
+  /// Null when the port does not look for its own updates.
+  Updates *updates;
+  std::uint32_t workers;
+};
+
+/// One of the games the port plays.
+struct Title {
+  std::uint64_t program_id;
+  std::string_view name;
+  std::string_view window_title;
+  /// Where its saves, its history and its list of what to translate are, within the port's folders. The first game's is
+  /// empty: its files lie in the port's folders themselves.
+  std::string_view folder;
+  /// The most threads its engine can use for a picture, which is what it gets.
+  std::uint32_t most_workers;
+  /// Before the game starts. Throws `std::runtime_error` when the program is not the version the port knows.
+  std::unique_ptr<TitlePart> (*make_part)(const TitleSetup &setup);
+};
+
+/// The title of a game's packages. Throws `std::runtime_error` for a game the port does not play.
+[[nodiscard]] const Title &title_of(const switchport::GameOptions &game);
+
+} // namespace sparks

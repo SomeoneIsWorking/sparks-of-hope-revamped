@@ -8,7 +8,7 @@
 #include <mutex>
 #include <string>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 /// The port's own words, found by the game under identifiers its language files do not have. See docs/game-text.md.
 class GameText {
@@ -30,4 +30,4 @@ private:
   std::mutex mutex_;
 };
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

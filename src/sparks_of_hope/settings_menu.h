@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 /// Adds the port's settings to the game's own settings screen. See docs/settings-menu.md.
 class SettingsMenu {
@@ -82,4 +82,4 @@ private:
   std::uint64_t identities_ = 0;
 };
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

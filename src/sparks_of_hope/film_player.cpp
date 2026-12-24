@@ -8,7 +8,7 @@
 
 #include <array>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
 
@@ -37,4 +37,4 @@ void repair_film_player(switchport::Game &game) {
   process.write_code(load, std::array{arm64::page_of(16, {load, page}), arm64::jump(16)});
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

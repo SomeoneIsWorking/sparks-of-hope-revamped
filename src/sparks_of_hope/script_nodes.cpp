@@ -6,7 +6,7 @@
 #include <set>
 #include <utility>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace {
 
@@ -108,4 +108,4 @@ std::optional<ScriptNodes::Wire> ScriptNodes::find(const std::vector<Wire> &star
   return std::nullopt;
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

@@ -10,7 +10,7 @@
 #include <array>
 #include <cstring>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
 
@@ -47,4 +47,4 @@ void repair_collector_threads(switchport::Game &game) {
                     create_event);
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

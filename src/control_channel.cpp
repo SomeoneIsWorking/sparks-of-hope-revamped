@@ -138,9 +138,9 @@ std::string write_raw(const switchport::nvn::RawPicture &picture) {
 ControlChannel::ControlChannel(std::uint16_t port,
                                switchport::Game &game,
                                ScriptedController &controller,
-                               FrameLimit &limit,
+                               TitlePart &title,
                                switchport::input::VirtualPad *pad)
-    : game_(game), controller_(controller), limit_(limit), pad_(pad),
+    : game_(game), controller_(controller), title_(title), pad_(pad),
       server_({.port = port}, [this](const lucent::http::Request &request) {
         return answer(request);
       }) {
@@ -169,7 +169,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     if (std::from_chars(query.data(), query.data() + query.size(), limit).ec != std::errc() || limit < 30) {
       return Response::text(400, "Bad Request", "/frame-limit?60, at least 30\n");
     }
-    limit_.set(limit);
+    title_.limit_frames(limit);
     return Response::text(200, "OK", "set\n");
   }
   if (path == "/timeline") {

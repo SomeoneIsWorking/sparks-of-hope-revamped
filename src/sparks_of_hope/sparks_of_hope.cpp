@@ -1,0 +1,56 @@
+#include "sparks_of_hope/sparks_of_hope.h"
+
+#include "battle_groups.h"
+#include "button_pictures.h"
+#include "collector_threads.h"
+#include "data_pages.h"
+#include "engine_workers.h"
+#include "film_player.h"
+#include "frame_limit.h"
+#include "game_text.h"
+#include "menu_entries.h"
+#include "picture_size.h"
+#include "settings_menu.h"
+
+namespace sparks::sparks_of_hope {
+
+namespace {
+
+/// The repairs made before anything else changes the program.
+switchport::Game &repair(const TitleSetup &setup) {
+  set_engine_workers(setup.game, setup.workers);
+  set_picture_size(setup.game, setup.options.picture_lines.get());
+  repair_film_player(setup.game);
+  repair_battle_groups(setup.game);
+  repair_collector_threads(setup.game);
+  return setup.game;
+}
+
+class SparksOfHope final : public TitlePart {
+public:
+  explicit SparksOfHope(const TitleSetup &setup)
+      : menu_(repair(setup), menu_entries(setup.options, setup.updates)), pages_(setup.game, menu_.list_rules()),
+        words_(setup.game, menu_.texts()), limit_(setup.game), buttons_(setup.game) {}
+
+  void limit_frames(float pictures_per_second) override {
+    limit_.set(pictures_per_second);
+  }
+  void show_buttons(bool xbox, bool bottom_is_a) override {
+    buttons_.show(xbox, bottom_is_a);
+  }
+
+private:
+  SettingsMenu menu_;
+  DataPages pages_;
+  GameText words_;
+  FrameLimit limit_;
+  ButtonPictures buttons_;
+};
+
+} // namespace
+
+std::unique_ptr<TitlePart> make_part(const TitleSetup &setup) {
+  return std::make_unique<SparksOfHope>(setup);
+}
+
+} // namespace sparks::sparks_of_hope

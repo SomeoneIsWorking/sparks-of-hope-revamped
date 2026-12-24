@@ -7,7 +7,7 @@
 
 #include <atomic>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 FrameLimit::FrameLimit(const switchport::Game &game) {
   // The engine's own "fpslimit" option, read at every frame ahead of what the game's modes ask for.
@@ -20,4 +20,4 @@ void FrameLimit::set(float pictures_per_second) {
   lucent::info("frames", "at most {} pictures a second", pictures_per_second);
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

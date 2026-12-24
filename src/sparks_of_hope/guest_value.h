@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <cstring>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 /// A value in the program's memory.
 template <typename Value> Value read_guest(std::uint64_t address) {
@@ -12,4 +12,4 @@ template <typename Value> Value read_guest(std::uint64_t address) {
   return value;
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

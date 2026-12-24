@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace {
 
@@ -128,4 +128,4 @@ std::vector<SettingsMenu::Entry> menu_entries(PlayerOptions &options, Updates *u
   return entries;
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

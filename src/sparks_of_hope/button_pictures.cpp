@@ -7,7 +7,7 @@
 #include <utility>
 #include <vector>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace {
 
@@ -192,4 +192,4 @@ void ButtonPictures::redraw_sections(std::span<std::uint8_t> texels, std::uint32
   }
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

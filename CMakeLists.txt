@@ -13,7 +13,35 @@ endif()
 set(SWITCHPORT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/switchport" CACHE PATH "switchport checkout")
 add_subdirectory("${SWITCHPORT_DIR}" switchport)
 
-add_executable(sparks-of-hope src/main.cpp src/button_pictures.cpp src/collector_threads.cpp src/config.cpp src/data_pages.cpp src/game_text.cpp src/help.cpp src/picture_size.cpp src/menu_entries.cpp src/player_options.cpp src/settings_menu.cpp src/control_channel.cpp src/engine_workers.cpp src/film_player.cpp src/battle_groups.cpp src/file_judge.cpp src/game_files.cpp src/setup_screen.cpp src/frame_limit.cpp src/known_build.cpp src/updates.cpp src/script_nodes.cpp src/scripted_controller.cpp)
+add_executable(sparks-of-hope
+  src/main.cpp
+  src/config.cpp
+  src/control_channel.cpp
+  src/file_judge.cpp
+  src/game_files.cpp
+  src/help.cpp
+  src/player_options.cpp
+  src/scripted_controller.cpp
+  src/setup_screen.cpp
+  src/title.cpp
+  src/updates.cpp
+  src/kingdom_battle/kingdom_battle.cpp
+  src/sparks_of_hope/battle_groups.cpp
+  src/sparks_of_hope/button_pictures.cpp
+  src/sparks_of_hope/collector_threads.cpp
+  src/sparks_of_hope/data_pages.cpp
+  src/sparks_of_hope/engine_workers.cpp
+  src/sparks_of_hope/film_player.cpp
+  src/sparks_of_hope/frame_limit.cpp
+  src/sparks_of_hope/game_text.cpp
+  src/sparks_of_hope/known_build.cpp
+  src/sparks_of_hope/menu_entries.cpp
+  src/sparks_of_hope/picture_size.cpp
+  src/sparks_of_hope/script_nodes.cpp
+  src/sparks_of_hope/settings_menu.cpp
+  src/sparks_of_hope/sparks_of_hope.cpp
+)
+target_include_directories(sparks-of-hope PRIVATE src)
 target_compile_options(sparks-of-hope PRIVATE -Wall -Wextra -Wpedantic -Werror)
 target_link_libraries(sparks-of-hope PRIVATE switchport::switchport)
 

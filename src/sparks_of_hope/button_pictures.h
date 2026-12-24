@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <span>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 /// Changes the game's pictures of buttons to those of the player's controller. See docs/button-pictures.md.
 class ButtonPictures {
@@ -36,4 +36,4 @@ private:
   std::atomic<Shown> shown_{Shown{.xbox = false, .bottom_is_a = false}};
 };
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope

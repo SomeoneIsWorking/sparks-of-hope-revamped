@@ -1,6 +1,7 @@
 #include "picture_size.h"
 
 #include "known_build.h"
+#include "player_options.h"
 
 #include "switchport/cpu/arm64_code.h"
 
@@ -10,7 +11,7 @@
 #include <algorithm>
 #include <array>
 
-namespace sparks {
+namespace sparks::sparks_of_hope {
 
 namespace arm64 = switchport::cpu::arm64;
 
@@ -38,4 +39,4 @@ void set_picture_size(switchport::Game &game, long lines) {
   lucent::info("engine", "pictures of {}x{}", width, height);
 }
 
-} // namespace sparks
+} // namespace sparks::sparks_of_hope
