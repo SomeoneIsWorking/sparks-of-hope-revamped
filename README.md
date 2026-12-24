@@ -34,6 +34,8 @@ What the port adds to the original game:
 - **60 frames a second** instead of 30, or 30 if that is preferred.
 - **720p to 4K**, chosen under Settings, Interface; the console's picture is 1080p at most.
 - **Xbox button pictures** in the game's own hints, Switch ones on request, and a choice of which button confirms.
+- **Few stutters from the first start on**: the port knows which code and shaders the game needs and prepares them behind the logos, and it
+  remembers whatever else a run needed.
 - **Keyboard** play, full screen with F11.
 - **A window that asks for the game files** and says what is wrong with one that does not fit.
 - **Updates from inside the game**, under Settings, Interface.
