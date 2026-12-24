@@ -39,3 +39,9 @@ keeping the translated code itself beats translating again.
 - Two starts of the game on the ROG Ally, to walking on Beacon Beach, nothing kept before the first: 8.6 s of translating at the first,
   0.05 s at the second. Of 494 shaders only 256 were written down, because the hash that tells contents apart ignored bytes 8 to 15 when the
   first eight are zero; fixed.
+- With the hash right, two starts again: 485 shaders in the way of pictures at the first, 16 at the second; the worst pause 1250 ms at the first,
+  153 at the second. Design step 3 is done.
+- The replay of the whole recorded run on the ROG Ally: 9.8 s lost at a first start, 0.5 s when the list is there; preparing its
+  968,000 blocks takes 5.4 s in the background. Keeping the 180 MB of translated code would save at most those 5 s of a start whose logos and
+  films last longer, so it is not kept.
+- Open: 25 pictures a second for 6 s behind the title while the game loads, at every start, with nothing built or translated then.

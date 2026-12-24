@@ -1,6 +1,6 @@
 # Project state
 
-Current focus: S011.
+Current focus: S021.
 
 ## Comparison baseline
 
@@ -28,3 +28,4 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S015 | The knowledge of the game's program is a repository of its own | verified | none | G004 | `external/decomp` |
 | S019 | A Linux package that starts on other systems | partial | S014, S017 | G001 | `docs/linux-package.md`: glibc 2.35, no library of the build machine; started on the ROG Ally; a visible window and other distributions are not tried |
 | S020 | A Windows version | partial | S014, S017 | G001 | Plan 0010, `docs/windows-package.md`: under Wine the setup window, the title, a world and a battle, and an update of itself; no real Windows PC has run it |
+| S021 | No stutter from translating code or building shaders | partial | S001 | G006 | Plan 0011: on the ROG Ally the second start is free of it up to walking on Beacon Beach; the very first one is not yet |

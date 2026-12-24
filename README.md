@@ -14,7 +14,7 @@ What does not, or is not known yet:
 - the rest of the game: later worlds and battles have been started one by one, not played through
 - the add-ons are loaded, but none has been played
 - wide screens show black bars
-- the first minutes stutter now and then, while the game's code and shaders are translated for the PC
+- the first minutes of the very first start stutter now and then, while the game's code and shaders are translated for the PC
 - a real Windows PC: the Windows version has been tried under Wine only, up to the first world and a battle there
 - NVIDIA and Intel graphics: it has run on two machines, both with AMD graphics
 
@@ -68,6 +68,8 @@ From source, on Linux: `./run.sh` in a clone builds what is needed and starts th
 that installs it.
 
 Saves are kept in `~/.config/sparks-of-hope-revamped/saves`, the last run's log in `~/.local/state/sparks-of-hope-revamped`.
+The folder `history` beside the saves remembers which code and shaders were needed, so that the next start prepares them in advance. It
+can be deleted at any time.
 On Windows they are in `%APPDATA%\sparks-of-hope-revamped\saves` and `%LOCALAPPDATA%\sparks-of-hope-revamped\state`.
 
 ## Controls

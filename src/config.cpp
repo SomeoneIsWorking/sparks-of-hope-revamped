@@ -167,6 +167,7 @@ Config read_config(std::span<char *const> arguments) {
   config.data_folder = config.game.save_folder.parent_path();
   config.options_file = config.data_folder / "options.cfg";
   config.files_file = config.data_folder / "files.cfg";
+  config.game.history_folder = config.data_folder / "history";
   if (const std::string &language = lucent::config::text("LANGUAGE"); !language.empty()) {
     config.game.language = language;
   }
