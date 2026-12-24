@@ -1,10 +1,10 @@
 #include "config.h"
 #include "control_channel.h"
-#include "game_files.h"
+#include "game_choice.h"
+#include "game_library.h"
 #include "help.h"
 #include "player_options.h"
 #include "scripted_controller.h"
-#include "setup_screen.h"
 #include "title.h"
 #include "updates.h"
 
@@ -23,16 +23,18 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 namespace {
 
-constexpr std::string_view kProduct = "Sparks of Hope: Revamped";
 constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope or Kingdom Battle from your own files.\n\n"
                                    "  --game=<file>    the game, XCI or NSP\n"
                                    "  --update=<file>  its last update, NSP\n"
                                    "  --keys=<file>    prod.keys of your Switch\n"
-                                   "  --choose-files   ask for the three again\n\n"
-                                   "Without the three a window asks for them the first time.\n";
+                                   "  --title=<name>   sparks-of-hope or kingdom-battle, without asking which\n"
+                                   "  --choose-files   ask for a game's files again, or for the other game's\n\n"
+                                   "Without the three files a window asks for them the first time. With both games\n"
+                                   "you choose one at each start.\n";
 /// After this many pictures the game runs, so this version works.
 constexpr std::uint64_t kWorkingPictures = 50;
 /// How often the player's input is read.
@@ -46,52 +48,22 @@ void apply(const sparks::PlayerOptions &options, sparks::TitlePart &part, switch
   }
 }
 
-/// Whether the pictures are Xbox ones, by the player's choice or else the controller in use.
-bool shows_xbox(const sparks::PlayerOptions &options, const switchport::input::Controllers *controllers) {
-  switch (static_cast<sparks::ButtonStyle>(options.button_style.get())) {
-  case sparks::ButtonStyle::Xbox:
-    return true;
-  case sparks::ButtonStyle::Switch:
-    return false;
-  default:
-    return controllers == nullptr || !controllers->has_console_letters();
-  }
-}
-
-/// Fills in the game's files: those the command line names, else the choice kept from before, else what the player
-/// chooses now. False when the player chose nothing.
-bool find_game(sparks::Config &config, sparks::PlayerOptions &options) {
-  sparks::GameFiles files = config.named_files;
-  if (!files.present()) {
-    files = sparks::read_game_files(config.files_file);
-  }
-  if (config.setup_trial || config.choose_files || options.choose_files.get() || !files.present()) {
-    if (config.game.hidden && !config.setup_trial) {
-      throw std::runtime_error("set SPARKS_GAME_FOLDER and SPARKS_KEY_FOLDER");
-    }
-    const auto chosen = sparks::ask_for_game_files(config.setup_trial);
-    if (!chosen) {
-      return false;
-    }
-    files = *chosen;
-    sparks::keep_game_files(files, config.files_file);
-    options.choose_files.set(false);
-  }
-  config.game.key_file = files.keys;
-  config.game.packages = sparks::packages_of(files);
-  return true;
-}
-
 int run(sparks::Config config) {
   sparks::PlayerOptions options(config.options_file);
   if (config.big_picture) {
     options.full_screen.set_for_this_run(true);
   }
-  if (config.game.packages.empty() && !find_game(config, options)) {
+  const std::vector<sparks::OwnedGame> games = sparks::find_games(config, options);
+  if (games.empty()) {
     return 0;
   }
-  const sparks::Title &title = sparks::title_of(config.game);
-  config.use(title);
+  sparks::GameChoice choice(config, options, games);
+  const sparks::OwnedGame *chosen = choice.make();
+  if (chosen == nullptr) {
+    return 0;
+  }
+  const sparks::Title &title = *chosen->title;
+  config.use(*chosen);
   std::optional<switchport::host::Window> window;
   if (!config.game.hidden || switchport::host::Window::available()) {
     window.emplace(switchport::host::WindowOptions{.title = std::string(title.window_title),
@@ -100,6 +72,7 @@ int run(sparks::Config config) {
   } else {
     lucent::info("window", "no display, so pictures only reach the control channel");
   }
+  choice.close_window();
   std::optional<switchport::input::VirtualPad> pad;
   if (config.virtual_pad) {
     pad.emplace();
@@ -125,7 +98,11 @@ int run(sparks::Config config) {
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
   game.start();
   while (!game.process().wait(kInputPeriod)) {
-    if ((window && !window->update()) || (updates && updates->wants_restart())) {
+    if (window && !window->update()) {
+      break;
+    }
+    if (updates && updates->wants_restart()) {
+      sparks::name_for_restart(title);
       break;
     }
     if (game.graphics().presented() >= kWorkingPictures) {
@@ -140,7 +117,7 @@ int run(sparks::Config config) {
       player->set_bottom_is_a(options.bottom_confirms.get());
       player->update();
     }
-    part->show_buttons(shows_xbox(options, player ? &*player : nullptr), options.bottom_confirms.get());
+    part->show_buttons(sparks::shows_xbox(options, player ? &*player : nullptr), options.bottom_confirms.get());
   }
   if (game.process().faulted()) {
     throw std::runtime_error("The game stopped because of an error. The log has the details.");
@@ -164,7 +141,7 @@ int main(int count, char **arguments) {
   } catch (const std::exception &error) {
     lucent::error("sparks", "{}", error.what());
     if (!sparks::is_hidden_run()) {
-      switchport::host::show_error(kProduct, error.what());
+      switchport::host::show_error(sparks::kProduct, error.what());
     }
     return 1;
   }

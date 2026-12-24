@@ -106,7 +106,8 @@ setup_ui::Config screen(std::shared_ptr<fs::path> keys) {
   setup_ui::Config config;
   config.title = "Sparks of Hope: Revamped";
   config.message = "Choose your own copy of Sparks of Hope or Kingdom Battle, its last update and your Switch's keys.";
-  config.hint = "You can choose all three at once, or drop them here.";
+  config.hint = "You can choose all three at once, or drop them here.\n"
+                "The other game can be added later in the game's options, under GAME FILES.";
   for (const AcceptedFile &file : kAcceptedFiles) {
     config.hint += std::format("\n{}: CRC32 {}", file.name, file.crc32);
   }
@@ -172,13 +173,16 @@ void keep_picture(setup_ui::View &view, const fs::path &file) {
 
 } // namespace
 
-std::optional<GameFiles> ask_for_game_files(const std::optional<SetupTrial> &trial) {
+std::optional<GameFiles> ask_for_game_files(const fs::path &keys, const std::optional<SetupTrial> &trial) {
   GameFiles files;
   setup_ui::Session session(
       screen(std::make_shared<fs::path>()), {}, [&files](const std::vector<setup_ui::StagedFile> &chosen) {
         files = gather(chosen);
         return judge(files);
       });
+  if (std::error_code none; fs::is_regular_file(keys, none)) {
+    choose(session, {keys});
+  }
   setup_ui::View view(session, view_options(session, trial));
   if (!view.open()) {
     throw std::runtime_error("the screen that asks for the game cannot open: " + view.last_error());

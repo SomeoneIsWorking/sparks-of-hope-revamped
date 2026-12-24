@@ -1,0 +1,98 @@
+#include "game_library.h"
+
+#include "game_files.h"
+#include "setup_screen.h"
+
+#include <algorithm>
+#include <optional>
+#include <stdexcept>
+#include <string_view>
+#include <utility>
+
+namespace sparks {
+
+namespace fs = std::filesystem;
+
+namespace {
+
+OwnedGame owned(const GameFiles &files) {
+  std::vector<fs::path> packages = packages_of(files);
+  const Title &title = title_of(files.keys, packages);
+  return {.title = &title, .key_file = files.keys, .packages = std::move(packages)};
+}
+
+/// Puts a game in the place of the same title's.
+void add(std::vector<OwnedGame> &games, OwnedGame game) {
+  std::erase_if(games, [&game](const OwnedGame &other) {
+    return other.title == game.title;
+  });
+  games.push_back(std::move(game));
+}
+
+/// Asks for one game's files, and keeps them beside those of the other game.
+std::optional<OwnedGame> ask_for_game(const Config &config, std::vector<KeptGame> kept) {
+  const fs::path keys = kept.empty() ? fs::path() : kept.back().files.keys;
+  const std::optional<GameFiles> files = ask_for_game_files(keys, config.setup_trial);
+  if (!files) {
+    return std::nullopt;
+  }
+  OwnedGame game = owned(*files);
+  for (KeptGame &other : kept) {
+    if (other.title.empty() && other.files.present()) {
+      other.title = title_of(other.files.keys, std::vector{other.files.game, other.files.update}).word;
+    }
+  }
+  std::erase_if(kept, [&game](const KeptGame &other) {
+    return other.title.empty() || other.title == game.title->word;
+  });
+  kept.push_back({.title = std::string(game.title->word), .files = *files});
+  keep_games(kept, config.files_file);
+  return game;
+}
+
+std::vector<OwnedGame> find_kept(const Config &config, PlayerOptions &options) {
+  const std::vector<KeptGame> kept = read_kept_games(config.files_file);
+  std::vector<OwnedGame> games;
+  for (const KeptGame &game : kept) {
+    if (game.files.present()) {
+      add(games, owned(game.files));
+    }
+  }
+  if (!config.setup_trial && !config.choose_files && !options.choose_files.get() && !games.empty()) {
+    return games;
+  }
+  if (config.game.hidden && !config.setup_trial) {
+    throw std::runtime_error("set SPARKS_GAME_FOLDER and SPARKS_KEY_FOLDER");
+  }
+  std::optional<OwnedGame> chosen = ask_for_game(config, kept);
+  if (!chosen) {
+    return {};
+  }
+  options.choose_files.set(false);
+  options.last_title.set(place_of(*chosen->title));
+  add(games, std::move(*chosen));
+  return games;
+}
+
+} // namespace
+
+std::vector<OwnedGame> find_games(const Config &config, PlayerOptions &options) {
+  std::vector<OwnedGame> games;
+  if (config.named_files.present()) {
+    games.push_back(owned(config.named_files));
+  } else if (!config.game_folders.empty()) {
+    for (const fs::path &folder : config.game_folders) {
+      std::vector<fs::path> packages = packages_in(folder);
+      const Title &title = title_of(config.key_file, packages);
+      add(games, {.title = &title, .key_file = config.key_file, .packages = std::move(packages)});
+    }
+  } else {
+    games = find_kept(config, options);
+  }
+  std::ranges::sort(games, {}, [](const OwnedGame &game) {
+    return place_of(*game.title);
+  });
+  return games;
+}
+
+} // namespace sparks

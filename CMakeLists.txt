@@ -18,7 +18,9 @@ add_executable(sparks-of-hope
   src/config.cpp
   src/control_channel.cpp
   src/file_judge.cpp
+  src/game_choice.cpp
   src/game_files.cpp
+  src/game_library.cpp
   src/help.cpp
   src/known_build.cpp
   src/player_options.cpp
@@ -27,15 +29,21 @@ add_executable(sparks-of-hope
   src/setup_screen.cpp
   src/title.cpp
   src/updates.cpp
+  src/chooser/game_chooser.cpp
+  src/chooser/panels.cpp
+  src/chooser/stage.cpp
+  src/chooser/typeface.cpp
   src/kingdom_battle/button_pictures.cpp
   src/kingdom_battle/kingdom_battle.cpp
   src/kingdom_battle/options_page.cpp
   src/kingdom_battle/picture_size.cpp
   src/snowdrop/button_pictures.cpp
   src/snowdrop/button_sheet.cpp
+  src/snowdrop/data_archive.cpp
   src/snowdrop/frame_limit.cpp
   src/snowdrop/graph_nodes.cpp
   src/snowdrop/picture_size.cpp
+  src/snowdrop/title_art.cpp
   src/sparks_of_hope/battle_groups.cpp
   src/sparks_of_hope/button_pictures.cpp
   src/sparks_of_hope/collector_threads.cpp
@@ -70,9 +78,19 @@ endif()
 set_source_files_properties(src/updates.cpp PROPERTIES COMPILE_DEFINITIONS
   "SPARKS_VERSION=\"${update_version}\";SPARKS_UPDATE_KEYS=\"${update_keys}\";$<$<BOOL:${SPARKS_RELEASE_BUILD}>:SPARKS_RELEASE_BUILD>")
 
+find_package(Freetype REQUIRED)
 set(SETUP_UI_RMLUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/RmlUi" CACHE PATH "RmlUi checkout")
 add_subdirectory(external/setup-ui EXCLUDE_FROM_ALL)
-target_link_libraries(sparks-of-hope PRIVATE setup_ui::setup_ui)
+target_link_libraries(sparks-of-hope PRIVATE setup_ui::setup_ui Freetype::Freetype)
+
+# What the games' own pictures are packed with.
+file(GLOB zstd_sources external/zstd/lib/common/*.c external/zstd/lib/decompress/*.c)
+add_library(zstd_reader STATIC ${zstd_sources})
+target_compile_definitions(zstd_reader PRIVATE ZSTD_DISABLE_ASM=1)
+target_include_directories(zstd_reader SYSTEM PUBLIC external/zstd/lib)
+add_library(bcdec INTERFACE)
+target_include_directories(bcdec SYSTEM INTERFACE external/bcdec)
+target_link_libraries(sparks-of-hope PRIVATE zstd_reader bcdec)
 
 include(external/symbol-constants/cmake/symbol_constants.cmake)
 symbol_constants(sparks_symbols IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/external/decomp/config/images.toml" NAMESPACE sparks::symbols)

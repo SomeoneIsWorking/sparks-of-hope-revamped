@@ -54,8 +54,9 @@ No game file, key or asset is included; you bring your own copy of the game, its
 | `prod.keys` | from your own Switch | every console's differs |
 
 Other copies work too if they hold the same game: a file is judged by what it opens to, not by its name or CRC32. The files
-stay where they are and are only read. Add-ons that lie beside them are loaded as well. Settings, Interface, Game files asks
-for the three again at the next start.
+stay where they are and are only read. Add-ons that lie beside them are loaded as well. Game files in the
+game's options asks again at the next start: for the same game's files, or for the other game's. With both games there, you
+choose one of them at each start.
 
 ## Starting it
 

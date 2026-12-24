@@ -25,3 +25,9 @@
 [submodule "external/kingdom-battle-decomp"]
 	path = external/kingdom-battle-decomp
 	url = https://github.com/SomeoneIsWorking/kingdom-battle-decomp.git
+[submodule "external/zstd"]
+	path = external/zstd
+	url = https://github.com/facebook/zstd.git
+[submodule "external/bcdec"]
+	path = external/bcdec
+	url = https://github.com/iOrange/bcdec.git

@@ -18,11 +18,13 @@ import settings  # noqa: E402
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--built", action="store_true", help="start the build already there; build only when there is none")
+    parser.add_argument("--title", choices=("sparks-of-hope", "kingdom-battle"), help="play this game without asking which")
     arguments = parser.parse_args()
     program = player_build.PROGRAM
     if not (arguments.built and program.exists()):
         program = player_build.build()
-    os.execve(program, [str(program)], settings.read_settings())
+    chosen = [f"--title={arguments.title}"] if arguments.title else []
+    os.execve(program, [str(program), *chosen], settings.read_settings())
 
 
 if __name__ == "__main__":

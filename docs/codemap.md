@@ -10,6 +10,8 @@
 | `src/snowdrop/picture_size.*` | The size of the pictures and the memory they need, `docs/picture-size.md` |
 | `src/snowdrop/button_pictures.*`, `button_sheet.*` | Xbox or Switch pictures of buttons, `docs/button-pictures.md` |
 | `src/snowdrop/graph_nodes.*` | Changing single nodes of the engine's graphs, `docs/graph-nodes.md` |
+| `src/snowdrop/data_archive.*` | Reading the data of either game from the player's packages, without running it |
+| `src/snowdrop/title_art.*` | The pictures that stand for a game before it runs |
 | `src/snowdrop/guest_value.h` | Reading and writing a value in the program's memory |
 | `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007, `external/kingdom-battle-decomp` |
 | `src/kingdom_battle/options_page.*` | The port's settings in the game's own menu, `docs/options-page.md` |
@@ -28,6 +30,8 @@
 | `src/sparks_of_hope/data_pages.*` | Changes to the game's data as it is unpacked, `docs/data-pages.md` |
 | `src/config.*` | What a run is told by the command line, the environment and RecompLauncher; the file of its log |
 | `src/game_files.*` | Where the player's own files are, kept between runs, `docs/game-files.md` |
+| `src/game_library.*` | Which games the player has |
+| `src/game_choice.*`, `src/chooser/` | Which one this run plays, and the window where the player chooses, `docs/game-chooser.md` |
 | `src/file_judge.*` | What a chosen file is, and what is wrong with it |
 | `src/setup_screen.*` | The window that asks for the files |
 | `src/player_options.*` | What the player chose for the port, kept in a file, `docs/settings-menu.md` |
@@ -56,6 +60,7 @@
 | `external/kingdom-battle-decomp` | The same for Kingdom Battle |
 | `external/port-assets` | Shared art, here the pictures of buttons |
 | `external/setup-ui`, `external/RmlUi` | The shared window that asks for files, and what draws it |
+| `external/zstd`, `external/bcdec` | Unpacking the pictures of the choice of games |
 | `external/self-update` | Finds and installs newer releases |
 | `external/target-platform` | The shared compiler and Ubuntu libraries that packages are built with |
 | `external/symbol-constants` | Makes `main_symbols.hpp` from the decomp's symbol map during the build |

@@ -6,6 +6,10 @@
 #include <cstdint>
 #include <filesystem>
 
+namespace switchport::input {
+class Controllers;
+}
+
 namespace sparks {
 
 /// The console's lines of a picture on a television.
@@ -84,6 +88,8 @@ public:
   Option<bool> look_for_updates{"updates.look", true};
   /// The bottom button of the four confirms, not the right one.
   Option<bool> bottom_confirms{"button.bottom_confirms", false};
+  /// The place among `titles()` of the game played last, which the choice of games starts at.
+  Option<long> last_title{"title.last", 0};
 
   /// Keeps what changed since the last call; true if anything did. For the main thread.
   [[nodiscard]] bool update();
@@ -97,9 +103,14 @@ private:
     action(choose_files);
     action(look_for_updates);
     action(bottom_confirms);
+    action(last_title);
   }
 
   std::filesystem::path file_;
 };
+
+/// Whether the pictures of buttons are Xbox ones, by the player's choice or else the controller in use, which may be
+/// null.
+[[nodiscard]] bool shows_xbox(const PlayerOptions &options, const switchport::input::Controllers *controllers);
 
 } // namespace sparks

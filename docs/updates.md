@@ -16,6 +16,7 @@ start. The port only gives it the program's facts and shows its state.
   again only then.
 - With a newer version the card shows the first sentence of its release notes, so that one says what is new.
 - "Look for updates", Daily unless changed, looks once a day at the start. It installs nothing.
+- The new version plays the same game as the one that closed, `docs/game-chooser.md`.
 - Under RecompLauncher (`RECOMPLAUNCHER=1`) there is no updater and no card for it.
 - Only a build with `SPARKS_RELEASE_BUILD` replaces itself; others say why not.
 

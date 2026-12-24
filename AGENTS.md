@@ -32,6 +32,8 @@ re-harness; this file holds only this repository's facts.
   `/pad?a=1&leftx=0.5` with SDL's names holds it, through the code a real one goes through. `/pad` lets go.
 - `SPARKS_SETUP_PICTURE=<file>` shows the screen that asks for the game files without a window, gives it `SPARKS_SETUP_FILES`
   (paths parted by `:`) at `SPARKS_SETUP_WIDTH` and `_HEIGHT`, and leaves its picture for `external/setup-ui/tools/frame_png.py`.
+- `SPARKS_GAME_FOLDER` with a folder for each game, parted by `:`, has both; `SPARKS_TITLE=kingdom-battle` or `sparks-of-hope` plays one
+  of them, which a hidden run needs. `SPARKS_CHOOSER_STEPS` draws the choice of games unseen, `docs/game-chooser.md`.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
 - `SPARKS_SHADER_FOLDER=<folder>` keeps every shader as SPIR-V, named by hash and stage; `/draws` lists one frame's
   draws with their shaders and textures, and `/texture?at=<address>&before=<shader hash>&layer=<n>` returns a texture's

@@ -27,8 +27,17 @@ const Title *find_title(std::uint64_t program_id) {
   return title == kTitles.end() ? nullptr : *title;
 }
 
-const Title &title_of(const switchport::GameOptions &game) {
-  const std::uint64_t id = switchport::loader::GamePackages(game.key_file, game.packages).program_id();
+const Title *title_named(std::string_view word) {
+  const auto *const title = std::ranges::find(kTitles, word, &Title::word);
+  return title == kTitles.end() ? nullptr : *title;
+}
+
+long place_of(const Title &title) {
+  return std::ranges::find(kTitles, &title) - kTitles.begin();
+}
+
+const Title &title_of(const std::filesystem::path &key_file, std::span<const std::filesystem::path> packages) {
+  const std::uint64_t id = switchport::loader::GamePackages(key_file, packages).program_id();
   const Title *title = find_title(id);
   if (title == nullptr) {
     throw std::runtime_error(std::format("the port does not play the game {:016x}", id));

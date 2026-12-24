@@ -2,11 +2,13 @@
 
 #include "known_build.h"
 #include "player_options.h"
+#include "snowdrop/title_art.h"
 #include "updates.h"
 
 #include "switchport/game/game.h"
 
 #include <cstdint>
+#include <filesystem>
 #include <memory>
 #include <span>
 #include <string_view>
@@ -45,6 +47,8 @@ struct Title {
   /// After "Mario + Rabbids".
   std::string_view name;
   std::string_view window_title;
+  /// Its name on the command line and in files.
+  std::string_view word;
   /// Where its saves, its history and its list of what to translate are, within the port's folders. The first game's is
   /// empty: its files lie in the port's folders themselves.
   std::string_view folder;
@@ -52,6 +56,8 @@ struct Title {
   std::uint32_t most_workers;
   /// The version the port plays.
   KnownBuild build;
+  /// What stands for it where the player chooses between the games.
+  snowdrop::TitleArt art;
   /// Before the game starts. Throws `std::runtime_error` when the program is not the version the port knows.
   std::unique_ptr<TitlePart> (*make_part)(const TitleSetup &setup);
 };
@@ -61,7 +67,13 @@ struct Title {
 /// Null for a game the port does not play.
 [[nodiscard]] const Title *find_title(std::uint64_t program_id);
 
+/// Null for no title's word.
+[[nodiscard]] const Title *title_named(std::string_view word);
+/// Its place among `titles()`.
+[[nodiscard]] long place_of(const Title &title);
+
 /// The title of a game's packages. Throws `std::runtime_error` for a game the port does not play.
-[[nodiscard]] const Title &title_of(const switchport::GameOptions &game);
+[[nodiscard]] const Title &title_of(const std::filesystem::path &key_file,
+                                    std::span<const std::filesystem::path> packages);
 
 } // namespace sparks

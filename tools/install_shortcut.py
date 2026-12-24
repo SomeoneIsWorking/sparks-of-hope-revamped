@@ -5,6 +5,7 @@ It starts bootstrap.py --built: the newest build already made. The icon comes fr
 """
 
 import argparse
+import os
 import pathlib
 import shlex
 import shutil
@@ -23,7 +24,7 @@ PACKAGE_TOOL = settings.ROOT / "external/switchport/managed/packagetool"
 
 def write_icon() -> None:
     chosen = settings.read_settings()
-    packages = sorted(p for p in pathlib.Path(chosen["SPARKS_GAME_FOLDER"]).iterdir() if p.suffix in (".xci", ".nsp"))
+    packages = sorted(p for p in pathlib.Path(chosen["SPARKS_GAME_FOLDER"].split(os.pathsep)[0]).iterdir() if p.suffix in (".xci", ".nsp"))
     scratch = settings.ROOT / "scratch"
     scratch.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch) as folder:

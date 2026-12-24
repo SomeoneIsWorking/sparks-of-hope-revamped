@@ -17,8 +17,10 @@ struct SetupTrial {
   int height = 540;
 };
 
-/// Asks the player for their game files in a window of its own until the three open together.
-/// Returns nothing when the player closes it. Throws `std::runtime_error` when it cannot be shown.
-[[nodiscard]] std::optional<GameFiles> ask_for_game_files(const std::optional<SetupTrial> &trial);
+/// Asks the player for one game's files in a window of its own until the three open together. `keys` are those they
+/// have chosen before, else empty. Returns nothing when the player closes it. Throws `std::runtime_error` when it
+/// cannot be shown.
+[[nodiscard]] std::optional<GameFiles> ask_for_game_files(const std::filesystem::path &keys,
+                                                          const std::optional<SetupTrial> &trial);
 
 } // namespace sparks

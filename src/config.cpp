@@ -1,5 +1,8 @@
 #include "config.h"
 
+#include "game_library.h"
+#include "title.h"
+
 #include <lucent/config.h>
 #include <lucent/log.h>
 #include <lucent/platform.h>
@@ -24,6 +27,11 @@ namespace {
 inline constexpr std::string_view kPrefix = "SPARKS_";
 inline constexpr std::string_view kDataFolder = "sparks-of-hope-revamped";
 inline constexpr std::uint64_t kMostLogBytes = 32U << 20U;
+#ifdef _WIN32
+inline constexpr char kPathSeparator = ';';
+#else
+inline constexpr char kPathSeparator = ':';
+#endif
 
 std::string_view variable(const char *name) {
   const char *value = std::getenv(name);
@@ -101,6 +109,8 @@ void read_arguments(std::span<char *const> arguments, Config &config) {
       config.named_files.update = *update;
     } else if (const auto keys = value_of(argument, "--keys")) {
       config.named_files.keys = *keys;
+    } else if (const auto title = value_of(argument, "--title")) {
+      config.title = *title;
     } else if (argument == "--choose-files") {
       config.choose_files = true;
     } else if (argument == "--help") {
@@ -128,20 +138,42 @@ std::optional<SetupTrial> read_setup_trial() {
   return trial;
 }
 
-std::vector<fs::path> find_packages(const fs::path &folder) {
-  std::vector<fs::path> packages;
-  for (const auto &entry : fs::directory_iterator(folder)) {
-    if (is_package_named(entry.path(), ".xci") || is_package_named(entry.path(), ".nsp")) {
-      packages.push_back(entry.path());
-    }
+/// "left,shot,start,60" in SPARKS_CHOOSER_STEPS, with a folder for the pictures.
+std::optional<chooser::ChooserTrial> read_chooser_trial() {
+  const std::string &steps = lucent::config::text("CHOOSER_STEPS");
+  if (steps.empty()) {
+    return std::nullopt;
   }
-  std::ranges::sort(packages);
-  return packages;
+  chooser::ChooserTrial trial;
+  trial.folder = required_folder("CHOOSER_FOLDER", "the pictures of the choice of games");
+  for (const auto step : std::views::split(steps, ',')) {
+    trial.steps.emplace_back(step.begin(), step.end());
+  }
+  trial.width = static_cast<int>(lucent::config::number("CHOOSER_WIDTH", trial.width));
+  trial.height = static_cast<int>(lucent::config::number("CHOOSER_HEIGHT", trial.height));
+  return trial;
+}
+
+/// The folders SPARKS_GAME_FOLDER names, one or one for each game, parted as in PATH.
+std::vector<fs::path> read_game_folders() {
+  std::vector<fs::path> folders;
+  for (const auto part : std::views::split(lucent::config::text("GAME_FOLDER"), kPathSeparator)) {
+    const fs::path folder(std::string(part.begin(), part.end()));
+    if (!fs::is_directory(folder)) {
+      throw std::runtime_error(
+          "set SPARKS_GAME_FOLDER to the folder of the game's XCI and NSP files, or to one for each game");
+    }
+    folders.push_back(folder);
+  }
+  return folders;
 }
 
 } // namespace
 
-void Config::use(const Title &title) {
+void Config::use(const OwnedGame &owned) {
+  const Title &title = *owned.title;
+  game.key_file = owned.key_file;
+  game.packages = owned.packages;
   if (title.folder.empty()) {
     game.save_folder = save_folder;
   } else {
@@ -175,11 +207,18 @@ Config read_config(std::span<char *const> arguments) {
     open_log();
   }
   if (lucent::config::present("GAME_FOLDER")) {
-    config.game.packages = find_packages(required_folder("GAME_FOLDER", "the game's XCI and NSP files"));
-    config.game.key_file = required_folder("KEY_FOLDER", "prod.keys") / "prod.keys";
+    config.game_folders = read_game_folders();
+    config.key_file = required_folder("KEY_FOLDER", "prod.keys") / "prod.keys";
   }
   config.big_picture = variable("RECOMPLAUNCHER_MODE") == "bigpicture";
   config.setup_trial = read_setup_trial();
+  config.chooser_trial = read_chooser_trial();
+  if (config.title.empty()) {
+    config.title = lucent::config::text("TITLE");
+  }
+  if (!config.title.empty() && title_named(config.title) == nullptr) {
+    throw std::runtime_error("the port has no game named " + config.title);
+  }
   config.save_folder = find_save_folder();
   config.data_folder = config.save_folder.parent_path();
   config.options_file = config.data_folder / "options.cfg";

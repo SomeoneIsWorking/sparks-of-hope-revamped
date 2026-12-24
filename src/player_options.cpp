@@ -1,5 +1,7 @@
 #include "player_options.h"
 
+#include "switchport/input/controllers.h"
+
 #include <lucent/log.h>
 
 #include <stdexcept>
@@ -46,6 +48,17 @@ bool PlayerOptions::update() {
     lucent::warn("options", "the player's options cannot be kept in {}", file_.string());
   }
   return changed;
+}
+
+bool shows_xbox(const PlayerOptions &options, const switchport::input::Controllers *controllers) {
+  switch (static_cast<ButtonStyle>(options.button_style.get())) {
+  case ButtonStyle::Xbox:
+    return true;
+  case ButtonStyle::Switch:
+    return false;
+  default:
+    return controllers == nullptr || !controllers->has_console_letters();
+  }
 }
 
 } // namespace sparks

@@ -60,6 +60,9 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
   row shows its name, choice and description, changes with left and right, and the choice is kept in the file. Not seen: the page
   with its Credits row, and the pause menu of Donkey Kong Adventure.
 - Buttons have Xbox pictures or Switch ones, and A and B change places with the confirm button, at once (`docs/button-pictures.md`).
+- A player with both games chooses one at the start (`docs/game-chooser.md`). Hidden trial of 2026-12-24: the panels, the move between them and
+  the opening are right, and two runs draw the same pictures; a player with one game goes straight into it.
+- Choosing 30 on the Options page takes the game from 299 pictures in 5 s to 150, and 60 brings it back.
 - To look into: in the scenes after the opening film, a smeared texture on the ring of the washing machine and one close view of Rabbid
   Peach without eyes and hair. Seen once each, cause not known.
 - Its findings have a repository of their own since 2026-12-25, `external/kingdom-battle-decomp`, and the port takes the addresses from there.

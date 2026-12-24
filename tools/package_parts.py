@@ -29,6 +29,7 @@ LICENCES = {
     "mimalloc": f"{SWITCHPORT}/mimalloc/LICENSE", "ryujinx-shader": f"{SWITCHPORT}/ryujinx-shader/LICENSE.txt", "RmlUi": "external/RmlUi/LICENSE.txt",
     "RmlUi-containers": "external/RmlUi/Include/RmlUi/Core/Containers/LICENSE.txt", "setup-ui": "external/setup-ui/LICENSE",
     "self-update": "external/self-update/LICENSE", "port-assets": "external/port-assets/LICENSE",
+    "zstd": "external/zstd/LICENSE", "bcdec": "external/bcdec/LICENSE",
 }
 
 

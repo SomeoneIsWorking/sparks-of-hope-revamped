@@ -1,8 +1,8 @@
 #pragma once
 
+#include "chooser/trial.h"
 #include "game_files.h"
 #include "setup_screen.h"
-#include "title.h"
 
 #include "switchport/game/game.h"
 
@@ -11,15 +11,27 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <string_view>
+#include <vector>
 
 namespace sparks {
 
+struct OwnedGame;
+
+/// The port's own name.
+inline constexpr std::string_view kProduct = "Sparks of Hope: Revamped";
+
 /// Everything a run is told from outside, read once at start-up.
 struct Config {
-  /// Without packages when neither the command line nor the environment names them; `use` fills in the rest.
+  /// `use` fills in what depends on the game that is played.
   switchport::GameOptions game;
   /// The files the command line names; the rest is empty.
   GameFiles named_files;
+  /// The folders of the games' packages that the environment names, and the keys that open them.
+  std::vector<std::filesystem::path> game_folders;
+  std::filesystem::path key_file;
+  /// The `word` of the title this run plays; empty when the player is to choose.
+  std::string title;
   /// The player asked on the command line to choose the files again.
   bool choose_files = false;
   /// Only the command line's explanation was asked for.
@@ -44,9 +56,10 @@ struct Config {
   /// For tests: a controller of SDL's that the control channel moves.
   bool virtual_pad = false;
   std::optional<SetupTrial> setup_trial;
+  std::optional<chooser::ChooserTrial> chooser_trial;
 
-  /// Gives the game the folders and the threads of its title. Throws `std::runtime_error` naming what is wrong.
-  void use(const Title &title);
+  /// Gives the game its files, folders and threads. Throws `std::runtime_error` naming what is wrong.
+  void use(const OwnedGame &owned);
 };
 
 /// A run by tools, which shows nothing on the screen.
