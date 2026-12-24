@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <optional>
 #include <string>
+#include <string_view>
 
 namespace sparks {
 
@@ -40,6 +41,8 @@ private:
   self_update::Step shown_ = self_update::Step::Idle;
   std::size_t page_ = 0;
 };
+
+[[nodiscard]] std::string_view port_version();
 
 /// The first call of the program. A value is the exit code to end with at once.
 [[nodiscard]] std::optional<int> begin_updates(int count, char **arguments);

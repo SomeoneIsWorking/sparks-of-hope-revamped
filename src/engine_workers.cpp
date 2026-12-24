@@ -25,7 +25,7 @@ void set_engine_workers(switchport::Game &game, std::uint32_t count) {
   if (count != kConsoleWorkers) {
     // Each worker's graphics context has a place in a table that ends after the third: move it to a page of its own.
     const std::uint64_t page_place = base + symbols::main::graphics_worker_context_spare;
-    process.write_code(page_place, std::array{arm64::page_of(10, page_place, process.add_page())});
+    process.write_code(page_place, std::array{arm64::page_of(10, {page_place, process.add_page()})});
     process.write_code(base + symbols::main::graphics_worker_context_index, std::array{kAddWorkerToX10});
     process.write_code(base + symbols::main::graphics_worker_context_offset, std::array{arm64::kNoOperation});
     process.write_code(base + symbols::main::jobs_short_count_argument,

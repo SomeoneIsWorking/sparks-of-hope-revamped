@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sparks of Hope: Revamped
+Comment=Plays Mario + Rabbids Sparks of Hope from your own files
+Exec=sparks-of-hope
+Icon=io.github.SomeoneIsWorking.sparks-of-hope-revamped
+Categories=Game;
+Terminal=false

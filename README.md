@@ -3,13 +3,10 @@
 A PC port of Mario + Rabbids Sparks of Hope for Nintendo Switch. It runs the original program from the player's own
 game files, with the console's system and graphics driver replaced by native ones ([switchport](https://github.com/SomeoneIsWorking/switchport)).
 
-Early work, and no release yet: it is built from source.
-
-What works:
+This is early work. What works:
 
 - the title, the opening at Peach's Castle, the flight to Beacon Beach and the first battle there, played through
-- 60 frames a second instead of 30, and 720p to 4K, chosen in the game's own settings
-- Xbox controllers with Xbox pictures in the game, and the keyboard
+- controllers and the keyboard
 - saves, sound, films
 
 What does not, or is not known yet:
@@ -17,9 +14,28 @@ What does not, or is not known yet:
 - the rest of the game: later worlds and battles have been started one by one, not played through
 - the add-ons are loaded, but none has been played
 - wide screens show black bars
+- the first minutes stutter now and then, while the game's code and shaders are translated for the PC
 - other systems than Linux on a 64-bit PC; it has run on two machines, both with AMD graphics
 
 [docs/project-state.md](docs/project-state.md) has the exact state.
+
+## Showcase
+
+| | |
+|---|---|
+| ![Title](docs/screenshots/title.jpg) The title screen | ![Battle](docs/screenshots/battle.jpg) The first battle on Beacon Beach |
+| ![Settings](docs/screenshots/settings.jpg) The port's settings, in the game's own menu | ![Beach](docs/screenshots/beach.jpg) Beacon Beach |
+
+## Revamped Features
+
+What the port adds to the original game:
+
+- **60 frames a second** instead of 30, or 30 if that is preferred.
+- **720p to 4K**, chosen under Settings, Interface; the console's picture is 1080p at most.
+- **Xbox button pictures** in the game's own hints, Switch ones on request, and a choice of which button confirms.
+- **Keyboard** play, full screen with F11.
+- **A window that asks for the game files** and says what is wrong with one that does not fit.
+- **Updates from inside the game**, under Settings, Interface.
 
 ## Your own files
 
@@ -37,8 +53,12 @@ for the three again at the next start.
 
 ## Starting it
 
-Linux on a 64-bit PC with a Vulkan graphics card. `./run.sh` builds what is needed and starts the game; a missing build tool is
-named with the command that installs it.
+Linux with glibc 2.35 or newer (Ubuntu 22.04 and later) on a 64-bit PC with a Vulkan graphics card. Download
+`Sparks_of_Hope_Revamped-x86_64.AppImage` from the [releases](https://github.com/SomeoneIsWorking/sparks-of-hope-revamped/releases),
+allow it to run (`chmod +x`, or the file's properties) and start it. It keeps itself up to date from Settings, Interface, Updates.
+
+From source: `./run.sh` in a clone builds what is needed and starts the game; a missing build tool is named with the command
+that installs it.
 
 Saves are kept in `~/.config/sparks-of-hope-revamped/saves`, the last run's log in `~/.local/state/sparks-of-hope-revamped`.
 

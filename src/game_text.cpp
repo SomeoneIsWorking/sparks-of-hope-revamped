@@ -39,18 +39,18 @@ GameText::GameText(switchport::Game &game, Texts texts) : texts_(std::move(texts
   });
   process.write_code(code,
                      std::array{
-                         arm64::page_of(17, code, host),
+                         arm64::page_of(17, {code, host}),
                          arm64::add_offset_of(17, host),
                          0xD63F0220U, // blr x17
                          0xAA1303E0U, // mov x0, x19
-                         arm64::page_of(17, code, assign),
+                         arm64::page_of(17, {code, assign}),
                          arm64::add_offset_of(17, assign),
                          0xD63F0220U, // blr x17
-                         arm64::page_of(16, code, next),
+                         arm64::page_of(16, {code, next}),
                          arm64::add_offset_of(16, next),
                          arm64::jump(16),
                      });
-  process.write_code(found, std::array{arm64::page_of(16, found, code), arm64::jump(16)});
+  process.write_code(found, std::array{arm64::page_of(16, {found, code}), arm64::jump(16)});
 }
 
 } // namespace sparks

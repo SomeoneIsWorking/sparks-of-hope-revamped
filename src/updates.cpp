@@ -104,6 +104,10 @@ std::string Updates::description() const {
   return {};
 }
 
+std::string_view port_version() {
+  return SPARKS_VERSION;
+}
+
 std::optional<int> begin_updates(int count, char **arguments) {
   return self_update::startup(count, arguments, SPARKS_VERSION);
 }

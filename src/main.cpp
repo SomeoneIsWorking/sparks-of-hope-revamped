@@ -136,7 +136,7 @@ int run(sparks::Config config) {
   apply(options, limit, nullptr);
   sparks::ButtonPictures buttons(game);
   const sparks::ControlChannel control(config.control_port, game, controller, limit, pad ? &*pad : nullptr);
-  lucent::info("sparks", "Sparks of Hope {}", game.version());
+  lucent::info("sparks", "Sparks of Hope {} in the port {}", game.version(), sparks::port_version());
   game.start();
   while (!game.process().wait(kInputPeriod)) {
     if ((window && !window->update()) || (updates && updates->wants_restart())) {

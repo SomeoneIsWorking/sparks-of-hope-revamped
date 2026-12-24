@@ -10,7 +10,7 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 |---|---|---|---|---|---|
 | S001 | The game loads from the player's files and reaches its first draw | verified | none | G001 | Warning screen, `tools/run_hidden.py --seconds 60` and `/frame` |
 | S002 | Title screen with correct colours | verified | S001 | G001 | `tools/run_hidden.py --seconds 90` and `/frame`: films, logo, prompt; judged by eye, not beside a console |
-| S003 | Peach's Castle opening, walking around | verified | S002 | G001 | New file, Y at the prologue question, then the control channel: walking, camera, coins; judged by eye. |
+| S003 | Peach's Castle opening, walking around | verified | S002 | G001 | New file, then the control channel: walking, camera, coins; judged by eye. |
 | S004 | First battle | verified | S003 | G001 | Beacon Beach's first battle won through the control channel: aiming, technique, enemy turns, explosion, rewards, back to the map; judged by eye, without sound |
 | S005 | Sound | partial | S001 | G001 | Fedora, the game's stream recorded: title music and the beach without gaps or clipping, 5.1 stream; the skill tree is silent because the game stops its own streams there and hands over zeros, with no call refused (`--debug audio,ipc`), not compared with a console; not listened to |
 | S006 | Saves | partial | S001 | G001 | A new file is saved and listed at the next start; it loads into the ship, Beacon Beach and the battle there |
@@ -21,8 +21,9 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S011 | The port's options in the game's own menus | partial | S002 | G001 | Plan 0005: full screen, frame rate, resolution, button pictures, confirm button and choosing the game files again; reached from the title and the pause menu; a mouse is not tried |
 | S016 | Kingdom Battle runs in the same port, with frame rate and resolution settings | missing | S013 | G005 | Plan 0007 |
 | S012 | 60 fps on the ROG Ally | partial | S008 | G003 | Plan 0002: castle, first battle and standing on Beacon Beach; walking there is 55 to 58 |
-| S014 | A window, a controller and the keyboard | partial | S002 | G001 | Fedora, headless Gamescope: window, F11, closing, menus and walking with the keyboard; `bootstrap.py --built` and the desktop entry start it and it closes cleanly; a virtual Xbox pad drives the menus, the pause menu and walking; a real one is not tried |
-| S018 | The port finds and installs its own updates | partial | S011 | G001 | Plan 0008: the cards look, say what came of it and turn the daily look off; installing is not tried yet |
+| S014 | A window, a controller and the keyboard | partial | S002 | G001 | Fedora, headless Gamescope: window, F11, closing, menus and walking with the keyboard; `bootstrap.py --built` and the desktop entry start it and it closes cleanly; a virtual Xbox pad drives the menus, the pause menu, walking and a round of battle; a real one is not tried |
+| S018 | The port finds and installs its own updates | partial | S011 | G001 | Plan 0008: the cards look, say what came of it and turn the daily look off; on the ROG Ally version 0.0.8 installed 0.0.9 from a trial server and started it, saves kept; from the real page there was nothing to install yet |
 | S017 | A window asks for the player's files and says what is wrong with them | partial | S001 | G001 | `docs/game-files.md`: right files, another game, an add-on, wrong keys, a key file without the header key or master keys, and missing files; its file dialog and dropping files are not tried |
 | S013 | The Switch runtime is a separate shared repository | verified | none | G004 | `external/switchport` |
 | S015 | The knowledge of the game's program is a repository of its own | verified | none | G004 | `external/decomp` |
+| S019 | A Linux package that starts on other systems | partial | S014, S017 | G001 | `docs/linux-package.md`: glibc 2.35, no library of the build machine; started on the ROG Ally; a visible window and other distributions are not tried |

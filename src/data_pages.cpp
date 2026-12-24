@@ -47,19 +47,19 @@ DataPages::DataPages(switchport::Game &game, std::vector<Rule> rules) : rules_(s
                          0xAA0303E2U, // mov x2, x3
                          0x2A0403E3U, // mov w3, w4
                          0xAA1303E4U, // mov x4, x19
-                         arm64::page_of(17, code, unpack),
+                         arm64::page_of(17, {code, unpack}),
                          arm64::add_offset_of(17, unpack),
                          0xD63F0220U, // blr x17
                          0xF9000BE0U, // str x0, [sp, #16]
-                         arm64::page_of(17, code, host),
+                         arm64::page_of(17, {code, host}),
                          arm64::add_offset_of(17, host),
                          0xD63F0220U, // blr x17
                          0xF9400BE0U, // ldr x0, [sp, #16]
-                         arm64::page_of(16, code, back),
+                         arm64::page_of(16, {code, back}),
                          arm64::add_offset_of(16, back),
                          arm64::jump(16),
                      });
-  process.write_code(call, std::array{arm64::page_of(16, call, code), arm64::jump(16)});
+  process.write_code(call, std::array{arm64::page_of(16, {call, code}), arm64::jump(16)});
 }
 
 void DataPages::unpacked(std::uint64_t page, std::size_t size) const {

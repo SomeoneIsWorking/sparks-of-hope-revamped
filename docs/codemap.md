@@ -28,6 +28,7 @@
 | `run.sh`, `bootstrap.py` | The player's start from a clone: build, then the game |
 | `recomplauncher.json` | What RecompLauncher asks for, passes on and shows as settings |
 | `tools/player_build.py` | Building `build/player` from the pinned submodules |
+| `tools/build_appimage.py`, `packaging/` | The Linux package, its checks, and its icon and menu entry, `docs/linux-package.md` |
 | `tools/draw_buttons.py` | The pictures of buttons as masks, during the build |
 | `tools/list_accepted_files.py` | The CRC32 list of the setup window, from `recomplauncher.json`, during the build |
 | `tools/settings.py` | Reading `.env` for the tools |
@@ -39,5 +40,6 @@
 | `external/port-assets` | Shared art, here the pictures of buttons |
 | `external/setup-ui`, `external/RmlUi` | The shared window that asks for files, and what draws it |
 | `external/self-update` | Finds and installs newer releases |
+| `external/target-platform` | The shared compiler and Ubuntu libraries that packages are built with |
 | `external/symbol-constants` | Makes `main_symbols.hpp` from the decomp's symbol map during the build |
 | `external/switchport` | The Switch runtime; its own codemap says where things are |

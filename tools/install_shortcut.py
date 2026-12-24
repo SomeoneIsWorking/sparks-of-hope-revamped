@@ -28,7 +28,8 @@ def write_icon() -> None:
     scratch.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch) as folder:
         subprocess.run(
-            ["dotnet", "run", "--project", PACKAGE_TOOL, "--", "exefs", chosen["SPARKS_KEY_FOLDER"], folder, *packages],
+            ["dotnet", "run", "--project", PACKAGE_TOOL, "--", "exefs",
+             pathlib.Path(chosen["SPARKS_KEY_FOLDER"]) / "prod.keys", folder, *packages],
             check=True, stdout=subprocess.DEVNULL)
         picture = next((pathlib.Path(folder) / "control").glob("icon_*.dat"))
         ICON.parent.mkdir(parents=True, exist_ok=True)

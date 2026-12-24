@@ -23,6 +23,8 @@ RecompLauncher. Both need a public repository with a release.
 ## Progress
 
 - Parts 1 and 2. Part 3 with good files and wrong ones, without its file dialog (`docs/game-files.md`).
-- Part 4 in the menus, with a pad of SDL's; a battle is left.
-- Part 6: `recomplauncher.json` and the README's table of files.
+- Part 4 with a pad of SDL's, menus and a round of the first battle: moving, aiming, passing the turn, the enemies' turn.
+- Part 5 for Linux: `tools/build_appimage.py` (`docs/linux-package.md`); the package starts on the ROG Ally with nothing set up before.
+- Part 6: `recomplauncher.json`, the README with four pictures.
+- Part 7: all four repositories are public, and a fresh clone builds.
 - Installed copies on Fedora and the ROG Ally, both in openSU; the Ally's by `tools/install.py`.

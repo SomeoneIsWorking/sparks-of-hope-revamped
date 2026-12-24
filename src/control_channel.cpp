@@ -2,6 +2,7 @@
 
 #include <lucent/log.h>
 
+#include <algorithm>
 #include <charconv>
 #include <cmath>
 #include <format>

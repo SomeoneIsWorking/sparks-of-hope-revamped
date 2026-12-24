@@ -16,11 +16,11 @@ PROGRAM = BUILD / "sparks-of-hope"
 SWITCHPORT = ROOT / "external/switchport"
 MANAGED_SOURCES = ("managed", "external/libhac", "external/ryujinx-shader")
 PROGRAMS = ("git", "cmake", "ninja", "clang", "clang++", "ccache", "dotnet", "pkg-config")
-LIBRARIES = ("sdl3", "vulkan")
+LIBRARIES = ("sdl3", "vulkan", "freetype2")
 INSTALL = {
-    "dnf": "sudo dnf install git cmake ninja-build clang ccache dotnet-sdk-10.0 pkgconf SDL3-devel vulkan-loader-devel",
-    "apt": "sudo apt install git cmake ninja-build clang ccache dotnet-sdk-10.0 pkg-config libsdl3-dev libvulkan-dev",
-    "pacman": "sudo pacman -S git cmake ninja clang ccache dotnet-sdk pkgconf sdl3 vulkan-headers vulkan-icd-loader",
+    "dnf": "sudo dnf install git cmake ninja-build clang ccache dotnet-sdk-10.0 pkgconf SDL3-devel vulkan-loader-devel freetype-devel",
+    "apt": "sudo apt install git cmake ninja-build clang ccache dotnet-sdk-10.0 pkg-config libsdl3-dev libvulkan-dev libfreetype-dev",
+    "pacman": "sudo pacman -S git cmake ninja clang ccache dotnet-sdk pkgconf sdl3 vulkan-headers vulkan-icd-loader freetype2",
 }
 
 

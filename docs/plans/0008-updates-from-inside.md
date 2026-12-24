@@ -22,4 +22,6 @@ release stays on the maintainer's machine and is used through the module's tool.
 ## Progress
 
 - 2026-12-24: the cards are in the menu and work with a pad: looking, its answer, Off and Daily, Reset (`docs/updates.md`). There is no release yet to
-  find. Next: a whole update between two packages from a local server.
+  find.
+- 2026-12-24: on the ROG Ally the package 0.0.8 found 0.0.9 on a trial server, installed it, closed the game and started the new version. Left: the
+  same from GitHub, once there is a second release.

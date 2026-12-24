@@ -17,7 +17,7 @@ namespace {
 
 /// Three instructions at `place` that go to `target`.
 std::array<std::uint32_t, 3> go_to(std::uint64_t place, std::uint64_t target) {
-  return {arm64::page_of(16, place, target), arm64::add_offset_of(16, target), arm64::jump(16)};
+  return {arm64::page_of(16, {place, target}), arm64::add_offset_of(16, target), arm64::jump(16)};
 }
 
 /// Three objects are only a group when three are left.

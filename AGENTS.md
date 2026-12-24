@@ -11,6 +11,7 @@ re-harness; this file holds only this repository's facts.
 - Build: `cmake --build build/agent`, configured with `-DSWITCHPORT_DIR=<shared/switchport>` for work on both at once.
 - The player's build is `build/player`, made from the pinned submodules by `tools/player_build.py` (through the build
   queue). The entry "Sparks of Hope (test)" starts it with `bootstrap.py --built`: rebuild it after each landed change.
+- `tools/build_appimage.py` makes the release's Linux package in `build/release`, `docs/linux-package.md`.
 - `tools/install.py ally-player --games <folder> --keys <folder>` puts `build/player` on the Ally (`~/Games/sparks-of-hope`) and in its openSU.
   Fedora's openSU starts the menu entry above, so it follows `build/player` by itself. Reinstall after each landed change.
 - The player's saves are in `~/.config/sparks-of-hope-revamped/saves`. No tool run touches them: `run_hidden.py` keeps its own,
@@ -33,5 +34,5 @@ re-harness; this file holds only this repository's facts.
   texels just before that shader's first use. The game reuses memory within a frame, so without `before` they may be another
   texture's. `/memory?at=<address>&bytes=<n>` returns the graphics card's memory, all numbers in hexadecimal.
 - `tools/survey_modules.py` lists what the game's program imports.
-- Title screen to the opening: A, B through the unlock notices of a new save, A (game), A (file), then Y keeps the prologue at
-  Peach's Castle; A skips it to the ship. Loading the prologue takes about 80 s. A saved file: A four times.
+- Title screen to the opening: A, B through the unlock notices of a new save, A (game), A (file); the prologue at Peach's Castle
+  loads for about 80 s. A saved file: A four times.

@@ -82,11 +82,11 @@ SettingsMenu::Entry update_card(Updates &updates) {
 
 std::vector<SettingsMenu::Entry> menu_entries(PlayerOptions &options, Updates *updates) {
   std::vector<SettingsMenu::Entry> entries = {
-      entry<bool>(SettingsMenu::Section::Interface,
-                  "FULL SCREEN",
-                  options.full_screen,
-                  {{false, said("Off", "The game runs in a window.")},
-                   {true, said("On", "The game fills the screen.")}}),
+      entry<bool>(
+          SettingsMenu::Section::Interface,
+          "FULL SCREEN",
+          options.full_screen,
+          {{false, said("Off", "The game runs in a window.")}, {true, said("On", "The game fills the screen.")}}),
       entry<long>(SettingsMenu::Section::Interface,
                   "FRAME RATE",
                   options.frame_rate,

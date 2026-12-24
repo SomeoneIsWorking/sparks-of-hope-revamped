@@ -216,7 +216,7 @@ SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Entry> entries) :
                          0xB9000BE0U, // str w0, [sp, #8]
                          0xF9401689U, // ldr x9, [x20, #0x28]
                          0xF9400129U, // ldr x9, [x9]
-                         arm64::page_of(10, code, identities_),
+                         arm64::page_of(10, {code, identities_}),
                          arm64::add_offset_of(10, identities_),
                          0xEB0A013FU, // cmp x9, x10
                          0x54000221U, // b.ne other
@@ -227,25 +227,25 @@ SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Entry> entries) :
                          0xF9401101U, // ldr x1, [x8, #0x20]
                          0xB4000101U, // cbz x1, back
                          0xF9401260U, // ldr x0, [x19, #0x20]
-                         arm64::page_of(17, code, copy),
+                         arm64::page_of(17, {code, copy}),
                          arm64::add_offset_of(17, copy),
                          0xD63F0220U, // blr x17
-                         arm64::page_of(17, code, value),
+                         arm64::page_of(17, {code, value}),
                          arm64::add_offset_of(17, value),
-                         0xD63F0220U,                      // blr x17
-                         arm64::page_of(16, code, picked), // back:
+                         0xD63F0220U,                        // blr x17
+                         arm64::page_of(16, {code, picked}), // back:
                          arm64::add_offset_of(16, picked),
                          arm64::jump(16),
                          0x8B284E68U, // other: add x8, x19, w8, uxtw #3
                          0xF9401101U, // ldr x1, [x8, #0x20]
                          0xB4FFFF61U, // cbz x1, back
                          0xF9401260U, // ldr x0, [x19, #0x20]
-                         arm64::page_of(17, code, copy),
+                         arm64::page_of(17, {code, copy}),
                          arm64::add_offset_of(17, copy),
                          0xD63F0220U, // blr x17
                          0x17FFFFF6U, // b back
                      });
-  process.write_code(pick, std::array{arm64::page_of(16, pick, code), arm64::jump(16)});
+  process.write_code(pick, std::array{arm64::page_of(16, {pick, code}), arm64::jump(16)});
 
   const std::uint64_t choice = base + symbols::main::script_enum_impulse_choice;
   const std::uint64_t next = choice + 2 * sizeof(std::uint32_t);
@@ -256,20 +256,20 @@ SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Entry> entries) :
   });
   process.write_code(press_code,
                      std::array{
-                         arm64::page_of(17, press_code, pressed),
+                         arm64::page_of(17, {press_code, pressed}),
                          arm64::add_offset_of(17, pressed),
                          0xD63F0220U, // blr x17
                          0xB50000C9U, // cbnz x9, chosen
                          0x11000C08U, // add w8, w0, #3
                          0x6B15001FU, // cmp w0, w21
-                         arm64::page_of(16, press_code, next),
+                         arm64::page_of(16, {press_code, next}),
                          arm64::add_offset_of(16, next),
                          arm64::jump(16),
-                         arm64::page_of(16, press_code, follow), // chosen:
+                         arm64::page_of(16, {press_code, follow}), // chosen:
                          arm64::add_offset_of(16, follow),
                          arm64::jump(16),
                      });
-  process.write_code(choice, std::array{arm64::page_of(16, choice, press_code), arm64::jump(16)});
+  process.write_code(choice, std::array{arm64::page_of(16, {choice, press_code}), arm64::jump(16)});
 }
 
 std::vector<DataPages::Rule> SettingsMenu::list_rules() const {
