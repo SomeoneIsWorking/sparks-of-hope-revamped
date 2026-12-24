@@ -28,6 +28,13 @@ self_update::Options options(std::filesystem::path state_folder, const std::stri
   return wanted;
 }
 
+/// The first sentence of a release's notes; the card has no room for more.
+std::string summary(const std::string &notes) {
+  const std::string line = notes.substr(0, notes.find('\n'));
+  const std::size_t end = line.find(". ");
+  return end == std::string::npos ? line : line.substr(0, end + 1);
+}
+
 } // namespace
 
 Updates::Updates(std::filesystem::path state_folder, const std::string &server)
@@ -96,7 +103,7 @@ std::string Updates::description() const {
   case self_update::Step::Failed:
     return status.error;
   case self_update::Step::Available:
-    return (status.installable ? "Right installs it. " : status.not_installable + " ") + status.notes;
+    return (status.installable ? "Right installs it. " : status.not_installable + " ") + summary(status.notes);
   case self_update::Step::Ready:
     return "Right closes the game and starts " + status.newest + ". Save first.";
   case self_update::Step::Checking:

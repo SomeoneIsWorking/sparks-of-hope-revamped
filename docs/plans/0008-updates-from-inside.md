@@ -25,3 +25,5 @@ release stays on the maintainer's machine and is used through the module's tool.
   find.
 - 2026-12-24: on the ROG Ally the package 0.0.8 found 0.0.9 on a trial server, installed it, closed the game and started the new version. Left: the
   same from GitHub, once there is a second release.
+- 2026-12-24: 0.1.0 found 0.1.1 on GitHub, installed it and started it, saves kept. The card showed the whole release notes; it now shows
+  their first sentence. Left: the quiet line outside the settings.
