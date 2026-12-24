@@ -65,7 +65,7 @@ def main() -> int:
         entry.chmod(0o755)
         libraries = [player_build.SWITCHPORT / "build/managed/lib" / name for name in LIBRARIES]
         remote(arguments.host, f"mkdir -p {shlex.quote(folder)}/lib")
-        for sources, target in (([player_build.PROGRAM, start], f"{folder}/"), (libraries, f"{folder}/lib/"),
+        for sources, target in (([player_build.PROGRAM, start, player_build.BUILD / "needed"], f"{folder}/"), (libraries, f"{folder}/lib/"),
                                 ([ICON], f"{folder}/icon.png"), ([entry], f"{home}/.local/share/applications/"),
                                 ([entry], f"{home}/Desktop/")):
             subprocess.run(["rsync", "-a", *sources, f"{arguments.host}:{target}"], check=True)

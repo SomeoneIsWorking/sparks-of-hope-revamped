@@ -6,6 +6,8 @@
 #include <lucent/log.h>
 #include <lucent/platform.h>
 
+#include <SDL3/SDL_filesystem.h>
+
 #include <algorithm>
 #include <cstdlib>
 #include <optional>
@@ -168,6 +170,9 @@ Config read_config(std::span<char *const> arguments) {
   config.options_file = config.data_folder / "options.cfg";
   config.files_file = config.data_folder / "files.cfg";
   config.game.history_folder = config.data_folder / "history";
+  if (const char *folder = SDL_GetBasePath(); folder != nullptr) {
+    config.game.shipped_history_folder = fs::path(reinterpret_cast<const char8_t *>(folder)) / "needed";
+  }
   if (const std::string &language = lucent::config::text("LANGUAGE"); !language.empty()) {
     config.game.language = language;
   }

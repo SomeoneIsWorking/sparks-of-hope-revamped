@@ -28,6 +28,7 @@
 | `src/help.*` | The words of `--help`, on Windows in the console that started it |
 | `run.sh`, `bootstrap.py` | The player's start from a clone: build, then the game |
 | `recomplauncher.json` | What RecompLauncher asks for, passes on and shows as settings |
+| `data/needed` | Which code and shaders runs of the game needed, translated in advance, `docs/needed-lists.md` |
 | `tools/player_build.py` | Building `build/player` from the pinned submodules |
 | `tools/package_parts.py` | What the packages share: compiler and libraries, build, licences, checks |
 | `tools/build_appimage.py`, `packaging/` | The Linux package, and its icon and menu entry, `docs/linux-package.md` |

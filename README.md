@@ -14,7 +14,7 @@ What does not, or is not known yet:
 - the rest of the game: later worlds and battles have been started one by one, not played through
 - the add-ons are loaded, but none has been played
 - wide screens show black bars
-- the first minutes of the very first start stutter now and then, while the game's code and shaders are translated for the PC
+- a place nobody has recorded yet can stutter the first time, while its code and shaders are translated for the PC
 - a real Windows PC: the Windows version has been tried under Wine only, up to the first world and a battle there
 - NVIDIA and Intel graphics: it has run on two machines, both with AMD graphics
 

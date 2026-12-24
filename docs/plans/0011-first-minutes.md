@@ -45,3 +45,9 @@ keeping the translated code itself beats translating again.
   968,000 blocks takes 5.4 s in the background. Keeping the 180 MB of translated code would save at most those 5 s of a start whose logos and
   films last longer, so it is not kept.
 - Open: 25 pictures a second for 6 s behind the title while the game loads, at every start, with nothing built or translated then.
+- The shipped list (`docs/needed-lists.md`), measured on starts it was not made from: in the replay of a first start 6.7 s lost without it,
+  1.1 with it. The game itself, a very first start on the ROG Ally with an empty driver cache: up to walking on Beacon Beach the worst
+  pause was 154 ms instead of 1250 and no shader was in the way of a picture; the battle after it, not in the list then, had pauses of up to 148 ms
+  for its shaders, and is in the list now. The preparation took 7.9 s, behind the first logos; nothing waits for it, and there is no progress bar.
+- Not done: how often a block runs (design step 4) is not recorded, since nothing uses it before step 6.
+

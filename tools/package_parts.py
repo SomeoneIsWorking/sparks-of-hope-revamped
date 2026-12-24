@@ -68,6 +68,11 @@ def compile_program(build: pathlib.Path, definitions: list[str], arguments: argp
     subprocess.run(["cmake", "--build", build, *(["--parallel", str(arguments.jobs)] if arguments.jobs else [])], check=True)
 
 
+def copy_lists(folder: pathlib.Path) -> None:
+    """What to translate in advance, beside the program."""
+    shutil.copytree(ROOT / "data/needed", folder / "needed")
+
+
 def copy_licences(folder: pathlib.Path, build: pathlib.Path, definitions: list[str]) -> None:
     folder.mkdir(parents=True)
     for name, path in LICENCES.items():

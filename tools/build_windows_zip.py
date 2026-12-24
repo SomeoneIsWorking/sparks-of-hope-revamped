@@ -40,6 +40,7 @@ def stage(definitions: list[str]) -> pathlib.Path:
         subprocess.run([toolchain / "bin/llvm-strip", "--strip-unneeded", "-o", FOLDER / name, source], check=True)
         windows_imports.audit(FOLDER / name, toolchain, programs.values())
     shutil.copyfile(ROOT / "recomplauncher.json", FOLDER / "recomplauncher.json")
+    package_parts.copy_lists(FOLDER)
     return FOLDER / PROGRAM
 
 

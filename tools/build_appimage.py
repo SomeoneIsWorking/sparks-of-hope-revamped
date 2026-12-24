@@ -68,6 +68,7 @@ def stage(definitions: list[str], switchport: pathlib.Path) -> None:
         place.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / source, place)
     package_parts.copy_licences(APPDIR / "usr/share/licenses", BUILD, definitions)
+    package_parts.copy_lists(APPDIR / "usr/bin")
     shutil.copyfile(ROOT / "packaging/icon.svg", APPDIR / ".DirIcon")
     for target in (f"{APP}.desktop", f"usr/share/applications/{APP}.desktop"):
         (APPDIR / target).parent.mkdir(parents=True, exist_ok=True)

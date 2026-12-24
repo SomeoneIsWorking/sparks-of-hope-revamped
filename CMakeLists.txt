@@ -57,6 +57,12 @@ add_custom_command(OUTPUT "${accepted_files}"
 target_sources(sparks-of-hope PRIVATE "${accepted_files}" "${button_glyphs}.cpp" "${button_glyphs}.h")
 target_include_directories(sparks-of-hope PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/made")
 
+# What earlier runs of the game needed, beside the program.
+file(GLOB needed_lists CONFIGURE_DEPENDS data/needed/*)
+add_custom_target(needed_lists ALL
+  COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/needed"
+  COMMAND "${CMAKE_COMMAND}" -E copy_if_different ${needed_lists} "${CMAKE_CURRENT_BINARY_DIR}/needed" VERBATIM)
+
 if(WIN32)
   target_platform_utf8_manifest(sparks-of-hope)
   # Every thread's stack has the size the program's file names; Linux gives 8 MB.
