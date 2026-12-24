@@ -39,5 +39,8 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 - First pictures on 2026-12-24, in the first run: it loads, starts and plays the Snowdrop film (hidden run, `/frame` after 27 s). Of the
   graphics functions it asks for, the two above were missing and are there now; three more (`nvnDeviceWalkDebugDatabase` and the two for
   sample locations) are looked up and answered with nothing.
-- Next: its compute shaders are refused (267 in 40 s, "a shader's code starts with"), because their code does not begin with the mark
-  that Sparks of Hope's have, so nothing is computed yet.
+- Its compute shaders were refused: the compiler of its SDK 4.4 puts no header in front of them, and the control section names the
+  stage. switchport reads both layouts now.
+- On 2026-12-24 a hidden run went from the language choice over the title screen, the menu and a new file through the opening film and
+  the first scenes to walking in Ancient Gardens and the scene before the first battle, with nothing refused or skipped. Judged by eye,
+  not beside a console, without sound.
