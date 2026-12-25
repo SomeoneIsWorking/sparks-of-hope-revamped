@@ -13,6 +13,8 @@ Kingdom Battle was asked for in the same project (plan 0007). 0.2.0 is the first
 - self-update and Lucent are at the revisions the signing tool wants. A restart into a new version goes on with the same game.
 - The version is 0.2.0, and `tidy_cache.py release` passed over what changed since `v0.1.2` (38 of 38, at `c2c5c43`). A trial Windows
   package was built from there and its contents checked.
+- The trial Windows package plays Kingdom Battle under Wine on Fedora: title, a saved file, into the second battle, its translation in
+  advance done in 1.3 s, nothing wrong in pictures or log. The battle was not played on.
 - The player's menu entry on Fedora offers both games (build of `ecd788c`); the ROG Ally has the same build and the files of Sparks of Hope only.
 
 ## Left, in this order
@@ -21,7 +23,7 @@ Kingdom Battle was asked for in the same project (plan 0007). 0.2.0 is the first
 2. Both packages through `release_signing.py build` from a clean tree at the last commit, and `tidy_cache.py release` again if code
    changed after `c2c5c43`. `docs/linux-package.md` and `docs/windows-package.md` have the commands.
 3. Both packages played: Sparks of Hope to a battle on the ROG Ally, Kingdom Battle to a battle on Fedora, and each once as the Windows
-   version under Wine, where Kingdom Battle has not run yet.
+   version under Wine.
 4. Publishing, after the user has said yes to it: tag, signatures, upload, comparison.
 5. 0.1.2 updates itself to it on Linux and under Wine, and a trial package comes back to Kingdom Battle.
 6. The installed copies on both machines.

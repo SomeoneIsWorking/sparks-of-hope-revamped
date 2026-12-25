@@ -42,6 +42,13 @@ def environment() -> dict[str, str]:
                      "LANG": "en_US.UTF-8", "WINEDEBUG": "-all", "WINEDLLOVERRIDES": NOT_NEEDED}
 
 
+def windows_folders(values: dict[str, str]) -> dict[str, str]:
+    """The settings with this machine's folders named as Windows names them: on Wine's drive Z, parted by ";"."""
+    return {name: ";".join(f"Z:{folder}" for folder in value.split(":"))
+            if name.startswith("SPARKS_") and name.endswith("_FOLDER") and value.startswith("/") else value
+            for name, value in values.items()}
+
+
 @contextlib.contextmanager
 def installation(values: dict[str, str]) -> Iterator[None]:
     """The Windows installation, made once; its server ends with the run."""
@@ -83,6 +90,7 @@ def main() -> int:
         values = settings.read_settings() | values | {"SPARKS_HIDDEN": "1"}
         values.setdefault("SPARKS_SAVE_FOLDER", str(saves))
     values.setdefault("SPARKS_CONTROL_PORT", run_hidden.CONTROL_PORT)
+    values = windows_folders(values)
     with installation(values), log.open("wb") as output:
         process = subprocess.Popen([*DISPLAY, folder / program.name, *options.arguments],
                                    cwd=folder, env=values, stdout=output, stderr=output)
