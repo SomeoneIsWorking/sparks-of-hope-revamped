@@ -18,7 +18,7 @@ What does not, or is not known yet:
 - wide screens show black bars
 - a place nobody has recorded yet can stutter the first time, while its code and shaders are translated for the PC
 - a real Windows PC: one player reports that 0.1.2 runs well on Windows 11 with AMD graphics; the tests of each version are under Wine
-- NVIDIA graphics on Windows: two players had only a black screen with 0.1.2, and whether 0.2.2 cures it is not known yet
+- NVIDIA graphics on Windows: the graphics card stops answering at the start, and the game ends with a message; not cured yet
 - Intel graphics
 
 [docs/project-state.md](docs/project-state.md) has the exact state.

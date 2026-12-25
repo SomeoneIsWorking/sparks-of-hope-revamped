@@ -53,3 +53,7 @@ Since 0.2.2 the game ends with a message when the card is lost, and the log, `ga
 shaders and the driver's account of the fault. The control channel's `/lose-graphics` shows it.
 
 0.2.2 is published since 2026-12-25 (`a5ecdff`). Left: a player with an NVIDIA card on Windows who tries it.
+
+From 0.2.3 on the log also names the shader: after a loss the port tries its shaders one at a time on the newly opened card and writes the one
+that loses it, channel `trial`. Shown here only as far as an AMD card goes, where 466 shaders are tried in 4 s and none loses it. 0.2.3 cures nothing.
+Next: a log of 0.2.3 from an NVIDIA card.

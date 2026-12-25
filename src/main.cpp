@@ -16,6 +16,7 @@
 
 #include <chrono>
 #include <exception>
+#include <filesystem>
 #include <memory>
 #include <optional>
 #include <span>
@@ -39,6 +40,21 @@ constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope or King
 constexpr std::uint64_t kWorkingPictures = 50;
 /// How often the player's input is read.
 constexpr std::chrono::milliseconds kInputPeriod{4};
+
+/// The graphics card went away under the game with this history folder.
+class LostCard : public std::runtime_error {
+public:
+  explicit LostCard(std::filesystem::path history_folder)
+      : std::runtime_error("The graphics card stopped answering, so the game had to end.\n\nPlease report it with "
+                           "the log, which says what the card was doing. A newer graphics driver may help."),
+        history_folder_(std::move(history_folder)) {}
+  [[nodiscard]] const std::filesystem::path &history_folder() const {
+    return history_folder_;
+  }
+
+private:
+  std::filesystem::path history_folder_;
+};
 
 /// Gives the options to those who follow them while the game runs.
 void apply(const sparks::PlayerOptions &options, sparks::TitlePart &part, switchport::host::Window *window) {
@@ -119,8 +135,7 @@ int run(sparks::Config config) {
       player->update();
     }
     if (game.graphics().stopped()) {
-      throw std::runtime_error("The graphics card stopped answering, so the game had to end.\n\nPlease report it with "
-                               "the log, which says what the card was doing. A newer graphics driver may help.");
+      throw LostCard(config.game.history_folder);
     }
     part->show_buttons(sparks::shows_xbox(options, player ? &*player : nullptr), options.bottom_confirms.get());
   }
@@ -145,6 +160,10 @@ int main(int count, char **arguments) {
     return self_update::finish(run(std::move(config)));
   } catch (const std::exception &error) {
     lucent::error("sparks", "{}", error.what());
+    // Before the message: the player sends the log once they have read it.
+    if (const auto *lost = dynamic_cast<const LostCard *>(&error)) {
+      switchport::explain_lost_card(lost->history_folder());
+    }
     if (!sparks::is_hidden_run()) {
       switchport::host::show_error(sparks::kProduct, error.what());
     }
