@@ -54,6 +54,14 @@ shaders and the driver's account of the fault. The control channel's `/lose-grap
 
 0.2.2 is published since 2026-12-25 (`a5ecdff`). Left: a player with an NVIDIA card on Windows who tries it.
 
-From 0.2.3 on the log also names the shader: after a loss the port tries its shaders one at a time on the newly opened card and writes the one
-that loses it, channel `trial`. Shown here only as far as an AMD card goes, where 466 shaders are tried in 4 s and none loses it. 0.2.3 cures nothing.
-Next: a log of 0.2.3 from an NVIDIA card.
+The second player's log of 0.2.2 (RTX 3050, 2026-12-25) has the driver's account: an invalid write at 0x4e8b000, in no memory pool. The oldest unfinished
+batch is the first with shaders. Of its three only compute shader 2bfafd36213e473c writes: a storage image of 1x1x6, a small 3D colour table. So the
+sentence above that a certain shader's existence loses the card is only one reading. Left, none proven:
+
+- The driver cuts the image's address to 32 bits. The low address fits. Forum thread 388845 has that for descriptor heaps and an allocation flag not used here.
+- The driver's scratch memory for shaders is too small (393078), though the sizes do not fit.
+- Shaders are made while the card works: since 0.1.2 in the background from the start, in 0.1.1 at first use, most of them with the title's landscape.
+
+From 0.2.3 on the log tells these apart (switchport issue 0024): it names the image an address belongs to, also by its lower 32 bits, and after a loss
+the port tries on the newly opened card a buffer write, an image write, a draw, each recorded shader and all of them at once, channel `trial`. On an
+AMD card nothing of it loses the card. 0.2.3 cures nothing. Next: a log of 0.2.3 from an NVIDIA card.
