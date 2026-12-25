@@ -24,7 +24,7 @@ Kingdom Battle was asked for in the same project (plan 0007). 0.2.0 is the first
    changed after `c2c5c43`. `docs/linux-package.md` and `docs/windows-package.md` have the commands.
 3. Both packages played: Sparks of Hope to a battle on the ROG Ally, Kingdom Battle to a battle on Fedora, and each once as the Windows
    version under Wine.
-4. Publishing, after the user has said yes to it: tag, signatures, upload, comparison.
+4. Publishing, once step 3 has passed; the user wants no question before a routine release (2026-12-25): tag, signatures, upload, comparison.
 5. 0.1.2 updates itself to it on Linux and under Wine, and a trial package comes back to Kingdom Battle.
 6. The installed copies on both machines.
 
