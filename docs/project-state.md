@@ -27,5 +27,5 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | S013 | The Switch runtime is a separate shared repository | verified | none | G004 | `external/switchport` |
 | S015 | The knowledge of the game's program is a repository of its own | verified | none | G004 | `external/decomp`, `external/kingdom-battle-decomp` |
 | S019 | A Linux package that starts on other systems | partial | S014, S017 | G001 | `docs/linux-package.md`: glibc 2.35, no library of the build machine; started on the ROG Ally; a visible window and other distributions are not tried |
-| S020 | A Windows version | partial | S014, S017 | G001 | Plan 0010, `docs/windows-package.md`: under Wine the setup window, a battle in each of the two games, and an update of itself; no real Windows PC has run it |
+| S020 | A Windows version | partial | S014, S017 | G001 | Plan 0010, `docs/windows-package.md`: under Wine the setup window, a battle in each of the two games, and an update of itself; a player reports that 0.1.2 runs well on Windows 11 with an AMD card (RecompLauncher 231688), and two with NVIDIA cards that the screen stays black (issue 0020) |
 | S021 | No stutter from translating code or building shaders | partial | S001 | G006 | Plan 0011: on the ROG Ally the very first start is free of it up to the first battle; places no list knows yet still stutter once |

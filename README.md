@@ -17,8 +17,9 @@ What does not, or is not known yet:
 - the add-ons are loaded, but none has been played
 - wide screens show black bars
 - a place nobody has recorded yet can stutter the first time, while its code and shaders are translated for the PC
-- a real Windows PC: the Windows version has been tried under Wine only, up to the first world and a battle there
-- NVIDIA and Intel graphics: it has run on two machines, both with AMD graphics
+- a real Windows PC: one player reports that 0.1.2 runs well on Windows 11 with AMD graphics; the tests of each version are under Wine
+- NVIDIA graphics on Windows: two players had only a black screen with 0.1.2, and whether 0.2.2 cures it is not known yet
+- Intel graphics
 
 [docs/project-state.md](docs/project-state.md) has the exact state.
 

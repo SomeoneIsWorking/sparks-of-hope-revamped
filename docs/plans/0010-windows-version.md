@@ -24,7 +24,7 @@ Asked for on 2026-12-24 (passed on by the coordinating session) as the next step
 2. Memory, graphics memory and the build in switchport.
 3. The program under Wine: setup window, title, a battle, as a user with an accent in the name and in the folder.
 4. The ZIP, its checks, an update of itself under Wine.
-5. A real Windows PC, which no agent has: until then the README says it was tried under Wine only.
+5. A real Windows PC, which no agent has: a player reported on 2026-12-25 that 0.1.2 runs well on Windows 11 with an AMD card. NVIDIA is issue 0020.
 
 ## Progress
 

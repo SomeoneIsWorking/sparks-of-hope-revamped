@@ -33,4 +33,4 @@ What the log and runs here say:
 Since 0.2.2 the game ends with a message when the card is lost, and the log, `game.log`, has every unfinished batch, its
 shaders and the driver's account of the fault. The control channel's `/lose-graphics` shows it.
 
-Left: a player with an NVIDIA card on Windows, on 0.2.0 or later.
+0.2.2 is published since 2026-12-25 (`a5ecdff`). Left: a player with an NVIDIA card on Windows who tries it.
