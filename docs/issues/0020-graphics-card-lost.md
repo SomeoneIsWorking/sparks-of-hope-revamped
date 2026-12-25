@@ -10,7 +10,10 @@ updated: 2026-12-25
 ---
 
 A player's report on RecompLauncher (231601), passed on by the coordinating session on 2026-12-25: version 0.1.2 on Windows 11, GeForce RTX 5070 Ti.
-The start is normal, the window opens, and the device is lost in batch 175, before the first picture of the title.
+A second report (231708) came the same day: also 0.1.2 on Windows 11, GeForce RTX 3050. There the card refused work about one second after the window
+opened.
+
+In the first report the start is normal, the window opens, and the device is lost in batch 175, before the first picture of the title.
 
 What the log and runs here say:
 
@@ -25,7 +28,7 @@ What the log and runs here say:
   (switchport issue 0024).
 - Starts under the validation layer with its checks of synchronisation and of what shaders do on the card found nothing wrong.
 
-Since 0.2.2 the game ends with a message when the card is lost, and the log has the batch, its shaders and the driver's account of the
-fault. The control channel's `/lose-graphics` shows it.
+Since 0.2.2 the game ends with a message when the card is lost, and the log, `game.log`, has every unfinished batch, its
+shaders and the driver's account of the fault. The control channel's `/lose-graphics` shows it.
 
 Left: a player with an NVIDIA card on Windows, on 0.2.0 or later.
