@@ -230,6 +230,7 @@ Config read_config(std::span<char *const> arguments) {
     config.game.language = language;
   }
   config.game.shader_folder = lucent::config::text("SHADER_FOLDER");
+  config.game.sound_folder = lucent::config::text("SOUND_FOLDER");
   for (const auto place : std::views::split(lucent::config::text("WATCH"), ',')) {
     if (!place.empty()) {
       config.game.watches.emplace_back(place.begin(), place.end());
