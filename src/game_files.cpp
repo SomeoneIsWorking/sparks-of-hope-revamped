@@ -32,11 +32,14 @@ constexpr std::string_view kTitleLine = "title";
 
 } // namespace
 
-bool GameFiles::present() const {
-  return std::ranges::all_of(kLines, [this](const Line &line) {
-    std::error_code unreadable;
-    return fs::is_regular_file(this->*line.file, unreadable);
-  });
+std::vector<fs::path> GameFiles::missing() const {
+  std::vector<fs::path> gone;
+  for (const Line &line : kLines) {
+    if (std::error_code unreadable; !fs::is_regular_file(this->*line.file, unreadable)) {
+      gone.push_back(this->*line.file);
+    }
+  }
+  return gone;
 }
 
 std::vector<KeptGame> read_kept_games(const fs::path &from) {

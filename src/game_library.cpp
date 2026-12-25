@@ -3,6 +3,8 @@
 #include "game_files.h"
 #include "setup_screen.h"
 
+#include <lucent/log.h>
+
 #include <algorithm>
 #include <optional>
 #include <stdexcept>
@@ -52,9 +54,14 @@ std::optional<OwnedGame> ask_for_game(const Config &config, std::vector<KeptGame
 
 std::vector<OwnedGame> find_kept(const Config &config, PlayerOptions &options) {
   const std::vector<KeptGame> kept = read_kept_games(config.files_file);
+  lucent::info("files", "{} games were chosen before, by {}", kept.size(), config.files_file.string());
   std::vector<OwnedGame> games;
   for (const KeptGame &game : kept) {
-    if (game.files.present()) {
+    const std::vector<fs::path> missing = game.files.missing();
+    for (const fs::path &file : missing) {
+      lucent::warn("files", "a file chosen before is not there: {}", file.string());
+    }
+    if (missing.empty()) {
       add(games, owned(game.files));
     }
   }

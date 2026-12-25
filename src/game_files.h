@@ -14,8 +14,11 @@ struct GameFiles {
   std::filesystem::path game;
   std::filesystem::path update;
 
-  /// All three are named and still there.
-  [[nodiscard]] bool present() const;
+  /// Those that are not there, or not named, which gives an empty path.
+  [[nodiscard]] std::vector<std::filesystem::path> missing() const;
+  [[nodiscard]] bool present() const {
+    return missing().empty();
+  }
 };
 
 /// The files of a game the player chose before.

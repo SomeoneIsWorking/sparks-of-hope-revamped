@@ -30,3 +30,8 @@ ran dry 47 times a second. A test without the game shows it before and not after
 `nvn/bindings.cpp:describe_storage` binds a storage buffer at the card's alignment below its address and counts on the shader to add the rest,
 but `managed/shaders/Translation.cs` never told the translator so. AMD's alignment is 4 bytes and leaves no rest; NVIDIA's is 16. The software
 renderer llvmpipe has 16 too, which makes it a test without an NVIDIA card. Its run is waiting for the queue.
+
+The fix is in switchport `e6d2293` (its issue 0019).
+
+The reporter's screenshot, later on the same day: 60 pictures a second, a blue sky with its bright particles, and none of the scenery.
+The same report has the port asking for the files at each start, issue 0015.
