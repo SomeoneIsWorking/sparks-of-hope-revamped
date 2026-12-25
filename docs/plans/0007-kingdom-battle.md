@@ -73,3 +73,32 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 - Its findings have a repository of their own since 2026-12-25, `external/kingdom-battle-decomp`, and the port takes the addresses from there.
 - An update started from Kingdom Battle comes back to it through a one-time option instead of the environment, which the updater now gives back as
   the program first had it. Hidden runs of 2026-12-25 with both games: the start with `title.resume` played Kingdom Battle, the next one asked.
+- Sound, 2026-12-25, the game's own streams recorded in hidden runs (`SPARKS_SOUND_FOLDER`), not listened to: 5.1 through `audout` for the
+  title, menus, walking, battles and the hub, and stereo through the renderer (32 voices) for the opening film. Nothing clipped, no call of the
+  sound services refused. Title and film are without gaps at 60 and 30 pictures a second, the second battle and the way to the hub at 60. Loading
+  leaves gaps of up to 0.25 s, and so did a run while the machine was short of memory. The page of a won chapter is silent
+  after its fanfare until a key is pressed; not compared with a console. A battle at 30 is not recorded yet.
+- Played on, 2026-12-25: the second battle and with it chapter 1 won, that save loaded again, the hub at Peach's Castle, and the first talk of
+  chapter 2 at the sunflower; no draw skipped, no wrong picture seen, the three missing graphics functions still never called. The lists of
+  what to translate in advance have these runs too: 426,424 blocks and 630 shaders.
+
+## Where the work stopped on 2026-12-25
+
+The machine restarted between runs; no run was cut off. Three things were open:
+
+1. Branch `kingdom-wip` has the newer switchport pin (`f3f33be`: a recorded sound no longer stops while the drive is busy). Built, tests passed, and
+   Kingdom Battle played twice with the fix. It waits for one hidden run of Sparks of Hope to its title, which was queued and taken out. After that run:
+   rebase the branch on `main`, push it to `main`, delete it.
+2. The next run of Kingdom Battle was to load the save at the sunflower, choose `/frame-limit?30`, and record the first battle of chapter 2 at 30. Then check
+   the recording with `external/switchport/tools/check_sound.py`.
+3. After that, on through World 1 to its first boss, watching `/graphics` for skipped draws, the log for missing functions, and the picture for missing ground.
+   Then merge the runs' `history` folders into the lists (`docs/needed-lists.md`).
+
+One run in the queue at a time, at most 300 s, each from the save the last one left.
+
+- Saves, in the worktree `sparks-kingdom` beside this checkout: `env-assets/kingdom-battle/saves/`, `world1-chapter2-start` and
+  `hub-chapter2-sunflower` (the latest). Kingdom Battle reads `<parent of SPARKS_SAVE_FOLDER>/kingdom-battle/saves`.
+- Scripts, in `~/.claude/jobs/38e0c74a/tmp/kingdom`, each with its use in its first lines: `play.sh <run> 300` queues a run from the save in `play`, `start.sh <run>
+  <picture> a 4 a 4 a 24 shot` loads the file, `d.sh <picture> <steps>` plays and takes pictures, `after.sh <run>` checks sound and log and keeps save and
+  history, `sparks.sh <run> 75` runs Sparks of Hope. The save in `play` is the latest one.
+- In a battle: the left stick moves the cursor, `a` moves the hero, then `a` twice aims and fires; `r` and `l` change the hero; `y`, then `a`, ends the turn.
