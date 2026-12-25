@@ -17,18 +17,18 @@ Kingdom Battle was asked for in the same project (plan 0007). 0.2.0 is the first
   advance done in 1.3 s, nothing wrong in pictures or log. The battle was not played on.
 - The player's menu entry on Fedora offers both games (build of `ecd788c`); the ROG Ally has the same build and the files of Sparks of Hope only.
 
-## Left, in this order
+- 0.2.0 is published since 2026-12-25. Its AppImage played both games to a battle on Fedora; its Windows package played Sparks of Hope under Wine
+  without a battle, and Kingdom Battle there only as the trial package.
+- 0.1.2 found and installed 0.2.0 under Wine, but crashed while closing on Linux (issue 0018), so 0.2.1 follows with that corrected.
 
-1. Kingdom Battle's first battle of chapter 2 at 30 pictures a second, with its sound (plan 0007). Playing on through World 1 goes into a
-   later version.
-   The picture on NVIDIA cards (issue 0014) comes along if it is settled in time; otherwise the sound fix alone goes out as 0.1.3 first.
-2. Both packages through `release_signing.py build` from a clean tree at the last commit, and `tidy_cache.py release` again if code
-   changed after `c2c5c43`. `docs/linux-package.md` and `docs/windows-package.md` have the commands.
-3. Both packages played: Sparks of Hope to a battle on the ROG Ally, Kingdom Battle to a battle on Fedora, and each once as the Windows
+## Left for 0.2.1, in this order
+
+1. Both packages through `release_signing.py build` from a clean tree at the last commit, and `tidy_cache.py release` again. `docs/linux-package.md` and `docs/windows-package.md` have the commands.
+2. Both packages played: Sparks of Hope to a battle on the ROG Ally, Kingdom Battle to a battle on Fedora, and each once as the Windows
    version under Wine.
-4. Publishing, once step 3 has passed; the user wants no question before a routine release (2026-12-25): tag, signatures, upload, comparison.
-5. 0.1.2 updates itself to it on Linux and under Wine, and a trial package comes back to Kingdom Battle.
-6. The installed copies on both machines.
+3. Publishing, once step 2 has passed; the user wants no question before a routine release (2026-12-25): tag, signatures, upload, comparison.
+4. 0.2.0 updates itself to it on Linux and under Wine, and a trial package comes back to Kingdom Battle.
+5. The installed copies on both machines.
 
 ## Not part of it
 

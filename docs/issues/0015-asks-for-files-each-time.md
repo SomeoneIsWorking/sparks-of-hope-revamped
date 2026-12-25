@@ -20,3 +20,10 @@ mounted only once something opens it, for example), or `files.choose` in `option
 
 The next version does: the window names the file that is gone, and the log names the file the choice is kept in, how many games it has and
 each file that is not there. The reporter's next log tells.
+
+Read through again for 0.2.1:
+
+- A folder that cannot be written ends the port with "the choice of files cannot be kept" and the reason; it does not ask again in silence.
+- A drive that is not mounted yet brings the window, which names the file. The choice stays kept and works again once the drive is there.
+- `files.choose` was turned off in `options.cfg` only by the running game. When the game ended before that, each start asked again. It is now
+  kept as soon as the files are chosen. Whether this is what the reporter has is not known.

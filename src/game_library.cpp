@@ -80,6 +80,8 @@ std::vector<OwnedGame> find_kept(const Config &config, PlayerOptions &options) {
   }
   options.choose_files.set(false);
   options.last_title.set(place_of(*chosen->title));
+  // Kept now, as a game that cannot start would leave the question on.
+  static_cast<void>(options.update());
   add(games, std::move(*chosen));
   return games;
 }

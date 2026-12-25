@@ -96,7 +96,7 @@ int run(sparks::Config config) {
   apply(options, *part, nullptr);
   const sparks::ControlChannel control(config.control_port, game, controller, *part, pad ? &*pad : nullptr);
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
-  game.start();
+  const switchport::kernel::RunningProgram running = game.run();
   while (!game.process().wait(kInputPeriod)) {
     if (window && !window->update()) {
       break;
