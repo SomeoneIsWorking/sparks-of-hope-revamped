@@ -57,12 +57,16 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
   A start without a history of its own used them: title, menu, file, chapter and pause menu needed 40 blocks and no shader beyond them.
 - The game's own Options page has the port's settings below its own rows, scrolling, with no menu beside it (`docs/options-page.md`): full screen, frame
   rate, resolution, game files, button pictures, confirm button and the updates. Hidden run of 2026-12-24 in the pause menu of a chapter: each
-  row shows its name, choice and description, changes with left and right, and the choice is kept in the file. Not seen: the page
-  with its Credits row, and the pause menu of Donkey Kong Adventure.
+  row shows its name, choice and description, changes with left and right, and the choice is kept in the file.
 - Buttons have Xbox pictures or Switch ones, and A and B change places with the confirm button, at once (`docs/button-pictures.md`).
 - A player with both games chooses one at the start (`docs/game-chooser.md`). Hidden trial of 2026-12-24: the panels, the move between them and
-  the opening are right, and two runs draw the same pictures; a player with one game goes straight into it.
+  the opening are right, and two runs draw the same pictures; a player with one game goes straight into it. In a window on 2026-12-25 the
+  keys chose Kingdom Battle and it started; Sparks of Hope started from the choice in a hidden run. The Linux and Windows packages have it too.
 - Choosing 30 on the Options page takes the game from 299 pictures in 5 s to 150, and 60 brings it back.
-- To look into: in the scenes after the opening film, a smeared texture on the ring of the washing machine and one close view of Rabbid
-  Peach without eyes and hair. Seen once each, cause not known.
+- The two odd pictures after the opening film are right, seen again on 2026-12-24 and 25. The washing machine's ring is a mirror: its
+  texture is the surroundings, which the game draws side by side into a cube as it runs, and the ring shows the water, meadows and shores
+  below. That cube has ground missing in whole rectangles; whether a console's has too is not known. The close view of Rabbid Peach is
+  her feet and belly, as she lies on her back; a second later she sits up with eyes, hair and crown.
+- Full screen from the Options page, in a compositor nobody sees: 1280x720 to 1920x1080 and back, chosen with left and right.
+- Not reachable with the saves at hand, which end after the second battle: the page with its Credits row, and Donkey Kong Adventure.
 - Its findings have a repository of their own since 2026-12-25, `external/kingdom-battle-decomp`, and the port takes the addresses from there.

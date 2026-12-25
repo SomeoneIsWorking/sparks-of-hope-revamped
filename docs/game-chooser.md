@@ -27,3 +27,6 @@ colour (the shared Slant Stage format). A player with one game never sees it.
 Check: `SPARKS_CHOOSER_STEPS=shot,right,60,shot,start,10,shot,60` with `SPARKS_CHOOSER_FOLDER=<folder>` in a hidden run draws it without a
 window, leaves `0.bmp` and so on there, and starts the game. A number lets that many sixtieths of a second go by. The log has
 `picker: on <game>` and `picker: picking <game>`.
+
+A hidden run draws with SDL's own renderer. In the packages that is the pinned SDL 3.4.18, which leaves black around the wordmarks there
+(3.4.22 does not). A window, drawn by the graphics card, is right in both.
