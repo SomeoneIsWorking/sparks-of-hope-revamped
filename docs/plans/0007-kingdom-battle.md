@@ -62,6 +62,7 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 - A player with both games chooses one at the start (`docs/game-chooser.md`). Hidden trial of 2026-12-24: the panels, the move between them and
   the opening are right, and two runs draw the same pictures; a player with one game goes straight into it. In a window on 2026-12-25 the
   keys chose Kingdom Battle and it started; Sparks of Hope started from the choice in a hidden run. The Linux and Windows packages have it too.
+  A trial package that updated itself out of Kingdom Battle, with both games there, started the new version in Kingdom Battle without asking.
 - Choosing 30 on the Options page takes the game from 299 pictures in 5 s to 150, and 60 brings it back.
 - The two odd pictures after the opening film are right, seen again on 2026-12-24 and 25. The washing machine's ring is a mirror: its
   texture is the surroundings, which the game draws side by side into a cube as it runs, and the ring shows the water, meadows and shores
