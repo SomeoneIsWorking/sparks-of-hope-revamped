@@ -1,7 +1,7 @@
 ---
 id: 0019
 title: Tools reach a place in the game directly instead of pressing buttons
-status: planned
+status: in-progress
 created: 2026-12-25
 ---
 
@@ -16,3 +16,11 @@ title screen with timed button presses, which takes minutes for each run and fai
 4. One command goes through all routes and collects those lists.
 
 The games are not played through to find faults (the user, 2026-12-25): each place is started directly, looked at for a few seconds, and left.
+
+## Progress
+
+- 2026-12-26, Sparks of Hope: `/state` says starting, opening the main menu, main menu, loading, playing or leaving (`src/sparks_of_hope/life_cycle.*`),
+  and `/start-file?0` goes from the title into a saved file without a button. A hidden run stood in a battle 50 s after its start. With
+  `tools/scene_save.py` that reaches any world or battle.
+- `SPARKS_ARGUMENTS` gives a game's program a command line (switchport), for the switches its makers left in it.
+- Left: the settings page, the same for Kingdom Battle, the list at the end of a run, one command for all places.

@@ -7,6 +7,7 @@
 #include "engine_workers.h"
 #include "film_player.h"
 #include "game_text.h"
+#include "life_cycle.h"
 #include "picture_size.h"
 #include "port_settings.h"
 #include "settings_menu.h"
@@ -34,13 +35,19 @@ public:
       : menu_(repair(setup), port_settings(setup.options, setup.game.languages(), setup.updates)),
         pages_(setup.game, menu_.list_rules()), words_(setup.game, menu_.texts()),
         limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
-        buttons_(setup.game, button_pictures()) {}
+        buttons_(setup.game, button_pictures()), life_(setup.game) {}
 
   void limit_frames(float pictures_per_second) override {
     limit_.set(pictures_per_second);
   }
   void show_buttons(bool xbox, bool bottom_is_a) override {
     buttons_.show({.xbox = xbox, .bottom_is_a = bottom_is_a});
+  }
+  [[nodiscard]] std::string_view stage() const override {
+    return life_.stage();
+  }
+  bool start_file(std::uint32_t file) override {
+    return life_.start_file(file);
   }
 
 private:
@@ -49,6 +56,7 @@ private:
   GameText words_;
   snowdrop::FrameLimit limit_;
   snowdrop::ButtonPictures buttons_;
+  LifeCycle life_;
 };
 
 } // namespace

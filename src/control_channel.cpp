@@ -156,6 +156,16 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   if (path == "/threads") {
     return Response::text(200, "OK", game_.process().describe());
   }
+  if (path == "/state") {
+    return Response::text(200, "OK", std::format("{}\n", title_.stage()));
+  }
+  if (path == "/start-file") {
+    std::uint32_t file = 0;
+    const std::string_view query = request.query();
+    std::from_chars(query.data(), query.data() + query.size(), file);
+    return title_.start_file(file) ? Response::text(200, "OK", "started\n")
+                                   : Response::text(409, "Conflict", "the game is not at its main menu\n");
+  }
   if (path == "/controller") {
     controller_.hold(parse_controller(request.query()));
     return Response::text(200, "OK", "held\n");
@@ -214,7 +224,8 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   return Response::text(
       404,
       "Not Found",
-      "/threads /timeline /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
+      "/state /start-file?0 /threads /timeline /graphics /frame /draws /texture?at=10d07aae00 "
+      "/memory?at=ffff8001029bad00&bytes=100 "
       "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /free-cores?0 /lose-graphics /quit\n");
 }
 

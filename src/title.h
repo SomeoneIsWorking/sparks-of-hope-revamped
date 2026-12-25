@@ -30,6 +30,15 @@ public:
   virtual void limit_frames(float pictures_per_second) = 0;
   /// Which pictures of buttons the game shows, and whether the bottom button is its A.
   virtual void show_buttons(bool xbox, bool bottom_is_a) = 0;
+  /// What the game is doing, such as "main menu" or "playing"; "unknown" for a game whose stages the port does not
+  /// know.
+  [[nodiscard]] virtual std::string_view stage() const {
+    return "unknown";
+  }
+  /// Goes from the main menu into a saved file, counted from 0. False when the game is not at its menu or cannot do it.
+  virtual bool start_file(std::uint32_t /*file*/) {
+    return false;
+  }
 };
 
 /// What a title's part works with. All of it outlives the part.

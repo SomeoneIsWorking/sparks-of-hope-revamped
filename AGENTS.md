@@ -21,7 +21,7 @@ re-harness; this file holds only this repository's facts.
   and a test of the player's start sets `XDG_CONFIG_HOME` and `XDG_STATE_HOME`. A player's run takes any free control
   port and logs it.
 - Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
-  port 7391 answers `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
+  port 7391 answers `/state` (what the game is doing, such as "main menu" or "playing"), `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
 - `SPARKS_FRAME_LIMIT=30` starts at the console's rate (60 without it); `/frame-limit?30` changes it during a run.
 - `/free-cores?1` lets the game's threads take any idle core during a run, `/free-cores?0` keeps them on the console's again (the default).
 - `/lose-graphics` behaves as if the graphics card was lost: the game ends with a message.
@@ -35,6 +35,9 @@ re-harness; this file holds only this repository's facts.
   (paths parted by `:`) at `SPARKS_SETUP_WIDTH` and `_HEIGHT`, and leaves its picture for `external/setup-ui/tools/frame_png.py`.
 - `SPARKS_GAME_FOLDER` with a folder for each game, parted by `:`, has both; `SPARKS_TITLE=kingdom-battle` or `sparks-of-hope` plays one
   of them, which a hidden run needs. `SPARKS_CHOOSER_STEPS` draws the choice of games unseen, `docs/game-chooser.md`.
+- `/start-file?0` goes from the title into the first saved file, once `/state` says "main menu"; `tools/scene_save.py` makes a save that starts in
+  any world or battle. Sparks of Hope only so far.
+- `SPARKS_ARGUMENTS="-word -word"` is the program's command line; the words it knows are in the decomp's `docs/notes/command-line.md`.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
 - `SPARKS_SHADER_USE=pipelines` draws as on NVIDIA cards, with pipelines and descriptor sets, `objects` as on the others.
 - `SPARKS_SHADER_FOLDER=<folder>` keeps every shader as SPIR-V, named by hash and stage; `/draws` lists one frame's

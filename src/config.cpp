@@ -241,6 +241,11 @@ Config read_config(std::span<char *const> arguments) {
       config.game.watches.emplace_back(place.begin(), place.end());
     }
   }
+  for (const auto word : std::views::split(lucent::config::text("ARGUMENTS"), ' ')) {
+    if (!word.empty()) {
+      config.game.arguments.emplace_back(word.begin(), word.end());
+    }
+  }
   config.control_port = static_cast<std::uint16_t>(lucent::config::number("CONTROL_PORT", 0));
   config.release_server = lucent::config::text("RELEASE_SERVER");
   config.virtual_pad = lucent::config::flag("VIRTUAL_PAD");
