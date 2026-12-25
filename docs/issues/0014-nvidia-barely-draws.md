@@ -42,6 +42,13 @@ llvmpipe, with the same alignment of 16, draws the title right with and without 
 
 Vulkan's validation layer, run for the first time, has two complaints about the translated shaders at the title:
 
-- 22 compute shaders write to images without a format and do not declare the capability for it. A driver that drops these writes would lose what
-  compute shaders light and put together, and keep the sky and particles: the main suspect.
-- Every vertex shader declares 9 clip and cull distances, one more than the limit of 8.
+- Every vertex shader declares 8 clip distances and a cull distance, 9 where 8 is the limit, and none of the 70 writes them. The main suspect:
+  what is never written is undefined, and a card that clips by it loses whole draws. It fits the screenshot, where the sky shows through
+  where scenery should have covered it, so the scenery is not in the depth buffer either, and the menus are gone too.
+- 22 compute shaders write to images without a format and do not declare the capability for it. Lost light alone would leave dark shapes in
+  front of the sky, so this explains less of the screenshot.
+
+Both are corrected in the translator, not yet shown in the game. Nobody here has an NVIDIA card: only the reporter can confirm it.
+
+The rest of the renderer was read for what an NVIDIA driver could take differently (descriptor sizes and alignments, lifetimes of views,
+formats, vertex input, memory types), and nothing else was found.
