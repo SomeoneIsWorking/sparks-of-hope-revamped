@@ -81,6 +81,24 @@
         { "label": "Bottom", "set": { "button.bottom_confirms": "true" } }
       ],
       "defaults": { "button.bottom_confirms": "false" }
+    },
+    {
+      "id": "language", "label": "Language", "group": "Game",
+      "help": "Automatic is the computer's language. A language the game lacks becomes the closest one it has.",
+      "choices": [
+        { "label": "Automatic", "set": { "game.language": "0" } },
+        { "label": "English", "set": { "game.language": "1" } },
+        { "label": "Portuguese (Brazil)", "set": { "game.language": "2" } },
+        { "label": "French", "set": { "game.language": "3" } },
+        { "label": "French (Canada)", "set": { "game.language": "4" } },
+        { "label": "German", "set": { "game.language": "5" } },
+        { "label": "Italian", "set": { "game.language": "6" } },
+        { "label": "Spanish", "set": { "game.language": "7" } },
+        { "label": "Spanish (Latin America)", "set": { "game.language": "8" } },
+        { "label": "Dutch", "set": { "game.language": "9" } },
+        { "label": "Russian", "set": { "game.language": "10" } }
+      ],
+      "defaults": { "game.language": "0" }
     }
   ],
   "system": { "linux": { "glibc": "2.35" } }

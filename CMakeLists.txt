@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(sparks_of_hope VERSION 0.2.3 LANGUAGES C CXX)
+project(sparks_of_hope VERSION 0.3.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -31,6 +31,7 @@ add_executable(sparks-of-hope
   src/file_judge.cpp
   src/game_choice.cpp
   src/game_files.cpp
+  src/game_language.cpp
   src/game_library.cpp
   src/help.cpp
   src/known_build.cpp

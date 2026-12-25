@@ -15,6 +15,10 @@ follows the console's language. The port has always said American English, unles
 - The first start takes the computer's language if the game has it, otherwise American English.
 - The port's own words stay English (`docs/caveats.md`).
 
+- The numbers in the file never change (`src/game_language.h`). Automatic is 0. A number the game has no language for counts as the last
+  smaller one it has, such as French for French (Canada).
+- The languages a game has come from its control data (`services/languages.h` in switchport).
+
 ## Languages
 
 Sparks of Hope has ten in its files (`moria/localization/packages`): English, French, French (Canada), German, Italian, Spanish, Spanish (Latin
@@ -23,3 +27,5 @@ America), Dutch, Portuguese (Brazil), Russian.
 ## Done when
 
 Each game shows its menus in every language of its list, chosen in its settings, and a start without a choice speaks as before on an English computer.
+
+Seen on 2026-12-25: both games in German, Sparks of Hope also in French and English, and the choice changed in its menu. Left: the other languages.

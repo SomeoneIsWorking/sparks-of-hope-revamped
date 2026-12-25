@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <span>
 #include <string>
 #include <vector>
 
@@ -32,8 +33,9 @@ struct Setting {
   std::function<void()> act;
 };
 
-/// All of them, in the order menus show them. `options` and `updates` outlive them; without `updates` none speaks of
-/// new versions.
-[[nodiscard]] std::vector<Setting> port_settings(PlayerOptions &options, Updates *updates);
+/// All of them, in the order menus show them. `languages` are the console's names of those the game has. `options` and
+/// `updates` outlive the settings; without `updates` none speaks of new versions.
+[[nodiscard]] std::vector<Setting>
+port_settings(PlayerOptions &options, std::span<const std::string> languages, Updates *updates);
 
 } // namespace sparks

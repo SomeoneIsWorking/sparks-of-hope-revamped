@@ -31,8 +31,8 @@ switchport::Game &repair(const TitleSetup &setup) {
 class SparksOfHope final : public TitlePart {
 public:
   explicit SparksOfHope(const TitleSetup &setup)
-      : menu_(repair(setup), port_settings(setup.options, setup.updates)), pages_(setup.game, menu_.list_rules()),
-        words_(setup.game, menu_.texts()),
+      : menu_(repair(setup), port_settings(setup.options, setup.game.languages(), setup.updates)),
+        pages_(setup.game, menu_.list_rules()), words_(setup.game, menu_.texts()),
         limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
         buttons_(setup.game, button_pictures()) {}
 

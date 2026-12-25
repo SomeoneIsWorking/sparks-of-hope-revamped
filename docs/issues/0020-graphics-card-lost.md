@@ -78,5 +78,5 @@ The addresses look like memory the driver keeps for itself, such as its scratch 
 command, so NVIDIA's driver can name the one the card had reached, records a shader before it is made, and tries a shader with 4 KB of memory of its
 own and memory shared with the game. It keeps the log as `graphics-card-lost.log`, and the message has the result.
 
-The user, 2026-12-25: the full diagnosis belonged in the first version players were asked to try; round after round makes them sour. So nobody is
-asked to run 0.3.0. They are asked once more, for the version with plan 0016, the way emulators draw on NVIDIA cards, which has the diagnosis of 0.3.0 too.
+The user, 2026-12-25: the full diagnosis belonged in the first version players were asked to try; round after round makes them sour. So they are
+asked once more, for 0.3.0, which has plan 0016, the way emulators draw on NVIDIA cards, together with the whole diagnosis.

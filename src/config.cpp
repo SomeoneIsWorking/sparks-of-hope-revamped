@@ -74,8 +74,8 @@ fs::path find_save_folder() {
   return make_folder(*data / "saves", "the saves");
 }
 
-/// Sends the log to a file of its own and keeps the one before it.
-void open_log() {
+/// Sends the log to a file of its own, which it returns, and keeps the one before it.
+fs::path open_log() {
   lucent::platform::Environment environment{};
   environment.home = variable("HOME");
   environment.xdg_state_home = variable("XDG_STATE_HOME");
@@ -84,13 +84,14 @@ void open_log() {
                                             ? lucent::platform::resolve_state_directory(kDataFolder, environment)
                                             : launcher_folder() / "logs";
   if (!state) {
-    return;
+    return {};
   }
-  const fs::path log = make_folder(*state, "the logs") / "game.log";
+  fs::path log = make_folder(*state, "the logs") / "game.log";
   if (std::error_code none; fs::exists(log, none)) {
     fs::rename(log, *state / "previous.log");
   }
   lucent::set_log_outputs({.file = log.string(), .max_bytes = kMostLogBytes});
+  return log;
 }
 
 /// "--game=/path": the value after the name, if the argument is of that name.
@@ -204,7 +205,7 @@ Config read_config(std::span<char *const> arguments) {
   }
   config.game.hidden = is_hidden_run();
   if (!config.game.hidden) {
-    open_log();
+    config.log_file = open_log();
   }
   if (lucent::config::present("GAME_FOLDER")) {
     config.game_folders = read_game_folders();
@@ -227,9 +228,13 @@ Config read_config(std::span<char *const> arguments) {
     config.needed_folder = fs::path(reinterpret_cast<const char8_t *>(folder)) / "needed";
   }
   if (const std::string &language = lucent::config::text("LANGUAGE"); !language.empty()) {
-    config.game.language = language;
+    config.game.languages = {language};
   }
   config.game.shader_folder = lucent::config::text("SHADER_FOLDER");
+  if (const std::string &use = lucent::config::text("SHADER_USE"); !use.empty()) {
+    config.game.shader_use =
+        use == "pipelines" ? switchport::nvn::ShaderUse::Pipelines : switchport::nvn::ShaderUse::Objects;
+  }
   config.game.sound_folder = lucent::config::text("SOUND_FOLDER");
   for (const auto place : std::views::split(lucent::config::text("WATCH"), ',')) {
     if (!place.empty()) {

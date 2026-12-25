@@ -36,6 +36,7 @@ re-harness; this file holds only this repository's facts.
 - `SPARKS_GAME_FOLDER` with a folder for each game, parted by `:`, has both; `SPARKS_TITLE=kingdom-battle` or `sparks-of-hope` plays one
   of them, which a hidden run needs. `SPARKS_CHOOSER_STEPS` draws the choice of games unseen, `docs/game-chooser.md`.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
+- `SPARKS_SHADER_USE=pipelines` draws as on NVIDIA cards, with pipelines and descriptor sets, `objects` as on the others.
 - `SPARKS_SHADER_FOLDER=<folder>` keeps every shader as SPIR-V, named by hash and stage; `/draws` lists one frame's
   draws with their shaders and textures, and `/texture?at=<address>&before=<shader hash>&layer=<n>` returns a texture's
   texels just before that shader's first use. The game reuses memory within a frame, so without `before` they may be another

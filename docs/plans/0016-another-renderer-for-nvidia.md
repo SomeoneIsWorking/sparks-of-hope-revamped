@@ -17,3 +17,11 @@ where Ryujinx uses pipelines and descriptor sets, which are known to work on NVI
 2. Put a whole emulated graphics chip under the game. It takes the console's own command lists, so the game's NVN library has to run and the
    console's graphics driver service has to be written, and the port's work above it (preparing shaders, picture size) has to be redone for it.
    Ryujinx's is MIT; the others are GPL and could only be a pinned submodule.
+
+## Progress
+
+- Way 1 is written (switchport `docs/nvn.md`, Two ways to the driver) and chosen on NVIDIA's driver by itself. `SPARKS_SHADER_USE=pipelines` has it on any
+  card. On an AMD card both games draw with it as with the other way, and skip no draw.
+- The validation layer sees with it what shaders read, and found two things: textures of another kind than the shader reads, corrected
+  for both ways, and buffers of whole numbers read as fractions, which Ryujinx does too.
+- Left: a player with an NVIDIA card. A new scene may stop for a moment at first, because pipelines are compiled when they are first drawn with.

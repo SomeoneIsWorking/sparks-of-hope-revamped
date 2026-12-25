@@ -35,6 +35,7 @@
 | `src/file_judge.*` | What a chosen file is, and what is wrong with it |
 | `src/setup_screen.*` | The window that asks for the files |
 | `src/player_options.*` | What the player chose for the port, kept in a file, `docs/settings-menu.md` |
+| `src/game_language.*` | The languages a player can choose, their numbers in the options file and their names on the console |
 | `src/port_settings.*` | Which of the player's options the games' menus show, in which words |
 | `src/updates.*` | The program's updates as the menu shows them, `docs/updates.md` |
 | `src/control_channel.*` | The loopback port tools use |

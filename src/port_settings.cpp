@@ -1,5 +1,7 @@
 #include "port_settings.h"
 
+#include "game_language.h"
+
 #include <algorithm>
 #include <utility>
 
@@ -50,6 +52,18 @@ Setting setting(Setting::Section section,
   return made;
 }
 
+/// The setting with the languages of a game, which has `languages`.
+Setting language_setting(Option<long> &option, std::span<const std::string> languages) {
+  std::vector<ValueChoice<long>> choices{
+      {kComputerLanguage, said("Automatic", "That of this computer. Used from the next start.")}};
+  for (const GameLanguage &language : kGameLanguages) {
+    if (std::ranges::find(languages, language.code) != languages.end()) {
+      choices.push_back({language.number, said(std::string(language.name), "Used from the next start.")});
+    }
+  }
+  return setting<long>(Setting::Section::Interface, "LANGUAGE", option, choices);
+}
+
 /// The setting that shows where an update is; a press to the right takes the next step.
 Setting update_setting(Updates &updates) {
   Setting made{.section = Setting::Section::Interface,
@@ -80,7 +94,7 @@ Setting update_setting(Updates &updates) {
 
 } // namespace
 
-std::vector<Setting> port_settings(PlayerOptions &options, Updates *updates) {
+std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::string> languages, Updates *updates) {
   std::vector<Setting> settings = {
       setting<bool>(
           Setting::Section::Interface,
@@ -99,6 +113,7 @@ std::vector<Setting> port_settings(PlayerOptions &options, Updates *updates) {
                      {1080, said("1080p", "As on the console. Used from the next start.")},
                      {1440, said("1440p", "Sharper. Used from the next start.")},
                      {2160, said("4K", "Sharpest. Used from the next start.")}}),
+      language_setting(options.language, languages),
       setting<bool>(
           Setting::Section::Interface,
           "GAME FILES",

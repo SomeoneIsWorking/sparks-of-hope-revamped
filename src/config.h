@@ -42,6 +42,8 @@ struct Config {
   std::filesystem::path save_folder;
   /// Holds the saves, the options and the choice of files.
   std::filesystem::path data_folder;
+  /// The log of this run; empty when it has no file.
+  std::filesystem::path log_file;
   /// The player's own choices, `PlayerOptions`.
   std::filesystem::path options_file;
   /// The player's choice of game files, `GameFiles`.

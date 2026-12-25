@@ -12,6 +12,7 @@
 #include <array>
 #include <cstring>
 #include <format>
+#include <functional>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
@@ -42,6 +43,12 @@ inline constexpr std::string_view kWordsEnd = "\\\"\"";
 /// The name of a text in a list, which nothing else mentions.
 inline constexpr std::string_view kListText = "\r\nvarmap ";
 inline constexpr std::string_view kListTextEnd = " \"contextComment";
+/// Hints for the game's translators.
+inline constexpr std::string_view kMostLetters = "maxLength = ";
+inline constexpr std::string_view kSection = "sectionId = ";
+/// The name of a card.
+inline constexpr std::string_view kCard = "SettingComponent ";
+inline constexpr std::string_view kCardEnd = " < uid=";
 inline constexpr std::string_view kAfterSettings = "LanguageSyntaxRelatedSettings";
 
 /// The file that lists the identities, and the last name in it.
@@ -66,7 +73,12 @@ inline constexpr std::array kIdentities{
     Identity{.name = "MenuLanguage", .place = 25},
     Identity{.name = "P1", .place = kFirstAdded},
     Identity{.name = "P2", .place = kFirstAdded + 1},
+    Identity{.name = "P3", .place = kFirstAdded + 2},
 };
+
+/// A card with more choices than this has two faces, which both say the current choice, to save space. The game reads
+/// a card's words again only when its face changes.
+inline constexpr std::size_t kMostFaces = 3;
 
 /// The parts of an entry's words, in the second half of their identifiers.
 inline constexpr std::uint64_t kTitle = 1;
@@ -155,6 +167,23 @@ void leave_out(
   }
 }
 
+/// Gives a number of one digit to every field of that name in the settings.
+void shorten_numbers(std::string &text, std::string_view field, char digit) {
+  for (std::size_t at = text.find(field); at < text.find(kAfterSettings); at = text.find(field, at)) {
+    at += field.size();
+    text.replace(at, text.find_first_not_of("-0123456789", at) - at, 1, digit);
+  }
+}
+
+/// Gives the cards short names. Nothing else mentions the game's.
+void number_cards(std::string &text) {
+  std::size_t number = 0;
+  for (std::size_t at = text.find(kCard); at != std::string::npos; at = text.find(kCard, at)) {
+    at += kCard.size();
+    text.replace(at, text.find(kCardEnd, at) - at, std::format("P{}", number++));
+  }
+}
+
 /// Gives the texts of the lists numbers for names.
 void number_texts(std::string &text) {
   std::size_t number = 0;
@@ -176,7 +205,33 @@ bool shorten(std::string &text, std::size_t size) {
   if (text.size() > size) {
     number_texts(text);
   }
+  if (text.size() > size) {
+    shorten_numbers(text, kMostLetters, '9');
+    shorten_numbers(text, kSection, '0');
+  }
+  if (text.size() > size) {
+    number_cards(text);
+  }
   return text.size() <= size;
+}
+
+bool is_folded(const Setting &entry) {
+  return entry.choices.size() > kMostFaces;
+}
+
+std::size_t faces_of(const Setting &entry) {
+  return is_folded(entry) ? 2 : entry.choices.size();
+}
+
+/// The words of one choice, or of the current one on a folded card.
+std::function<std::string()>
+words(const Setting &entry, std::size_t face, std::function<std::string()> Setting::Choice::*part) {
+  if (!is_folded(entry)) {
+    return entry.choices.at(face).*part;
+  }
+  return [&entry, part] {
+    return (entry.choices.at(entry.chosen()).*part)();
+  };
 }
 
 /// A press to the right or the left of a card; whether it did anything.
@@ -290,9 +345,9 @@ GameText::Texts SettingsMenu::texts() const {
     texts.emplace(text_of(entry, kTitle), [title = entries_[entry].title] {
       return title;
     });
-    for (std::size_t choice = 0; choice < entries_[entry].choices.size(); ++choice) {
-      texts.emplace(text_of(entry, kDescriptions + choice), entries_[entry].choices[choice].description);
-      texts.emplace(text_of(entry, kNames + choice), entries_[entry].choices[choice].name);
+    for (std::size_t face = 0; face < faces_of(entries_[entry]); ++face) {
+      texts.emplace(text_of(entry, kDescriptions + face), words(entries_[entry], face, &Setting::Choice::description));
+      texts.emplace(text_of(entry, kNames + face), words(entries_[entry], face, &Setting::Choice::name));
     }
   }
   return texts;
@@ -304,18 +359,18 @@ std::string SettingsMenu::written(Setting::Section section) const {
     if (entries_[entry].section != section) {
       continue;
     }
-    const std::size_t choices = entries_[entry].choices.size();
+    const std::size_t faces = faces_of(entries_[entry]);
     added += std::format("SelectorSettingComponent P{0} < uid=5350524B0000000200000000{0:08X} >\r\n{{\r\n"
                          "myIdentity {1}\r\nmyTitle {2}\r\nmyGaugeNumber {3}\r\n",
                          entry + 1,
                          kIdentities.at(entry).name,
                          text_line(entry, kTitle),
-                         choices);
+                         faces);
     for (const auto &[name, part] :
          {std::pair("myGaugeDescriptions", kDescriptions), std::pair("myActiveTexts", kNames)}) {
       added += std::format("{}\r\n{{\r\n", name);
-      for (std::size_t choice = 0; choice < choices; ++choice) {
-        added += std::format("varmap C{} {}\r\n", choice, text_line(entry, part + choice));
+      for (std::size_t face = 0; face < faces; ++face) {
+        added += std::format("varmap C{} {}\r\n", face, text_line(entry, part + face));
       }
       added += "}\r\n";
     }
@@ -353,7 +408,7 @@ void SettingsMenu::pick_value(const switchport::cpu::Core &core) const {
   if (entry == nullptr || (read_guest<std::uint16_t>(output + kDataKind) & kKindMask) != kInteger) {
     return;
   }
-  const auto chosen = static_cast<std::int32_t>(entry->chosen());
+  const auto chosen = static_cast<std::int32_t>(entry->chosen() % faces_of(*entry));
   std::memcpy(reinterpret_cast<void *>(data_of(output)), &chosen, sizeof(chosen)); // NOLINT(performance-no-int-to-ptr)
 }
 

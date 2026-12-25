@@ -20,7 +20,8 @@ namespace {
 class KingdomBattle final : public TitlePart {
 public:
   explicit KingdomBattle(const TitleSetup &setup)
-      : base_(known_program(setup.game, kBuild).base), page_(port_settings(setup.options, setup.updates)),
+      : base_(known_program(setup.game, kBuild).base),
+        page_(port_settings(setup.options, setup.game.languages(), setup.updates)),
         graphs_(setup.game,
                 {.nodes_made = base_ + symbols::kingdom_battle::graph_nodes_made,
                  .node_shared = base_ + symbols::kingdom_battle::graph_node_shared,

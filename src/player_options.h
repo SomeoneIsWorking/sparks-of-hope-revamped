@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game_language.h"
+
 #include <lucent/cvar.hpp>
 
 #include <atomic>
@@ -80,6 +82,8 @@ public:
   Option<long> frame_rate{"frame.limit", 60};
   /// The height of the pictures the game draws, from its next start on.
   Option<long> picture_lines{"picture.lines", kConsoleLines};
+  /// The number of a `GameLanguage` or `kComputerLanguage`, from the game's next start on.
+  Option<long> language{"game.language", kComputerLanguage};
   /// A `ButtonStyle`.
   Option<long> button_style{"button.style", static_cast<long>(ButtonStyle::Automatic)};
   /// The next start asks for the game's files again.
@@ -101,6 +105,7 @@ private:
     action(full_screen);
     action(frame_rate);
     action(picture_lines);
+    action(language);
     action(button_style);
     action(choose_files);
     action(look_for_updates);

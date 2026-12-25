@@ -15,14 +15,17 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
 
 - **The cards.** The game's list of settings is text; `list_rules` adds an entry for each setting (`docs/data-pages.md`). A page keeps its
   size, so the space comes from what the game does not need of the list, in this order until it fits: the notes its makers left, the
-  words of its own cards, which the translations replace, the tabs, and the names of texts in lists. The fields must stay but may be
+  words of its own cards, which the translations replace, the tabs, the names of texts in lists, digits of two
+  numbers, and the names of the cards. The fields must stay but may be
   empty, and so must the carriage returns: without either the game drops the whole list. The Interface page is nearly full; the
   log says how many bytes are left. A section cannot move to another page, since the screen finds sections by their place in the list.
 - **Identities.** Each card needs an identity the game knows. Six are in its list without an entry: `ColorBlind`, `SubtitleBackground`,
   `BoatSteering` and `Vehicle`, which nothing uses, and `SpeakerSetup` and `MenuLanguage`, which the script still answers to until the
-  port takes them over. `P1` and `P2` are the port's own, added to the game's file of names; more can follow there. The scripts have no
+  port takes them over. `P1` to `P3` are the port's own, added to the game's file of names; more can follow there. The scripts have no
   pins for those, so the port gives them the pin of an identity the script knows and then puts its own number in.
 - **The value shown.** The screen's script picks a card's number by identity (`script_enum_select`); for these the port gives it.
+- **A setting with more than three choices**, the language, has a card with two faces. Each press shows the other face with the words of
+  the next choice, because every face costs room in the list.
 - **A press to either side.** The script has one node for less and one for more, both choosing by identity. For these the port
   changes its own option there and sends the script on to the sound of a change. A card can also stand for a state instead of a choice
   (`Setting::act`): then only a press to the right does something.

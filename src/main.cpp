@@ -1,6 +1,7 @@
 #include "config.h"
 #include "control_channel.h"
 #include "game_choice.h"
+#include "game_language.h"
 #include "game_library.h"
 #include "help.h"
 #include "player_options.h"
@@ -13,16 +14,19 @@
 #include "switchport/input/virtual_pad.h"
 
 #include <lucent/log.h>
+#include <lucent/text.h>
 
 #include <chrono>
 #include <exception>
 #include <filesystem>
+#include <format>
 #include <memory>
 #include <optional>
 #include <span>
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <system_error>
 #include <utility>
 #include <vector>
 
@@ -41,19 +45,29 @@ constexpr std::uint64_t kWorkingPictures = 50;
 /// How often the player's input is read.
 constexpr std::chrono::milliseconds kInputPeriod{4};
 
-/// The graphics card went away under the game with this history folder.
+/// The graphics card went away under the game.
 class LostCard : public std::runtime_error {
 public:
-  explicit LostCard(std::filesystem::path history_folder)
-      : std::runtime_error("The graphics card stopped answering, so the game had to end.\n\nPlease report it with "
-                           "the log, which says what the card was doing. A newer graphics driver may help."),
-        history_folder_(std::move(history_folder)) {}
-  [[nodiscard]] const std::filesystem::path &history_folder() const {
-    return history_folder_;
+  LostCard(std::filesystem::path history_folder, std::filesystem::path log_file)
+      : std::runtime_error("The graphics card stopped answering, so the game had to end."),
+        history_folder_(std::move(history_folder)), log_file_(std::move(log_file)) {}
+  /// Finds out what it can, keeps the log where the next start leaves it, and returns the words for the player.
+  [[nodiscard]] std::string explain() const {
+    const std::string cause = switchport::explain_lost_card(history_folder_);
+    lucent::error("trial", "{}", cause);
+    std::string words = std::format("{}\n\nWhat was found: {}.\n\nA newer graphics driver may help.", what(), cause);
+    if (!log_file_.empty()) {
+      const std::filesystem::path kept = log_file_.parent_path() / "graphics-card-lost.log";
+      std::error_code failed;
+      std::filesystem::copy_file(log_file_, kept, std::filesystem::copy_options::overwrite_existing, failed);
+      words += std::format(" Please report it with this file:\n{}", lucent::text::utf8(failed ? log_file_ : kept));
+    }
+    return words;
   }
 
 private:
   std::filesystem::path history_folder_;
+  std::filesystem::path log_file_;
 };
 
 /// Gives the options to those who follow them while the game runs.
@@ -80,6 +94,9 @@ int run(sparks::Config config) {
   }
   const sparks::Title &title = *chosen->title;
   config.use(*chosen);
+  if (config.game.languages.empty()) {
+    config.game.languages = sparks::wanted_languages(options.language.get());
+  }
   std::optional<switchport::host::Window> window;
   if (!config.game.hidden || switchport::host::Window::available()) {
     window.emplace(switchport::host::WindowOptions{.title = std::string(title.window_title),
@@ -135,7 +152,7 @@ int run(sparks::Config config) {
       player->update();
     }
     if (game.graphics().stopped()) {
-      throw LostCard(config.game.history_folder);
+      throw LostCard(config.game.history_folder, config.log_file);
     }
     part->show_buttons(sparks::shows_xbox(options, player ? &*player : nullptr), options.bottom_confirms.get());
   }
@@ -157,13 +174,13 @@ int main(int count, char **arguments) {
       sparks::print_help(kHelp);
       return 0;
     }
-    return self_update::finish(run(std::move(config)));
+    try {
+      return self_update::finish(run(std::move(config)));
+    } catch (const LostCard &lost) {
+      throw std::runtime_error(lost.explain());
+    }
   } catch (const std::exception &error) {
     lucent::error("sparks", "{}", error.what());
-    // Before the message: the player sends the log once they have read it.
-    if (const auto *lost = dynamic_cast<const LostCard *>(&error)) {
-      switchport::explain_lost_card(lost->history_folder());
-    }
     if (!sparks::is_hidden_run()) {
       switchport::host::show_error(sparks::kProduct, error.what());
     }
