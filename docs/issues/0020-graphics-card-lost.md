@@ -67,4 +67,16 @@ the port tries on the newly opened card a buffer write, an image write, a draw, 
 AMD card nothing of it loses the card. 0.2.3, published on 2026-12-25 (`3b4da1b`), cures nothing. Next: a log of 0.2.3 from an NVIDIA card.
 
 A second run of 0.2.2 on the RTX 3050 was lost as soon after the window (0.94 s and 0.98 s) with a write at 0x4fa4000. The work that did it counted as finished
-and is not in the log, so it does not say whether a shader ran. The version after 0.2.3 lists the last finished batches (switchport issue 0024).
+and is not in the log, so it does not say whether a shader ran. 0.3.0 lists the last finished batches (switchport issue 0024).
+
+The first log of 0.2.3 (RTX 3050, 2026-12-25) rules some of this out. Writes at 0x4eb4000 and 0x4f9c000 were in no memory pool and in no image the port
+knows, also not by the lower 32 bits; the 3D colour table is at 0x15bc3c00. So a cut image address is unlikely (images with memory of their own are not
+covered). The trial there: a buffer write, a 3D image write and a draw work, also with each of 63 recorded shaders made and while all of them are made.
+A shader was recorded only after it was made, so the one that was being made at the loss may be missing.
+
+The addresses look like memory the driver keeps for itself, such as its scratch memory for shaders. That is a guess. 0.3.0 asks more: it marks every
+command, so NVIDIA's driver can name the one the card had reached, records a shader before it is made, and tries a shader with 4 KB of memory of its
+own and memory shared with the game. It keeps the log as `graphics-card-lost.log`, and the message has the result.
+
+The user, 2026-12-25: the full diagnosis belonged in the first version players were asked to try; round after round makes them sour. So 0.3.0 is the last
+version they are asked to run only for its log, and plan 0016, the way emulators draw on NVIDIA cards, starts without waiting for the answer.
