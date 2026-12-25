@@ -30,3 +30,5 @@ America), Dutch, Portuguese (Brazil), Russian.
 Each game shows its menus in every language of its list, chosen in its settings, and a start without a choice speaks as before on an English computer.
 
 Seen on 2026-12-25: both games in German, Sparks of Hope also in French and English, and the choice changed in its menu. Left: the other languages.
+
+In 0.3.0, published on 2026-12-26.

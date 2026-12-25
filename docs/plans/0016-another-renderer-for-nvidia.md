@@ -24,4 +24,4 @@ where Ryujinx uses pipelines and descriptor sets, which are known to work on NVI
   card. On an AMD card both games draw with it as with the other way, and skip no draw.
 - The validation layer sees with it what shaders read, and found two things: textures of another kind than the shader reads, corrected
   for both ways, and buffers of whole numbers read as fractions, which Ryujinx does too.
-- Left: a player with an NVIDIA card. A new scene may stop for a moment at first, because pipelines are compiled when they are first drawn with.
+- In 0.3.0, published on 2026-12-26. Left: a player with an NVIDIA card. A new scene may stop for a moment at first, because pipelines are compiled when they are first drawn with.

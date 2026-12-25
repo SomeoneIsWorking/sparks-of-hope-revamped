@@ -6,7 +6,7 @@ symptom: only a black screen; the log says "the graphics card stopped answering"
 state_items: [S020]
 tags: [nvidia, windows, graphics]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A player's report on RecompLauncher (231601), passed on by the coordinating session on 2026-12-25: version 0.1.2 on Windows 11, GeForce RTX 5070 Ti.
@@ -80,3 +80,6 @@ own and memory shared with the game. It keeps the log as `graphics-card-lost.log
 
 The user, 2026-12-25: the full diagnosis belonged in the first version players were asked to try; round after round makes them sour. So they are
 asked once more, for 0.3.0, which has plan 0016, the way emulators draw on NVIDIA cards, together with the whole diagnosis.
+
+0.3.0 is published since 2026-12-26 (`b5df8f4`). Lost on purpose, both packages leave `graphics-card-lost.log` beside `game.log` within seconds, with the
+result in it. Left: a player with an NVIDIA card who says whether it plays, or sends that file.
