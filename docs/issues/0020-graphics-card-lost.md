@@ -33,15 +33,21 @@ What the log and runs here say:
   (switchport issue 0025). They come in battles, long after the first batch with shaders.
 - Starts under the validation layer with its checks of synchronisation and of what shaders do on the card found nothing wrong.
 
-Suspects left:
+The same player's log of 0.1.1, passed on the same evening, separates two faults:
 
-- Memory. The first batch with shaders is also the first in which a shader reads the program's memory: the compute shader's constants
-  (`cp_c3`) lie in it. Everything earlier only copied. On Windows that memory is imported (VK_EXT_external_memory_host).
-- Shader objects together with descriptor buffers. NVIDIA's forum has reports from Windows drivers of the same months in which that pair misreads
-  texel buffers (thread 392275, driver 621.40) and descriptor buffers misbehave (382912). Linux drivers were fine with both here.
+- The loss. 0.1.1 played for 22 s and 7161 batches, with its memory imported and through the same shader objects and descriptor buffers, and
+  lost the card about when the title's landscape starts: here that is batch 7876, where 63 new shaders come at once. Until then 13 shaders are
+  in use. 0.1.1 made each shader at its first use. 0.1.2 makes them all in the background before the first picture, its one change to
+  graphics, and is lost in the first batch with shaders, all three of which 0.1.1 had used for thousands of batches. So the card is lost once a certain
+  shader exists, whether it is used or not. Which one is not known.
+- The black picture before the loss, which 0.1.1 has with the opening's films. Probably the clip distances corrected in 0.2.0.
 
-Ruled out: a driver fault that loses the card once any shader with much private memory exists (threads 383848 and 393078, up to 621.47). The largest shader
-here has 5 KB, and it needs 16 KB or more.
+NVIDIA's forum describes such a fault: a shader with much private memory loses the card for all others, on Windows (383848, 393078, up to driver
+621.47, the player's). The size does not fit: the largest private array of 458 shaders here has 4 KB (compute e48b2187a2ec7c46, first used in batch
+7883), and by the thread's numbers an RTX 3050 would take over 100 KB.
+
+Not the cause: imported memory, and shader objects with descriptor buffers as such, both of which 0.1.1 had. A report of texel buffers that read
+zeros through that pair (392275, 621.40) could still spoil the picture later.
 
 Since 0.2.2 the game ends with a message when the card is lost, and the log, `game.log`, has every unfinished batch, its
 shaders and the driver's account of the fault. The control channel's `/lose-graphics` shows it.
