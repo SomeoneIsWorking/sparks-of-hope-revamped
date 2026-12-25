@@ -118,6 +118,10 @@ int run(sparks::Config config) {
       player->set_bottom_is_a(options.bottom_confirms.get());
       player->update();
     }
+    if (game.graphics().stopped()) {
+      throw std::runtime_error("The graphics card stopped answering, so the game had to end.\n\nPlease report it with "
+                               "the log, which says what the card was doing. A newer graphics driver may help.");
+    }
     part->show_buttons(sparks::shows_xbox(options, player ? &*player : nullptr), options.bottom_confirms.get());
   }
   if (game.process().faulted()) {

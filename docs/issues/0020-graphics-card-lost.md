@@ -12,6 +12,20 @@ updated: 2026-12-25
 A player's report on RecompLauncher (231601), passed on by the coordinating session on 2026-12-25: version 0.1.2 on Windows 11, GeForce RTX 5070 Ti.
 The start is normal, the window opens, and the device is lost in batch 175, before the first picture of the title.
 
-Not yet known: whether what 0.2.0 corrected (issue 0014) explains it. On Windows the program's memory is `imported`, on Linux `placed`.
+What the log and runs here say:
 
-Wanted besides the cause: a message when the card is lost instead of a black window, and the driver's own details of the fault in the log.
+- Batch 175 is the first batch that uses any shader; every run numbers it the same. It has three: compute 2bfafd36213e473c, which clears a
+  3D texture, vertex 6a8ba4c68a58f2ce and fragment a2fd782deea18434.
+- Two of the three broke Vulkan's rules in 0.1.2: the compute shader wrote to a texture without the capability for it, and the vertex shader
+  declared clip distances it never filled in. In all 22 of 171 shaders of a start were invalid. 0.2.0 corrected both; in 0.2.2 `spirv-val`
+  accepts all 458 of a longer run. This is the likely cause.
+- Against it: the reporter of issue 0014, with an NVIDIA card on Linux, had the same shaders and lost no device. What else differs is the memory,
+  `imported` on Windows and `placed` on Linux.
+- Another fault, corrected in 0.2.2: textures nothing is bound to got a descriptor without a sampler, which Vulkan does not allow
+  (switchport issue 0024).
+- Starts under the validation layer with its checks of synchronisation and of what shaders do on the card found nothing wrong.
+
+Since 0.2.2 the game ends with a message when the card is lost, and the log has the batch, its shaders and the driver's account of the
+fault. The control channel's `/lose-graphics` shows it.
+
+Left: a player with an NVIDIA card on Windows, on 0.2.0 or later.

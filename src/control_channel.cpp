@@ -202,6 +202,10 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     return picture ? Response::binary(200, "OK", "application/octet-stream", write_raw(*picture))
                    : Response::text(404, "Not Found", "no texture there\n");
   }
+  if (path == "/lose-graphics") {
+    game_.graphics().lose_card();
+    return Response::text(200, "OK", "the graphics card is lost\n");
+  }
   if (path == "/quit") {
     lucent::info("control", "asked to stop");
     game_.process().stop();
@@ -211,7 +215,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
       404,
       "Not Found",
       "/threads /timeline /graphics /frame /draws /texture?at=10d07aae00 /memory?at=ffff8001029bad00&bytes=100 "
-      "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /free-cores?0 /quit\n");
+      "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /free-cores?0 /lose-graphics /quit\n");
 }
 
 lucent::http::Response ControlChannel::move_pad(std::string_view query) const {
