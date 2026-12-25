@@ -26,6 +26,8 @@ What the log and runs here say:
   `imported` on Windows and `placed` on Linux.
 - Another fault, corrected in 0.2.2: textures nothing is bound to got a descriptor without a sampler, which Vulkan does not allow
   (switchport issue 0024).
+- Another, corrected in 0.2.2: draws whose number the card decides had a distance of 0 between their arguments, which Vulkan forbids
+  (switchport issue 0025). They come in battles, long after the first batch with shaders.
 - Starts under the validation layer with its checks of synchronisation and of what shaders do on the card found nothing wrong.
 
 Since 0.2.2 the game ends with a message when the card is lost, and the log, `game.log`, has every unfinished batch, its
