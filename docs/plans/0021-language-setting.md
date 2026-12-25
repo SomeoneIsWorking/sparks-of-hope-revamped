@@ -5,7 +5,8 @@ status: in-progress
 created: 2026-12-25
 ---
 
-Asked for by a player on RecompLauncher (231688), passed on by the coordinating session on 2026-12-25: can the language be changed? A console's game
+Asked for by two players on RecompLauncher (231688; 232258, Windows 11 with 0.2.2, who looks for it as a region), passed on by the coordinating
+session on 2026-12-25: can the language be changed? A console's game
 follows the console's language. The port has always said American English, unless `SPARKS_LANGUAGE` names another for one run.
 
 ## Design
