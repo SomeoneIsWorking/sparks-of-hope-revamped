@@ -14,3 +14,5 @@ title screen with timed button presses, which takes minutes for each run and fai
 3. At the end of a run the port lists what it could not do: calls that are not implemented, draws left out, pictures that came late, each with
    a count and its place.
 4. One command goes through all routes and collects those lists.
+
+The games are not played through to find faults (the user, 2026-12-25): each place is started directly, looked at for a few seconds, and left.

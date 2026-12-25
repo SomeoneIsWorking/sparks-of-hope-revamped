@@ -88,10 +88,8 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 
 ## Next
 
-On through World 1 from the second battle of chapter 2 (Flower 'Bud', defeat all four) to its first boss, watching `/graphics` for skipped draws, the log
-for missing functions, and the picture for missing ground. Then merge the runs' `history` folders into the lists (`docs/needed-lists.md`).
+No more playing on: on 2026-12-25 the user said the games need not be played through. Places further on are started directly instead (plan 0019).
 
-- Runs go through the queue one at a time, at most 300 s, each from the save the last one left.
-- Saves, in the worktree `sparks-kingdom` beside this checkout: `env-assets/kingdom-battle/saves/`, the latest is `world1-chapter2-second-battle`.
-  Kingdom Battle reads `<parent of SPARKS_SAVE_FOLDER>/kingdom-battle/saves`.
+- Saves: `env-assets/kingdom-battle/saves/`, the latest is `world1-chapter2-second-battle`. Kingdom Battle reads
+  `<parent of SPARKS_SAVE_FOLDER>/kingdom-battle/saves`.
 - In a battle: the left stick moves the cursor, `a` moves the hero, then `a` twice aims and fires; `r` and `l` change the hero; `y`, then `a`, ends the turn.
