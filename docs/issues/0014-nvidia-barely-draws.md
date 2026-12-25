@@ -19,3 +19,14 @@ the README's table is easily read as if it had to match.
 ## Ruled out
 
 - How the program's memory is shared: `placed`, the same as with AMD on Linux.
+
+## Sound
+
+Resolved in switchport `f687464` (its issue 0018), on any graphics card: 20 ms were kept ready, and a device that takes 1024 samples at once
+ran dry 47 times a second. A test without the game shows it before and not after.
+
+## Pictures, a likely cause
+
+`nvn/bindings.cpp:describe_storage` binds a storage buffer at the card's alignment below its address and counts on the shader to add the rest,
+but `managed/shaders/Translation.cs` never told the translator so. AMD's alignment is 4 bytes and leaves no rest; NVIDIA's is 16. The software
+renderer llvmpipe has 16 too, which makes it a test without an NVIDIA card. Its run is waiting for the queue.
