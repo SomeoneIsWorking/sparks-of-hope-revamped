@@ -1,14 +1,14 @@
 ---
 id: 0016
 title: An emulator's graphics part on NVIDIA cards
-status: planned
+status: in-progress
 created: 2026-12-25
 ---
 
 The user's thought (2026-12-25): if the corrections of issue 0014 do not bring the picture back on NVIDIA cards, an emulator's graphics part
 could be used there.
 
-It waits for the reporter's answer about 0.2.0.
+0.2.0 did not bring it back, and 0.2.3 neither (issue 0020). Work on way 1 starts on 2026-12-25 without waiting for more logs from players.
 
 The shader translator is Ryujinx's already. What differs is how the port hands work to the driver: shader objects and descriptor buffers,
 where Ryujinx uses pipelines and descriptor sets, which are known to work on NVIDIA. Two ways, the smaller first:
