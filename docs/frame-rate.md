@@ -14,5 +14,6 @@ Not possible yet: a limit above 60 still shows 60. switchport times pictures for
 `kRefreshPeriod` (`services/display.cpp`). The engine's clock follows real time, so a faster display needs no interpolation; how the
 game behaves with shorter steps is not tried.
 
-Asked for by a player on 2026-12-25 (GitHub issue 2, 120 and 144). The user's answer that day: not for now, since their machines barely
-reach 60 and frame generation from outside serves it, without ruling it out.
+Asked for by a player on 2026-12-25 (GitHub issue 2, 120 and 144). Decided by the user that day: the limit stays at 60. What shorter steps do
+to physics and to the engine's constants of 1/30 s is unknown and too great a risk, and the user's machines barely reach 60. Frame
+generation from outside, such as LSFG or MAKO, is the way to more.
