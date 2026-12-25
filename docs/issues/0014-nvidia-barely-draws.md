@@ -45,10 +45,13 @@ Vulkan's validation layer, run for the first time, has two complaints about the 
 - Every vertex shader declares 8 clip distances and a cull distance, 9 where 8 is the limit, and none of the 70 writes them. The main suspect:
   what is never written is undefined, and a card that clips by it loses whole draws. It fits the screenshot, where the sky shows through
   where scenery should have covered it, so the scenery is not in the depth buffer either, and the menus are gone too.
-- 22 compute shaders write to images without a format and do not declare the capability for it. Lost light alone would leave dark shapes in
-  front of the sky, so this explains less of the screenshot.
+- 22 compute shaders write to images without a format and do not declare the capability for it. With all such dispatches left out, the scenery
+  becomes one flat color with only particles on it, which is what the report describes of play. The title's menus stay, though, so this
+  alone does not explain the screenshot.
 
-Both are corrected in the translator, not yet shown in the game. Nobody here has an NVIDIA card: only the reporter can confirm it.
+Both are corrected in the translator (switchport's issue 0020): the validation layer has no complaint about a shader left, and title and
+play draw on AMD as before. Nobody here has an NVIDIA card: only the reporter can confirm that it draws there.
 
 The rest of the renderer was read for what an NVIDIA driver could take differently (descriptor sizes and alignments, lifetimes of views,
-formats, vertex input, memory types), and nothing else was found.
+formats, vertex input, memory types). That and the validation layer gave one more fault: a texture destroyed while it was still being copied
+(switchport's issue 0021), also corrected.
