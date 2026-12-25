@@ -81,14 +81,17 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
   of chapter 2 at 30, its first round with shots and hits, and the change to 60 in the second are without gaps or clipping too.
 - Played on, 2026-12-25: the second battle and with it chapter 1 won, that save loaded again, the hub at Peach's Castle, and the first talk of
   chapter 2 at the sunflower; no draw skipped, no wrong picture seen, the three missing graphics functions still never called. The lists of
-  what to translate in advance have these runs too: 429,017 blocks and 646 shaders.
+  what to translate in advance have these runs too: 430,736 blocks and 652 shaders.
+- The first battle of chapter 2 won on 2026-12-25 with switchport `6f49d1b`, that save loaded again, and the first round of the second battle played
+  twice. Seven runs, nothing skipped where it was asked for, no wrong picture and no missing ground seen; sound without gaps but one of 43 ms, and
+  without clipping. While other programs kept the drive busy, the title took up to 80 s and the file up to 70 s to load, 26 s and 12 s otherwise.
 
 ## Next
 
-On through World 1 from the start of chapter 2 (Flower 'Bud', first battle: defeat all four) to its first boss, watching `/graphics` for skipped draws, the log
+On through World 1 from the second battle of chapter 2 (Flower 'Bud', defeat all four) to its first boss, watching `/graphics` for skipped draws, the log
 for missing functions, and the picture for missing ground. Then merge the runs' `history` folders into the lists (`docs/needed-lists.md`).
 
 - Runs go through the queue one at a time, at most 300 s, each from the save the last one left.
-- Saves, in the worktree `sparks-kingdom` beside this checkout: `env-assets/kingdom-battle/saves/`, the latest is `world1-chapter2-flower-bud`.
+- Saves, in the worktree `sparks-kingdom` beside this checkout: `env-assets/kingdom-battle/saves/`, the latest is `world1-chapter2-second-battle`.
   Kingdom Battle reads `<parent of SPARKS_SAVE_FOLDER>/kingdom-battle/saves`.
 - In a battle: the left stick moves the cursor, `a` moves the hero, then `a` twice aims and fires; `r` and `l` change the hero; `y`, then `a`, ends the turn.
