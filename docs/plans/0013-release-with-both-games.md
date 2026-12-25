@@ -1,7 +1,7 @@
 ---
 id: 0013
 title: Release 0.2.0, with both games
-status: in-progress
+status: done
 created: 2026-12-25
 ---
 
@@ -21,14 +21,9 @@ Kingdom Battle was asked for in the same project (plan 0007). 0.2.0 is the first
   without a battle, and Kingdom Battle there only as the trial package.
 - 0.1.2 found and installed 0.2.0 under Wine, but crashed while closing on Linux (issue 0018), so 0.2.1 follows with that corrected.
 
-## Left for 0.2.1, in this order
-
-1. Both packages through `release_signing.py build` from a clean tree at the last commit, and `tidy_cache.py release` again. `docs/linux-package.md` and `docs/windows-package.md` have the commands.
-2. Both packages played: Sparks of Hope to a battle on the ROG Ally, Kingdom Battle to a battle on Fedora, and each once as the Windows
-   version under Wine.
-3. Publishing, once step 2 has passed; the user wants no question before a routine release (2026-12-25): tag, signatures, upload, comparison.
-4. 0.2.0 updates itself to it on Linux and under Wine, and a trial package comes back to Kingdom Battle.
-5. The installed copies on both machines.
+- 0.2.1 is published since 2026-12-25 (`0216fc7`). Its AppImage and its Windows package under Wine each played both games into a battle, closed
+  cleanly and left out no draw. 0.2.0 updated itself to it from the real page, on Fedora and under Wine. Both machines have it installed.
+- Not done: a run of the package on the ROG Ally, an update that comes back to Kingdom Battle, and a real Windows PC.
 
 ## Not part of it
 

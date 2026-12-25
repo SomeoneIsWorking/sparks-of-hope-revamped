@@ -6,7 +6,7 @@ with both there, a screen asks which to play. It runs the original program from 
 This is early work. What works:
 
 - Sparks of Hope: the title, the opening at Peach's Castle, the flight to Beacon Beach and the first battle there, played through
-- Kingdom Battle: the title, the opening and the first battle, played through
+- Kingdom Battle: the title, the opening, chapter 1 of World 1 and the first battle of chapter 2, played through
 - controllers and the keyboard
 - saves, sound, films
 
