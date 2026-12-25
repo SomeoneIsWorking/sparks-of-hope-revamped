@@ -1,18 +1,19 @@
 # Sparks of Hope: Revamped
 
-A PC port of Mario + Rabbids Sparks of Hope for Nintendo Switch. It runs the original program from the player's own
-game files, with the console's system and graphics driver replaced by native ones ([switchport](https://github.com/SomeoneIsWorking/switchport)).
+A PC port of two Nintendo Switch games, Mario + Rabbids Sparks of Hope and Mario + Rabbids Kingdom Battle. One of them is enough;
+with both there, a screen asks which to play. It runs the original program from the player's own game files, with the console's system and graphics driver replaced by native ones ([switchport](https://github.com/SomeoneIsWorking/switchport)).
 
 This is early work. What works:
 
-- the title, the opening at Peach's Castle, the flight to Beacon Beach and the first battle there, played through
+- Sparks of Hope: the title, the opening at Peach's Castle, the flight to Beacon Beach and the first battle there, played through
+- Kingdom Battle: the title, the opening and the first battle, played through
 - controllers and the keyboard
 - saves, sound, films
-- the first game, Mario + Rabbids Kingdom Battle, as a beginning: from its title through its first battle, at 60 frames a second and up to 4K
 
 What does not, or is not known yet:
 
-- the rest of the game: later worlds and battles have been started one by one, not played through
+- the rest of both games: later worlds of Sparks of Hope have been started one by one, not played through
+- how close Kingdom Battle is to the console: its pictures were judged by eye only
 - the add-ons are loaded, but none has been played
 - wide screens show black bars
 - a place nobody has recorded yet can stutter the first time, while its code and shaders are translated for the PC
@@ -26,6 +27,7 @@ What does not, or is not known yet:
 | | |
 |---|---|
 | ![Title](docs/screenshots/title.jpg) The title screen | ![Battle](docs/screenshots/battle.jpg) The first battle on Beacon Beach |
+| ![Choice](docs/screenshots/chooser.jpg) The choice between the games, with pictures from the player's own files | ![Kingdom Battle](docs/screenshots/kingdom-battle.jpg) A battle in Kingdom Battle |
 | ![Settings](docs/screenshots/settings.jpg) The port's settings, in the game's own menu | ![Beach](docs/screenshots/beach.jpg) Beacon Beach |
 
 ## Revamped Features
@@ -33,13 +35,14 @@ What does not, or is not known yet:
 What the port adds to the original game:
 
 - **60 frames a second** instead of 30, or 30 if that is preferred.
-- **720p to 4K**, chosen under Settings, Interface; the console's picture is 1080p at most.
+- **720p to 4K**, chosen in the game's own options; the console's picture is 1080p at most, and Kingdom Battle's scenes 900 lines.
 - **Xbox button pictures** in the game's own hints, Switch ones on request, and a choice of which button confirms.
 - **Few stutters from the first start on**: the port knows which code and shaders the game needs and prepares them behind the logos, and it
   remembers whatever else a run needed.
 - **Keyboard** play, full screen with F11.
 - **A window that asks for the game files** and says what is wrong with one that does not fit.
-- **Updates from inside the game**, under Settings, Interface.
+- **Both games in one program**, chosen at the start.
+- **Updates from inside the game**, in its own options.
 
 ## Your own files
 
@@ -61,7 +64,7 @@ choose one of them at each start.
 ## Starting it
 
 A 64-bit PC with a Vulkan graphics card. Downloads are on the [releases](https://github.com/SomeoneIsWorking/sparks-of-hope-revamped/releases) page.
-Both keep themselves up to date from Settings, Interface, Updates.
+Both keep themselves up to date from the game's own options, under Updates.
 
 **Windows 10 or 11:** unpack `Sparks_of_Hope_Revamped-windows-x86_64.zip` into a folder of its own and start
 `Sparks of Hope Revamped.exe`. Windows may warn about an unknown publisher; "More info", "Run anyway" starts it.
@@ -73,7 +76,7 @@ than the Windows version under Wine or Proton.
 From source, on Linux: `./run.sh` in a clone builds what is needed and starts the game; a missing build tool is named with the command
 that installs it.
 
-Saves are kept in `~/.config/sparks-of-hope-revamped/saves`, the last run's log in `~/.local/state/sparks-of-hope-revamped`.
+Saves are kept in `~/.config/sparks-of-hope-revamped/saves` (those of Kingdom Battle in `kingdom-battle/saves` beside it), the last run's log in `~/.local/state/sparks-of-hope-revamped`.
 The folder `history` beside the saves remembers which code and shaders were needed, so that the next start prepares them in advance. It
 can be deleted at any time.
 On Windows they are in `%APPDATA%\sparks-of-hope-revamped\saves` and `%LOCALAPPDATA%\sparks-of-hope-revamped\state`.
@@ -83,7 +86,7 @@ On Windows they are in `%APPDATA%\sparks-of-hope-revamped\saves` and `%LOCALAPPD
 A controller works by the place of its buttons, as on the Switch: on an Xbox controller B confirms and A goes back, Menu is
 Plus and View is Minus. The game shows Xbox pictures for them. Settings, Controls can make the bottom button confirm and
 show Switch pictures instead. Settings, Interface has full screen, 30 or 60 frames a second and the resolution, from 720p
-to 4K. The keyboard:
+to 4K. Kingdom Battle has all of these under Options in its pause menu. The keyboard:
 
 | Keys | Button | Keys | Button |
 |---|---|---|---|
@@ -99,4 +102,4 @@ to 4K. The keyboard:
 
 This repository's code is MIT. Built with AI assistance (Claude and other LLMs).
 
-This project is not affiliated with Nintendo or Ubisoft. Mario + Rabbids and Sparks of Hope belong to their owners.
+This project is not affiliated with Nintendo or Ubisoft. Mario + Rabbids and its games belong to their owners.
