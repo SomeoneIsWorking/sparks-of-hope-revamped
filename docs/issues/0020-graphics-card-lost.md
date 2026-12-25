@@ -64,4 +64,4 @@ sentence above that a certain shader's existence loses the card is only one read
 
 From 0.2.3 on the log tells these apart (switchport issue 0024): it names the image an address belongs to, also by its lower 32 bits, and after a loss
 the port tries on the newly opened card a buffer write, an image write, a draw, each recorded shader and all of them at once, channel `trial`. On an
-AMD card nothing of it loses the card. 0.2.3 cures nothing. Next: a log of 0.2.3 from an NVIDIA card.
+AMD card nothing of it loses the card. 0.2.3, published on 2026-12-25 (`3b4da1b`), cures nothing. Next: a log of 0.2.3 from an NVIDIA card.
