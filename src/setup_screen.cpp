@@ -102,10 +102,15 @@ private:
   std::shared_ptr<Answer> answer_ = std::make_shared<Answer>();
 };
 
-setup_ui::Config screen(std::shared_ptr<fs::path> keys) {
+setup_ui::Config screen(std::shared_ptr<fs::path> keys, const std::vector<fs::path> &missing) {
   setup_ui::Config config;
   config.title = "Sparks of Hope: Revamped";
   config.message = "Choose your own copy of Sparks of Hope or Kingdom Battle, its last update and your Switch's keys.";
+  if (!missing.empty()) {
+    config.message =
+        std::format("A file chosen before is not there now: {}. Connect its drive and start again, or choose anew.",
+                    missing.front().string());
+  }
   config.hint = "You can choose all three at once, or drop them here.\n"
                 "The other game can be added later in the game's options, under GAME FILES.";
   for (const AcceptedFile &file : kAcceptedFiles) {
@@ -173,10 +178,11 @@ void keep_picture(setup_ui::View &view, const fs::path &file) {
 
 } // namespace
 
-std::optional<GameFiles> ask_for_game_files(const fs::path &keys, const std::optional<SetupTrial> &trial) {
+std::optional<GameFiles>
+ask_for_game_files(const fs::path &keys, const std::vector<fs::path> &missing, const std::optional<SetupTrial> &trial) {
   GameFiles files;
   setup_ui::Session session(
-      screen(std::make_shared<fs::path>()), {}, [&files](const std::vector<setup_ui::StagedFile> &chosen) {
+      screen(std::make_shared<fs::path>(), missing), {}, [&files](const std::vector<setup_ui::StagedFile> &chosen) {
         files = gather(chosen);
         return judge(files);
       });

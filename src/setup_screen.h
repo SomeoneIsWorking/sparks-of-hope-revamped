@@ -18,9 +18,10 @@ struct SetupTrial {
 };
 
 /// Asks the player for one game's files in a window of its own until the three open together. `keys` are those they
-/// have chosen before, else empty. Returns nothing when the player closes it. Throws `std::runtime_error` when it
-/// cannot be shown.
+/// have chosen before, else empty; `missing` are files chosen before that are not there now, which it names. Returns
+/// nothing when the player closes it. Throws `std::runtime_error` when it cannot be shown.
 [[nodiscard]] std::optional<GameFiles> ask_for_game_files(const std::filesystem::path &keys,
+                                                          const std::vector<std::filesystem::path> &missing,
                                                           const std::optional<SetupTrial> &trial);
 
 } // namespace sparks

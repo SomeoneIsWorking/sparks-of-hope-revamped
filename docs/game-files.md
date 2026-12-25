@@ -15,6 +15,7 @@ stay where they are and are only read.
 - **Order.** `--game=`, `--update=` and `--keys=` come first, then the choice kept from before, then the window. The window also opens
   with `--choose-files` and after Settings, Interface, GAME FILES. `SPARKS_GAME_FOLDER` and `SPARKS_KEY_FOLDER` skip all of it; the first
   may name one folder for each game, parted as in `PATH`.
+- **A file that is gone.** When a file chosen before is not there, the window says which, and so does the log.
 - **Files are judged by content.** A package's tickets name its titles without keys, so another game, an add-on or a second update is
   told before the keys are there. With all three the game is opened and its version compared with the known one (`src/known_build.h`).
 - **No CRC32 is computed.** It is for the player to compare; reading 8 GB would take long and other good copies exist.

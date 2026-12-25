@@ -14,8 +14,9 @@ Reported on GitHub in issue 1 on 2026-12-25, passed on by the user: version 0.1.
 Not reproduced on Fedora with the released AppImage and a home folder of its own: the choice is in `files.cfg` and the next start uses it,
 also after Game files was picked in the game's options, which asks once.
 
-What fits the report: the files' paths no longer lead anywhere at the next start (a drive that is not mounted yet, a path a file dialog lent
-for one run), or the port's folder in `~/.config` is not kept. The log in the report has nothing remembered of earlier runs, which speaks for the
-second, unless it is the first run's.
+The reporter's answer (2026-12-25): the same with the AppImage alone and through RecompLauncher, and `files.cfg` holds the right places. So the
+port's folder is kept. In 0.1.2 only two things then lead to the window: one of the three files is not there at that moment (a drive that is
+mounted only once something opens it, for example), or `files.choose` in `options.cfg` stays on. Neither is shown yet. 0.1.2 does not say which.
 
-The log now names the file the choice is kept in, how many games it has, and each chosen file that is not there. The reporter's next log tells.
+The next version does: the window names the file that is gone, and the log names the file the choice is kept in, how many games it has and
+each file that is not there. The reporter's next log tells.

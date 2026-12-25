@@ -32,9 +32,10 @@ void add(std::vector<OwnedGame> &games, OwnedGame game) {
 }
 
 /// Asks for one game's files, and keeps them beside those of the other game.
-std::optional<OwnedGame> ask_for_game(const Config &config, std::vector<KeptGame> kept) {
+std::optional<OwnedGame>
+ask_for_game(const Config &config, std::vector<KeptGame> kept, const std::vector<fs::path> &missing) {
   const fs::path keys = kept.empty() ? fs::path() : kept.back().files.keys;
-  const std::optional<GameFiles> files = ask_for_game_files(keys, config.setup_trial);
+  const std::optional<GameFiles> files = ask_for_game_files(keys, missing, config.setup_trial);
   if (!files) {
     return std::nullopt;
   }
@@ -56,9 +57,11 @@ std::vector<OwnedGame> find_kept(const Config &config, PlayerOptions &options) {
   const std::vector<KeptGame> kept = read_kept_games(config.files_file);
   lucent::info("files", "{} games were chosen before, by {}", kept.size(), config.files_file.string());
   std::vector<OwnedGame> games;
+  std::vector<fs::path> gone;
   for (const KeptGame &game : kept) {
     const std::vector<fs::path> missing = game.files.missing();
     for (const fs::path &file : missing) {
+      gone.push_back(file);
       lucent::warn("files", "a file chosen before is not there: {}", file.string());
     }
     if (missing.empty()) {
@@ -71,7 +74,7 @@ std::vector<OwnedGame> find_kept(const Config &config, PlayerOptions &options) {
   if (config.game.hidden && !config.setup_trial) {
     throw std::runtime_error("set SPARKS_GAME_FOLDER and SPARKS_KEY_FOLDER");
   }
-  std::optional<OwnedGame> chosen = ask_for_game(config, kept);
+  std::optional<OwnedGame> chosen = ask_for_game(config, kept, gone);
   if (!chosen) {
     return {};
   }
