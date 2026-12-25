@@ -83,3 +83,6 @@ asked once more, for 0.3.0, which has plan 0016, the way emulators draw on NVIDI
 
 0.3.0 is published since 2026-12-26 (`b5df8f4`). Lost on purpose, both packages leave `graphics-card-lost.log` beside `game.log` within seconds, with the
 result in it. Left: a player with an NVIDIA card who says whether it plays, or sends that file.
+
+GitHub issue 3 (2026-12-26): the same loss with 0.2.3 on Windows with a GeForce RTX 4060, at 24 s. Its trial too finds no shader that does it, 63 tried. To be
+tried with 0.3.0.

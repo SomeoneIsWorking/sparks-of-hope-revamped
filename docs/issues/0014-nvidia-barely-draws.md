@@ -55,3 +55,6 @@ play draw on AMD as before. Nobody here has an NVIDIA card: only the reporter ca
 The rest of the renderer was read for what an NVIDIA driver could take differently (descriptor sizes and alignments, lifetimes of views,
 formats, vertex input, memory types). That and the validation layer gave one more fault: a texture destroyed while it was still being copied
 (switchport's issue 0021), also corrected.
+
+0.2.3 on the reporter's GeForce RTX 4090 (Linux, 2026-12-25): the sound is right now and the game files are remembered (issue 0015); the picture is mostly
+as before. The log has no lost card. To be tried with 0.3.0, which draws NVIDIA cards with pipelines (plan 0016).
