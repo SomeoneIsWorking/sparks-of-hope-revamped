@@ -35,3 +35,13 @@ The fix is in switchport `e6d2293` (its issue 0019).
 
 The reporter's screenshot, later on the same day: 60 pictures a second, a blue sky with its bright particles, and none of the scenery.
 The same report has the port asking for the files at each start, issue 0015.
+
+## Not the storage buffers
+
+llvmpipe, with the same alignment of 16, draws the title right with and without that fix, so it is not what hides the title on NVIDIA.
+
+Vulkan's validation layer, run for the first time, has two complaints about the translated shaders at the title:
+
+- 22 compute shaders write to images without a format and do not declare the capability for it. A driver that drops these writes would lose what
+  compute shaders light and put together, and keep the sky and particles: the main suspect.
+- Every vertex shader declares 9 clip and cull distances, one more than the limit of 8.

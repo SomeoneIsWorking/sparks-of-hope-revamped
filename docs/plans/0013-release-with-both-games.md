@@ -19,7 +19,9 @@ Kingdom Battle was asked for in the same project (plan 0007). 0.2.0 is the first
 
 ## Left, in this order
 
-1. Kingdom Battle's sound at 60 and 30 pictures a second, and playing on through World 1 (plan 0007).
+1. Kingdom Battle's first battle of chapter 2 at 30 pictures a second, with its sound (plan 0007). Playing on through World 1 goes into a
+   later version.
+   The picture on NVIDIA cards (issue 0014) comes along if it is settled in time; otherwise the sound fix alone goes out as 0.1.3 first.
 2. Both packages through `release_signing.py build` from a clean tree at the last commit, and `tidy_cache.py release` again if code
    changed after `c2c5c43`. `docs/linux-package.md` and `docs/windows-package.md` have the commands.
 3. Both packages played: Sparks of Hope to a battle on the ROG Ally, Kingdom Battle to a battle on Fedora, and each once as the Windows
