@@ -71,3 +71,5 @@ Title 010067300059A000, update 1.9.589692. Read from its files, nothing run yet:
 - Full screen from the Options page, in a compositor nobody sees: 1280x720 to 1920x1080 and back, chosen with left and right.
 - Not reachable with the saves at hand, which end after the second battle: the page with its Credits row, and Donkey Kong Adventure.
 - Its findings have a repository of their own since 2026-12-25, `external/kingdom-battle-decomp`, and the port takes the addresses from there.
+- An update started from Kingdom Battle comes back to it through a one-time option instead of the environment, which the updater now gives back as
+  the program first had it. Hidden runs of 2026-12-25 with both games: the start with `title.resume` played Kingdom Battle, the next one asked.

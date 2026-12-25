@@ -4,7 +4,6 @@
 
 #include "switchport/loader/game_packages.h"
 
-#include <SDL3/SDL_stdinc.h>
 #include <lucent/log.h>
 
 #include <algorithm>
@@ -12,7 +11,6 @@
 #include <format>
 #include <future>
 #include <stdexcept>
-#include <string>
 #include <utility>
 #include <vector>
 
@@ -35,11 +33,15 @@ chooser::Shown show(const OwnedGame &game) {
 } // namespace
 
 const OwnedGame *GameChoice::make() {
+  const bool resumes = options_.resume.get();
+  options_.resume.set(false);
   const OwnedGame *game = nullptr;
   if (!config_.title.empty()) {
     game = &named();
   } else if (games_.size() == 1) {
     game = games_.data();
+  } else if (resumes) {
+    game = &games_[played_last()];
   } else {
     game = pick();
   }
@@ -59,6 +61,13 @@ const OwnedGame &GameChoice::named() const {
   return *game;
 }
 
+std::size_t GameChoice::played_last() const {
+  const auto last = std::ranges::find(games_, options_.last_title.get(), [](const OwnedGame &game) {
+    return place_of(*game.title);
+  });
+  return last == games_.end() ? 0 : static_cast<std::size_t>(last - games_.begin());
+}
+
 const OwnedGame *GameChoice::pick() {
   if (config_.game.hidden && !config_.chooser_trial) {
     throw std::runtime_error("a hidden run with both games names one with SPARKS_TITLE");
@@ -73,17 +82,9 @@ const OwnedGame *GameChoice::pick() {
   for (std::future<chooser::Shown> &game : loading) {
     shown.push_back(game.get());
   }
-  const auto last = std::ranges::find(games_, options_.last_title.get(), [](const OwnedGame &game) {
-    return place_of(*game.title);
-  });
-  const std::ptrdiff_t first = last == games_.end() ? 0 : last - games_.begin();
-  chooser_.emplace(std::move(shown), static_cast<std::size_t>(first), options_, kProduct, config_.chooser_trial);
+  chooser_.emplace(std::move(shown), played_last(), options_, kProduct, config_.chooser_trial);
   const std::optional<std::size_t> picked = chooser_->run();
   return picked ? &games_[*picked] : nullptr;
-}
-
-void name_for_restart(const Title &title) {
-  SDL_setenv_unsafe("SPARKS_TITLE", std::string(title.word).c_str(), 1);
 }
 
 } // namespace sparks

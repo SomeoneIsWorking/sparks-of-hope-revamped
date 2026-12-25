@@ -102,7 +102,8 @@ int run(sparks::Config config) {
       break;
     }
     if (updates && updates->wants_restart()) {
-      sparks::name_for_restart(title);
+      options.resume.set(true);
+      static_cast<void>(options.update());
       break;
     }
     if (game.graphics().presented() >= kWorkingPictures) {

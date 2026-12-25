@@ -15,7 +15,8 @@ colour (the shared Slant Stage format). A player with one game never sees it.
 
 - **Which game.** `--title=` names one, then `SPARKS_TITLE`; the words are `sparks-of-hope` and `kingdom-battle`. `--game`, `--update` and
   `--keys` name one by its files, as RecompLauncher does. Otherwise the choice opens when there are two, on the game played last.
-- **A restart into a new version** sets `SPARKS_TITLE` for the new process, so it plays the same game without asking.
+- **A restart into a new version** leaves `title.resume` in the options, so the next start plays the same game without asking, once. The
+  updater gives the new version the environment the old one was first given, so nothing can be handed over there.
 - **Pictures** are the games' own, read at each start and kept nowhere. Sparks of Hope has the key art of its menu of stories, Kingdom
   Battle a picture from its museum; both have their wordmark. A game whose pictures cannot be read has a plain tile, and the log says why.
 - **Sizes.** The scene covers a chosen panel at one size that a new choice does not change; it grows only while the picked panel opens to

@@ -5,13 +5,14 @@
 #include "game_library.h"
 #include "player_options.h"
 
+#include <cstddef>
 #include <optional>
 #include <span>
 
 namespace sparks {
 
-/// Which of the player's games this run plays: the one the command line or the environment names, the only one, or the
-/// one they pick.
+/// Which of the player's games this run plays: the one the command line or the environment names, the only one, the one
+/// an update interrupted, or the one they pick.
 class GameChoice {
 public:
   /// The three outlive this.
@@ -27,6 +28,8 @@ public:
 
 private:
   [[nodiscard]] const OwnedGame &named() const;
+  /// The place in `games_` of the game played last; the first when it is gone.
+  [[nodiscard]] std::size_t played_last() const;
   [[nodiscard]] const OwnedGame *pick();
 
   const Config &config_;
@@ -34,8 +37,5 @@ private:
   std::span<const OwnedGame> games_;
   std::optional<chooser::GameChooser> chooser_;
 };
-
-/// Makes the next start play this game without asking. For the restart into a new version, which keeps the environment.
-void name_for_restart(const Title &title);
 
 } // namespace sparks

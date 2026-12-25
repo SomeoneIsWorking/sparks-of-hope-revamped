@@ -90,6 +90,8 @@ public:
   Option<bool> bottom_confirms{"button.bottom_confirms", false};
   /// The place among `titles()` of the game played last, which the choice of games starts at.
   Option<long> last_title{"title.last", 0};
+  /// The next start plays that game without asking: it is the restart into a new version.
+  Option<bool> resume{"title.resume", false};
 
   /// Keeps what changed since the last call; true if anything did. For the main thread.
   [[nodiscard]] bool update();
@@ -104,6 +106,7 @@ private:
     action(look_for_updates);
     action(bottom_confirms);
     action(last_title);
+    action(resume);
   }
 
   std::filesystem::path file_;
