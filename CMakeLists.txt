@@ -1,10 +1,21 @@
 cmake_minimum_required(VERSION 3.24)
-project(sparks_of_hope VERSION 0.1.2 LANGUAGES C CXX)
+project(sparks_of_hope VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+# Functions and lines are enough for the stack of a crash.
+set(line_tables "-g1")
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  set(line_tables "-gline-tables-only")
+endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  string(APPEND line_tables " -gz=zstd")
+endif()
+foreach(language IN ITEMS C CXX ASM)
+  set(CMAKE_${language}_FLAGS_RELWITHDEBINFO "-O2 ${line_tables} -DNDEBUG" CACHE STRING "" FORCE)
+endforeach()
 
 # The updater unpacks a ZIP on Windows.
 if(WIN32)
