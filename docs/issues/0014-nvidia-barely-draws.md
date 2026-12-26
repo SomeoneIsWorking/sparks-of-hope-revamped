@@ -83,4 +83,4 @@ these cards up to 0.2.3. The games read their vertices' places through such buff
 where nobody has such a card.
 
 Two cards now draw with 0.3.0: this one on Windows and the RTX 4090 on Linux. Not tried: long sessions, later parts of the games, other cards. Open until the reporter of issue 1 has
-tried a version after 0.3.0. Left to do: `objects` must never use that pair on NVIDIA's driver (plan 0016).
+tried 0.4.0. Left to do: `objects` must never use that pair on NVIDIA's driver (plan 0016).
