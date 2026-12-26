@@ -20,3 +20,4 @@ The user's ideas (2026-12-26). Nobody here has an NVIDIA card, so the fault of i
   both is not checked.
 - The second way of drawing also serves drivers without shader objects, and the validation layer sees what shaders read only with it (switchport
   `docs/nvn.md`). Dropping it costs both, so a fix may instead only change what NVIDIA cards get by default.
+- The user wants the phone try done (2026-12-26).
