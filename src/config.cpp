@@ -232,8 +232,10 @@ Config read_config(std::span<char *const> arguments) {
   }
   config.game.shader_folder = lucent::config::text("SHADER_FOLDER");
   if (const std::string &use = lucent::config::text("SHADER_USE"); !use.empty()) {
-    config.game.shader_use =
-        use == "pipelines" ? switchport::nvn::ShaderUse::Pipelines : switchport::nvn::ShaderUse::Objects;
+    config.game.shader_use = switchport::nvn::shader_use_named(use);
+    if (!config.game.shader_use) {
+      throw std::runtime_error("SPARKS_SHADER_USE is objects, pipelines or plain, not " + use);
+    }
   }
   config.game.sound_folder = lucent::config::text("SOUND_FOLDER");
   for (const auto place : std::views::split(lucent::config::text("WATCH"), ',')) {

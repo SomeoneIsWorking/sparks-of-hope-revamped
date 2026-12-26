@@ -28,15 +28,27 @@ version, touch or storage. Correct drawing there with the Card trial is enough, 
 
 ## Progress
 
-The work is on switchport's branch `plain-way`, not yet on its `main` and not pinned here.
+Built and landed on 2026-12-26 in switchport (`docs/nvn.md`, Three ways to the driver) and pinned here: `SPARKS_SHADER_USE=plain` on any card. It is chosen by
+itself only where a driver lacks what the other ways need. **Open: the user's decision whether it becomes the default on NVIDIA cards.** They keep `pipelines`
+until then, because the cost is more than the tenth that was set as the limit.
 
-- Done: the phone's driver has been compared with all that `pipelines` needs. Its full list is switchport's `docs/cards/adreno-722.json`, so the phone is
-  not needed for that any more. Beyond the two gaps above it lacks 64-bit numbers in shaders, the smallest-LOD and residency features and 8 samples, and
-  its limits are smaller: 128 MB for a storage buffer, 64 bytes of alignment for buffers, 64 KB for a uniform buffer.
-- Written: `ShaderUse::Plain`. The state goes into the pipelines, each memory pool has a copy on the card, and what the program flushed and what
-  shaders wrote is copied each batch. The device opens with the phone's features and limits only.
-- Done: the Card trial runs that way with the renderer's own parts and looks at the results (memory changed by both sides over 40 batches, a draw with
-  vertices, blending, a channel mask). It passes on the phone and on the Radeon, where the validation layer reports nothing about it.
-- To do: the games themselves that way, under the validation layer; the same frames as the present ways; pipelines and compile time in a title, a world
-  and a battle; the cost; the default on NVIDIA.
-- Not verified on the phone: textures, depth, indexed and indirect draws, texel buffers. On NVIDIA: nothing, nobody here has such a card.
+- **What the phone has** is in switchport's `docs/cards/adreno-722.json`. In the plain way every card is held to its features and limits.
+- **Drawing on the Radeon.** Sparks of Hope: title, world, battle, 19 changes of the resolution, 4K. Kingdom Battle: start, title, opening, World 1-1,
+  the resolution changed there. Still screens are the same to the last pixel in all three ways; moving scenes were compared by eye.
+- **Validation layer:** the same four reports as `pipelines`, none of the plain way's own: number formats read through the wrong kind of texel buffer
+  (`format-07753`, three kinds of command) and, in Kingdom Battle, a smooth filter on whole numbers (`magFilter-04553`). Both are in what the ways share and still open.
+- **Pipelines:** no more than before. Title 93, world 326, battle 363; about 0.37, 1.15 and 1.25 s of compiling with an empty driver cache, either way.
+- **Cost** against `pipelines`, Ryzen 7 5700X and Radeon RX 6700 XT, two starts each, per picture:
+
+  | | Instructions, whole process | Renderer's thread busy |
+  |---|---|---|
+  | World | 140 to 153 million (+9%) | 4.1-4.6 to 7.5-7.7 ms |
+  | Battle | 154 to 171 million (+11%) | 5.5-7.0 to 7.6-11.1 ms |
+  | Kingdom Battle 1-1 | 130 to 143 million (+10%) | 4.9-7.6 to 8.1-9.1 ms |
+
+  The game stays at 60 pictures a second here, and nearly all come evenly. In one of six starts in the plain way in a battle it fell to 47 for some seconds, which did not
+  come again. The renderer has its own thread, so a processor with room does not show the cost and a weak one may.
+- **Why it costs:** the games write meshes without telling the driver, so all memory in use has to be compared once a picture. Comparing less would miss changes.
+- **The phone:** the Card trial passes there: memory changed by both sides, vertices, blending, a channel mask. Not tried on it: textures, depth, indexed and indirect
+  draws, texel buffers.
+- **NVIDIA:** not tried, nobody here has such a card.

@@ -46,6 +46,9 @@ Read first
   proves the setting took. Compare the same scene.
 - If objects works, stop and tell me: which driver version it works with is a
   valuable answer. If pipelines fails too, report that first.
+- Run once with SPARKS_SHADER_USE=plain as well. It uses far fewer features
+  and copies the memory instead of sharing it. If only plain works, the fault
+  is in what it leaves out: say so, that answer is valuable too.
 
 2. Narrow it down
 - Lost card: read game.log and graphics-card-lost.log. The driver's account of
