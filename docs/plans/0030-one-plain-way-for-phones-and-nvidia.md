@@ -28,7 +28,7 @@ version, touch or storage. Correct drawing there with the Card trial is enough, 
 
 ## Progress
 
-Built and landed on 2026-12-26 in switchport (`docs/nvn.md`, Three ways to the driver) and pinned here: `SPARKS_SHADER_USE=plain` on any card. It is chosen by
+Built and landed on 2026-12-26 in switchport (`docs/nvn.md`, Four ways to the driver) and pinned here: `SPARKS_SHADER_USE=plain` on any card. It is chosen by
 itself only where a driver lacks what the other ways need. NVIDIA cards keep `pipelines` as their default: it draws for the one player who reported on it
 (issue 0014), and `plain` costs about a tenth more. `plain` stays a choice for cards where `pipelines` does not draw. Decided by the coordinating session on
 2026-12-26, since the user had no preference; to be looked at again when a card on Windows is reported on.

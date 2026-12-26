@@ -40,6 +40,7 @@ re-harness; this file holds only this repository's facts.
 - `SPARKS_ARGUMENTS="-word -word"` is the program's command line; the words it knows are in the decomp's `docs/notes/command-line.md`.
 - `SPARKS_WATCH=main+0x1234,...` logs the arguments each time the program reaches those places.
 - `SPARKS_SHADER_USE=pipelines` draws as on NVIDIA cards, with pipelines and descriptor sets, `objects` as on the others,
+  `objects-sets` with shader objects and descriptor sets, which `objects` means on NVIDIA cards,
   `plain` with nothing a phone's driver lacks, the program's memory copied (`docs/plans/0030-one-plain-way-for-phones-and-nvidia.md`).
 - `SPARKS_SHADER_FOLDER=<folder>` keeps every shader as SPIR-V, named by hash and stage; `/draws` lists one frame's
   draws with their shaders and textures, and `/texture?at=<address>&before=<shader hash>&layer=<n>` returns a texture's

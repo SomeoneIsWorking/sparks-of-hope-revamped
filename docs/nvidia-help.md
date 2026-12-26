@@ -11,7 +11,7 @@ The missing picture is explained since 2026-12-26, thanks to GitHub user Lexyana
 still wanted for, and for cards other than the RTX 3080 and RTX 4090.
 
 - Linux with NVIDIA's own driver is the easiest: the port is built and run on the same system.
-- The Windows version is built on Linux. On a Windows PC the release shows the fault with `SPARKS_SHADER_USE=objects` set, and a changed version
+- The Windows version is built on Linux. On a Windows PC the release shows the fault up to 0.4.0 with `SPARKS_SHADER_USE=objects` set, and a changed version
   needs a Linux build, for example in WSL.
 - Game files, keys, saves, recorded shaders and memory dumps stay on the PC they are on. Text logs are enough; look through them for private
   folder names before posting.
@@ -36,7 +36,7 @@ Read first
 - docs/issues/0014-nvidia-barely-draws.md, docs/issues/0020-graphics-card-lost.md
   and docs/plans/0016-another-renderer-for-nvidia.md: what is seen and what is
   already ruled out. Do not repeat that work.
-- external/switchport/docs/nvn.md, "Two ways to the driver" and "A lost
+- external/switchport/docs/nvn.md, "Four ways to the driver" and "A lost
   graphics card"; external/switchport/docs/issues/0024-lost-graphics-card.md.
 - AGENTS.md lists the settings and the control channel. Parts of it are about
   the maintainer's own PCs; skip those.
@@ -45,7 +45,8 @@ Read first
 - Clone with submodules. On Linux ./run.sh builds and starts the port. On
   Windows start with the release from the project's releases page.
 - Note card, driver version, system and port version.
-- Run once with SPARKS_SHADER_USE=pipelines and once with
+- Use release 0.4.0 for this: later versions never use the failing pair on
+  an NVIDIA card. Run once with SPARKS_SHADER_USE=pipelines and once with
   SPARKS_SHADER_USE=objects. The log says "shaders are used as ...", which
   proves the setting took. Compare the same scene.
 - If objects works, stop and tell me: which driver version it works with is a

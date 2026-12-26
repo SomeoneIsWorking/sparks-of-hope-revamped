@@ -20,7 +20,7 @@ where Ryujinx uses pipelines and descriptor sets, which are known to work on NVI
 
 ## Progress
 
-- Way 1 is written (switchport `docs/nvn.md`, Two ways to the driver) and chosen on NVIDIA's driver by itself. `SPARKS_SHADER_USE=pipelines` has it on any
+- Way 1 is written (switchport `docs/nvn.md`, Four ways to the driver) and chosen on NVIDIA's driver by itself. `SPARKS_SHADER_USE=pipelines` has it on any
   card. On an AMD card both games draw with it as with the other way, and skip no draw.
 - The validation layer sees with it what shaders read, and found two things: textures of another kind than the shader reads, corrected
   for both ways, and buffers of whole numbers read as fractions, which Ryujinx does too.
@@ -34,4 +34,7 @@ where Ryujinx uses pipelines and descriptor sets, which are known to work on NVI
 
 - The first card on Windows: a GeForce RTX 3080 plays with 0.3.0 (Lexyana82, GitHub issue 4, 2026-12-26). Taken apart there, shader objects fail only together with descriptor buffers
   (issue 0014). So both parts of `pipelines` go around the fault, and one would do.
-- Next: on NVIDIA's driver `objects` gets descriptor sets, the ones `pipelines` has, choosable on any card. `pipelines` stays the default there.
+- Since 2026-12-26 `SPARKS_SHADER_USE=objects-sets` draws with shader objects and descriptor sets on any card, and `objects` means the same on NVIDIA's driver, so the pair that fails is
+  never used there. Not in 0.4.0. Both games draw as before with it on a Radeon RX 6700 XT; no NVIDIA card has tried it. `pipelines` stays the default there.
+- What it could give a player with an NVIDIA card: no pause for compiling a pipeline when a new scene is first drawn. No such player has complained of those pauses, so it is worth a
+  test only by someone who offers one. It becomes the default there only after long sessions on several cards.
