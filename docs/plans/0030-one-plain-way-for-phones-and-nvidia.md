@@ -1,7 +1,7 @@
 ---
 id: 0030
 title: One plain way of drawing for phones and NVIDIA cards
-status: planned
+status: in-progress
 created: 2026-12-26
 ---
 
@@ -18,6 +18,8 @@ What the phone tried (Adreno 722, plan 0023) lacks that `pipelines` needs:
 2. Both ways to share the program's memory with the card (VK_EXT_map_memory_placed, VK_EXT_external_memory_host): the renderer then needs its own copy
    and has to know what the program changed. The largest part, and it costs speed.
 
-Both are chosen by what a driver has, never by a card's name. NVIDIA cards keep the shared memory, which their drivers offer.
+The user made it plain the same day: NVIDIA cards draw exactly as the phone does, its way with memory included, even where their driver offers more. So
+there is one plain way with the phone's features only, the default on NVIDIA cards and on any driver that lacks the rest. It can be chosen on every card,
+which lets it be proven and measured here on a Radeon.
 
 The drawing alone is not a phone version: the program, the .NET libraries, storage and touch are untried on Android.
