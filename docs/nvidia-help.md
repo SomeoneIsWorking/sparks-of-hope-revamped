@@ -4,7 +4,11 @@ For someone with an NVIDIA card, their own copy of a game and an AI coding agent
 
 The port can hand its work to a Vulkan driver in two ways, `objects` (shader objects and descriptor buffers) and `pipelines`. On NVIDIA cards
 `objects` loses the card on Windows and leaves out most of the picture on Linux. Since 0.3.0 those cards get `pipelines`, which goes around the
-fault without explaining it.
+fault.
+
+The missing picture is explained since 2026-12-26, thanks to GitHub user Lexyana82: with shader objects and descriptor buffers together, NVIDIA's driver
+621.47 gives a vertex shader zeros from a uniform texel buffer (issue 0014). Whether the lost card has the same cause is not proven. That is what help is
+still wanted for, and for cards other than the RTX 3080 and RTX 4090.
 
 - Linux with NVIDIA's own driver is the easiest: the port is built and run on the same system.
 - The Windows version is built on Linux. On a Windows PC the release shows the fault with `SPARKS_SHADER_USE=objects` set, and a changed version
@@ -15,7 +19,7 @@ fault without explaining it.
 ## The prompt
 
 ```text
-Help me find and fix a graphics fault that only NVIDIA cards show, in
+Help me find why some NVIDIA cards stop answering, a fault that shows in
 https://github.com/SomeoneIsWorking/sparks-of-hope-revamped
 I have an NVIDIA card and my own game files. Ask me where they are.
 
@@ -55,9 +59,10 @@ Read first
   the fault, the command it had reached and the trial's result are there.
 - Missing picture: compare /draws and /frame of the control channel for the
   same scene in both ways, and find the first draw that differs.
-- The two ways differ in two things, shader objects and descriptor buffers.
-  Find which one is at fault, for example by trying pipelines with descriptor
-  buffers. Change one thing at a time and keep a table of the results.
+- The missing picture comes from shader objects and descriptor buffers used
+  together; either one alone is fine (issue 0014). Find out whether the lost
+  card needs that pair too: try each alone, change one thing at a time and
+  keep a table of the results.
 - Then make a small Vulkan program without any game data that shows it.
 
 3. Fix

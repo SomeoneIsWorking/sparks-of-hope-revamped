@@ -31,3 +31,7 @@ where Ryujinx uses pipelines and descriptor sets, which are known to work on NVI
 
 - The first report that names a card: the picture of the start of the game is there on a GeForce RTX 4090 under Linux, whose player was asked to try 0.3.0 (issue 0014,
   2026-12-26). Neither a log nor the version came with it. Left: later parts of the game, and any NVIDIA card on Windows.
+
+- The first card on Windows: a GeForce RTX 3080 plays with 0.3.0 (Lexyana82, GitHub issue 4, 2026-12-26). Taken apart there, shader objects fail only together with descriptor buffers
+  (issue 0014). So both parts of `pipelines` go around the fault, and one would do.
+- Next: on NVIDIA's driver `objects` gets descriptor sets, the ones `pipelines` has, choosable on any card. `pipelines` stays the default there.

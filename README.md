@@ -19,7 +19,7 @@ What does not, or is not known yet:
 - a place nobody has recorded yet can stutter the first time, while its code and shaders are translated for the PC
 - a real Windows PC: one player reports that 0.1.2 runs well on Windows 11 with AMD graphics; the tests of each version are under Wine
 - NVIDIA graphics on Windows: up to 0.2.3 the graphics card stopped answering at the start. Since 0.3.0 the port drives NVIDIA cards in another
-  way, which no NVIDIA card has tried yet
+  way. One player each on Windows (RTX 3080) and Linux (RTX 4090) confirms that the picture is right
 - Intel graphics
 
 [docs/project-state.md](docs/project-state.md) has the exact state.

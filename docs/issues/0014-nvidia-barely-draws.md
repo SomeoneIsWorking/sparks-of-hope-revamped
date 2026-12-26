@@ -64,3 +64,23 @@ right. The answer does not repeat the version and has no log. So one card, a GeF
 likely with `pipelines`, NVIDIA's default since 0.3.0. Later parts of the game are not reported on. Open until a log or a second player confirms it.
 
 Three smaller remarks came with it: shadows at a distance (issue 0025), the edges of the screen (issue 0031) and no way to quit (plan 0032).
+
+## The cause
+
+Found by GitHub user Lexyana82 (GitHub issue 4, 2026-12-26) with 0.3.0 on a GeForce RTX 3080, driver 621.47, Windows 10 build 19045. The published version draws the
+title and play right there with `pipelines`. With the two halves of `objects` taken apart:
+
+| Shaders | What they read | Picture |
+|---|---|---|
+| pipelines | descriptor sets | right |
+| pipelines | descriptor buffers | right |
+| shader objects | descriptor sets | right |
+| shader objects | descriptor buffers | wrong |
+
+A small Vulkan program without game data shows the fault by itself: a uniform texel buffer (RGBA32UI) read in a vertex shader gives zeros, only with shader objects and
+descriptor buffers together. NVIDIA's forum has the same for another card and driver (thread 392275). So it is a fault of NVIDIA's driver with that pair, which the port used on
+these cards up to 0.2.3. The games read their vertices' places through such buffers, so most of the picture is gone. The measurements are the player's and have not been repeated here,
+where nobody has such a card.
+
+Two cards now draw with 0.3.0: this one on Windows and the RTX 4090 on Linux. Not tried: long sessions, later parts of the games, other cards. Open until the reporter of issue 1 has
+tried a version after 0.3.0. Left to do: `objects` must never use that pair on NVIDIA's driver (plan 0016).

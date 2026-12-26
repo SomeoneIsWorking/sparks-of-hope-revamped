@@ -89,3 +89,8 @@ tried with 0.3.0.
 
 On Linux a GeForce RTX 4090 draws the start of the game since its player was asked to try 0.3.0 (issue 0014, 2026-12-26). That card never lost the device, so
 it says nothing about this fault. Windows is still unknown.
+
+GitHub issue 4 (Lexyana82, 2026-12-26): 0.3.0 plays on Windows 10 with a GeForce RTX 3080, driver 621.47: the first NVIDIA card on Windows that does. The missing picture of issue 0014 is a driver fault
+with shader objects and descriptor buffers together. The lost card may come from the same pair: zeros in place of addresses or sizes could make it write anywhere. That is likely and not
+proven, and Lexyana82 says so too. 0.1.1 played 22 s with the pair, which fits a shader that reads such a buffer later on. The three cards that were lost (RTX 5070 Ti, 3050 and 4060) have not
+been reported on with 0.3.0.

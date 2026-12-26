@@ -52,4 +52,4 @@ itself only where a driver lacks what the other ways need. NVIDIA cards keep `pi
 - **Why it costs:** the games write meshes without telling the driver, so all memory in use has to be compared once a picture. Comparing less would miss changes.
 - **The phone:** the Card trial passes there: memory changed by both sides, vertices, blending, a channel mask. Not tried on it: textures, depth, indexed and indirect
   draws, texel buffers.
-- **NVIDIA:** `plain` is not tried, nobody here has such a card.
+- **NVIDIA:** `plain` is not tried, nobody here has such a card. `pipelines` draws on an RTX 4090 under Linux and an RTX 3080 under Windows (issue 0014), so `plain` is not needed there.
