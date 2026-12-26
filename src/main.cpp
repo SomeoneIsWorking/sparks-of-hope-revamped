@@ -151,6 +151,9 @@ int run(sparks::Config config) {
       player->set_bottom_is_a(options.bottom_confirms.get());
       player->update();
     }
+    if (controller.take_confirm()) {
+      part->skip_opening();
+    }
     if (game.graphics().stopped()) {
       throw LostCard(config.game.history_folder, config.log_file);
     }

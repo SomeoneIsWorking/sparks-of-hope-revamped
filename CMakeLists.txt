@@ -64,6 +64,7 @@ add_executable(sparks-of-hope
   src/sparks_of_hope/film_player.cpp
   src/sparks_of_hope/game_text.cpp
   src/sparks_of_hope/life_cycle.cpp
+  src/sparks_of_hope/opening.cpp
   src/sparks_of_hope/picture_size.cpp
   src/sparks_of_hope/script_nodes.cpp
   src/sparks_of_hope/settings_menu.cpp

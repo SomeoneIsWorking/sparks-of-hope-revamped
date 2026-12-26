@@ -30,6 +30,8 @@ public:
   virtual void limit_frames(float pictures_per_second) = 0;
   /// Which pictures of buttons the game shows, and whether the bottom button is its A.
   virtual void show_buttons(bool xbox, bool bottom_is_a) = 0;
+  /// Ends what plays before the title, for a game where the port can.
+  virtual void skip_opening() {}
   /// What the game is doing, such as "main menu" or "playing"; "unknown" for a game whose stages the port does not
   /// know.
   [[nodiscard]] virtual std::string_view stage() const {

@@ -9,7 +9,7 @@ The original game, update 1.6.2225577, on a Switch in docked mode.
 | ID | Capability | State | Depends on | Goals | Evidence or gap |
 |---|---|---|---|---|---|
 | S001 | The game loads from the player's files and reaches its first draw | verified | none | G001 | Warning screen, `tools/run_hidden.py --seconds 60` and `/frame` |
-| S002 | Title screen with correct colours | verified | S001 | G001 | `tools/run_hidden.py --seconds 90` and `/frame`: films, logo, prompt; judged by eye, not beside a console |
+| S002 | Title screen with correct colours | verified | S001 | G001 | `tools/run_hidden.py --seconds 90` and `/frame`: films, logo, prompt; judged by eye, not beside a console; one press skips what comes before it (`docs/opening.md`) |
 | S003 | Peach's Castle opening, walking around | verified | S002 | G001 | New file, then the control channel: walking, camera, coins; judged by eye. |
 | S004 | First battle | verified | S003 | G001 | Beacon Beach's first battle won through the control channel: aiming, technique, enemy turns, explosion, rewards, back to the map; judged by eye, without sound |
 | S005 | Sound | partial | S001 | G001 | Fedora, the game's stream recorded: title music and the beach without gaps or clipping, 5.1 stream; the skill tree is silent because the game stops its own streams there and hands over zeros, with no call refused (`--debug audio,ipc`), not compared with a console; not listened to |
