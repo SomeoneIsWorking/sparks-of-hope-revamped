@@ -76,9 +76,9 @@ inline constexpr std::array kIdentities{
     Identity{.name = "P3", .place = kFirstAdded + 2},
 };
 
-/// A card with more choices than this has two faces, which both say the current choice, to save space. The game reads
-/// a card's words again only when its face changes.
-inline constexpr std::size_t kMostFaces = 3;
+/// A card with more choices than this has two faces, which both say the current choice, and no bar of positions, to
+/// save space. The game reads a card's words again only when its face changes.
+inline constexpr std::size_t kMostFaces = 4;
 
 /// The parts of an entry's words, in the second half of their identifiers.
 inline constexpr std::uint64_t kTitle = 1;
@@ -193,6 +193,22 @@ void number_texts(std::string &text) {
   }
 }
 
+/// Leaves out the spaces around the equals signs of the fields.
+void close_up(std::string &text) {
+  constexpr std::string_view kSpaced = " = ";
+  std::string closed;
+  closed.reserve(text.size());
+  for (std::size_t from = 0; from < text.size();) {
+    const std::size_t at = std::min(text.find(kSpaced, from), text.size());
+    closed.append(text, from, at - from);
+    if (at < text.size()) {
+      closed += '=';
+    }
+    from = at + kSpaced.size();
+  }
+  text = std::move(closed);
+}
+
 /// Makes a text fit a page by leaving out what the game does not need of it.
 bool shorten(std::string &text, std::size_t size) {
   leave_out(text, size, kNote, kNoteEnd, {});
@@ -212,11 +228,19 @@ bool shorten(std::string &text, std::size_t size) {
   if (text.size() > size) {
     number_cards(text);
   }
+  if (text.size() > size) {
+    close_up(text);
+  }
   return text.size() <= size;
 }
 
 bool is_folded(const Setting &entry) {
   return entry.choices.size() > kMostFaces;
+}
+
+/// How many positions the bar of a card has. A card with a state, or with more choices than faces, has none.
+std::size_t positions_of(const Setting &entry) {
+  return is_folded(entry) || entry.act ? 0 : entry.choices.size();
 }
 
 std::size_t faces_of(const Setting &entry) {
@@ -365,7 +389,7 @@ std::string SettingsMenu::written(Setting::Section section) const {
                          entry + 1,
                          kIdentities.at(entry).name,
                          text_line(entry, kTitle),
-                         faces);
+                         positions_of(entries_[entry]));
     for (const auto &[name, part] :
          {std::pair("myGaugeDescriptions", kDescriptions), std::pair("myActiveTexts", kNames)}) {
       added += std::format("{}\r\n{{\r\n", name);

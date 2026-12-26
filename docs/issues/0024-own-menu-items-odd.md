@@ -1,7 +1,7 @@
 ---
 id: 0024
 title: The port's own menu items feel odd
-status: open
+status: investigating
 symptom: looking for a new version is shown like a toggle switch, and 1440p comes before 1080p in the list of resolutions
 state_items: [S011, S018]
 tags: [menu, options]
@@ -17,3 +17,8 @@ Reported by the user on 2026-12-26 from playing; the device was not named.
 
 The user's decision the same day: the port's menus are not limited to the kinds of items the game's menu has; the menu is extended where an item needs
 it.
+
+Cause of the last two: a card with more than three choices had two faces to save room in the list, and its bar showed which face was up, so the first and
+the third choice looked the same. The version check used two faces to refresh its words, which looked like a switch.
+
+Done: the resolutions have a position each, in order. The language and the version check have no bar. Left: a button for the version check.
