@@ -14,3 +14,6 @@ Reported by the user on 2026-12-26 from playing; the device was not named.
 - The port's items do not sit well among the game's own.
 - The version check is an action but looks and works like a switch.
 - The resolutions are out of order: 1440p is listed before 1080p.
+
+The user's decision the same day: the port's menus are not limited to the kinds of items the game's menu has; the menu is extended where an item needs
+it.
