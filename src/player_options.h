@@ -80,7 +80,7 @@ public:
   Option<bool> full_screen{"fullscreen", false};
   /// The most pictures a second.
   Option<long> frame_rate{"frame.limit", 60};
-  /// The height of the pictures the game draws, from its next start on.
+  /// The height of the pictures the game draws, from one of its next ones on.
   Option<long> picture_lines{"picture.lines", kConsoleLines};
   /// The number of a `GameLanguage` or `kComputerLanguage`, from the game's next start on.
   Option<long> language{"game.language", kComputerLanguage};

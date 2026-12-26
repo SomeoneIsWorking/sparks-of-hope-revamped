@@ -28,6 +28,8 @@ public:
 
   /// The most pictures a second, from the game's next one on.
   virtual void limit_frames(float pictures_per_second) = 0;
+  /// How many lines the game's pictures have, from one of the next ones on where the port can.
+  virtual void size_pictures(long lines) = 0;
   /// Which pictures of buttons the game shows, and whether the bottom button is its A.
   virtual void show_buttons(bool xbox, bool bottom_is_a) = 0;
   /// Ends what plays before the title, for a game where the port can.

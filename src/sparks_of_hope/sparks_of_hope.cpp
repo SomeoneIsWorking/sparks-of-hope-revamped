@@ -23,7 +23,6 @@ namespace {
 /// The repairs made before anything else changes the program.
 switchport::Game &repair(const TitleSetup &setup) {
   set_engine_workers(setup.game, setup.workers);
-  set_picture_size(setup.game, setup.options.picture_lines.get());
   repair_film_player(setup.game);
   repair_battle_groups(setup.game);
   repair_collector_threads(setup.game);
@@ -36,10 +35,16 @@ public:
       : menu_(repair(setup), port_settings(setup.options, setup.game.languages(), setup.updates)),
         pages_(setup.game, menu_.list_rules()), words_(setup.game, menu_.texts()),
         limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
-        buttons_(setup.game, button_pictures()), life_(setup.game), opening_(setup.game, life_) {}
+        buttons_(setup.game, button_pictures()), life_(setup.game), opening_(setup.game, life_),
+        size_(setup.game.process(),
+              prepare_picture_size(setup.game, setup.options.picture_lines.get()),
+              setup.options.picture_lines.get()) {}
 
   void limit_frames(float pictures_per_second) override {
     limit_.set(pictures_per_second);
+  }
+  void size_pictures(long lines) override {
+    size_.set(lines);
   }
   void show_buttons(bool xbox, bool bottom_is_a) override {
     buttons_.show({.xbox = xbox, .bottom_is_a = bottom_is_a});
@@ -62,6 +67,7 @@ private:
   snowdrop::ButtonPictures buttons_;
   LifeCycle life_;
   Opening opening_;
+  snowdrop::PictureSize size_;
 };
 
 } // namespace

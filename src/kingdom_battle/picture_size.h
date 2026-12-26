@@ -1,10 +1,13 @@
 #pragma once
 
+#include "snowdrop/picture_size.h"
+
 #include "switchport/game/game.h"
 
 namespace sparks::kingdom_battle {
 
-/// Makes the engine draw pictures of so many lines, 16 to 9; before the game starts.
-void set_picture_size(switchport::Game &game, long lines);
+/// Prepares the program for pictures of any size, with `lines` from the start, and returns where the sizes are;
+/// before the game starts.
+[[nodiscard]] snowdrop::PictureSize::Places prepare_picture_size(switchport::Game &game, long lines);
 
 } // namespace sparks::kingdom_battle

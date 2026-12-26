@@ -73,6 +73,7 @@ private:
 /// Gives the options to those who follow them while the game runs.
 void apply(const sparks::PlayerOptions &options, sparks::TitlePart &part, switchport::host::Window *window) {
   part.limit_frames(static_cast<float>(options.frame_rate.get()));
+  part.size_pictures(options.picture_lines.get());
   if (window != nullptr) {
     window->set_fullscreen(options.full_screen.get());
   }
