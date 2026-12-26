@@ -14,10 +14,13 @@ The user's ideas (2026-12-26). Nobody here has an NVIDIA card, so the fault of i
 ## Progress
 
 - Part 1: the prompt is `docs/nvidia-help.md`. GitHub issue 4 asks for help with it since 2026-12-26. Left: someone who takes it up.
-- Part 2, looked at and not started. There is no Android build of the port or switchport. The driver's account in issue 0020 points at memory
-  NVIDIA's driver seems to keep for itself, which another maker's driver would not share. A fault of the port's own could still show on a phone, so the
-  cheap try is a small Vulkan program without the game that uses shader objects and descriptor buffers. Whether the drivers of the phones at hand have
-  both is not checked.
+- Part 2, tried on one phone on 2026-12-26 with a small app that has no game data (switchport bdc6bec, `android/card-trial`, built by its
+  `tools/build_card_trial.py`). It tries small work with shader objects and descriptor buffers, and with pipelines and descriptor sets.
+  - HONOR VKJ-NX9, Adreno 722, Qualcomm's driver 0x80320050, Vulkan 1.3.284: it has neither shader objects nor descriptor buffers, so the NVIDIA fault
+    cannot show there. Pipelines and descriptor sets pass.
+  - That driver also lacks VK_EXT_extended_dynamic_state3 and both ways to share the program's memory, so the port itself could not start on it.
+  - On the desktop's Radeon RX 6700 XT both ways pass, as `switchport_try_card`. On an NVIDIA card that tool tries both ways without the game.
+  - Left: a phone whose driver has both extensions. No emulator is installed here, and one could not show a phone maker's driver anyway.
 - The second way of drawing also serves drivers without shader objects, and the validation layer sees what shaders read only with it (switchport
   `docs/nvn.md`). Dropping it costs both, so a fix may instead only change what NVIDIA cards get by default.
-- The user wants the phone try done (2026-12-26).
+- The user wanted the phone try done (2026-12-26); done as above.
