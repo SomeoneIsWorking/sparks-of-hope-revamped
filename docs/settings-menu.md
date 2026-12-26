@@ -10,6 +10,8 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
 |---|---|
 | Which settings there are, and what a choice does | `port_settings`, `src/port_settings.*`, for both games |
 | The cards and the presses | `SettingsMenu`, `src/sparks_of_hope/settings_menu.*` |
+| Making room in the game's lists | `src/sparks_of_hope/menu_lists.*` |
+| Where the scripts choose by identity | `ScriptChoices`, `docs/script-choices.md` |
 | Their words | `GameText`, `docs/game-text.md` |
 | The choices and their file | `PlayerOptions`, `src/player_options.*` |
 
@@ -21,17 +23,17 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
   says how many bytes are left. A section cannot move to another page, since the screen finds sections by their place in the list.
 - **Identities.** Each card needs an identity the game knows. Six are in its list without an entry: `ColorBlind`, `SubtitleBackground`,
   `BoatSteering` and `Vehicle`, which nothing uses, and `SpeakerSetup` and `MenuLanguage`, which the script still answers to until the
-  port takes them over. `P1` to `P3` are the port's own, added to the game's file of names; more can follow there. The scripts have no
+  port takes them over. `P1` to `P4` are the port's own, added to the game's file of names; more can follow there. The scripts have no
   pins for those, so the port gives them the pin of an identity the script knows and then puts its own number in.
 - **The value shown.** The screen's script picks a card's number by identity (`script_enum_select`); for these the port gives it.
 - **A setting with more than four choices**, the language, has a card with two faces. Each press shows the other face with the words of
   the next choice, because every face costs room in the list. Such a card has no bar of positions (`myGaugeNumber` 0).
 - **A press to either side.** The script has one node for less and one for more, both choosing by identity. For these the port
   changes its own option there and sends the script on to the sound of a change.
-- **A button** (`Setting::act`), the version check, is an `InputBox` card like the game's "Redeem Your Code". The scripts choose its picture and
+- **A button** (`Setting::act`), the version check or QUIT GAME, is an `InputBox` card like the game's "Redeem Your Code". The scripts choose its picture and
   its prompt by identity, so it takes the inputs of the game's button (`kGameButton`). Which picture that is stands in the card itself (`kButtonIcon`): the rocket of the
   section Online, from the game's sheet of these icons. A press of the confirm button reaches the one node
-  that has the output of the game's button wired. The words of the prompt come from `Setting::action` while the port's button is chosen, and the
+  that has the output of the game's button wired. The words of the prompt come from `Setting::action` of the button that is chosen, and the
   card's words are looked up all the time.
 - **Which node is which** is read from the wires of the loaded script (`ScriptNodes`, `src/sparks_of_hope/script_nodes.*`), never from node numbers: those differ
   between the title's menu and the pause menu.

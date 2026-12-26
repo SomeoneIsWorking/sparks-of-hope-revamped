@@ -68,6 +68,9 @@ add_executable(sparks-of-hope
   src/sparks_of_hope/life_cycle.cpp
   src/sparks_of_hope/opening.cpp
   src/sparks_of_hope/picture_size.cpp
+  src/sparks_of_hope/script_choices.cpp
+  src/sparks_of_hope/menu_lists.cpp
+  src/sparks_of_hope/quit_row.cpp
   src/sparks_of_hope/script_nodes.cpp
   src/sparks_of_hope/settings_menu.cpp
   src/sparks_of_hope/sparks_of_hope.cpp

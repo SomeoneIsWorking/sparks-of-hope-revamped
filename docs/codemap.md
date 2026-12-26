@@ -15,6 +15,9 @@
 | `src/snowdrop/guest_value.h` | Reading and writing a value in the program's memory |
 | `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007, `external/kingdom-battle-decomp` |
 | `src/quit_entry.h` | The entry that ends the game: its words and whether it was taken, `docs/quit-entry.md` |
+| `src/sparks_of_hope/quit_row.*` | That entry in Sparks of Hope's pause menu and settings |
+| `src/sparks_of_hope/script_choices.*` | Joining in where the game's scripts choose by an enum, `docs/script-choices.md` |
+| `src/sparks_of_hope/menu_lists.*` | Texts and room in the game's readable menu lists |
 | `src/kingdom_battle/quit_rows.*` | That entry in Kingdom Battle's pause menu and title |
 | `src/kingdom_battle/options_page.*` | The port's settings in the game's own menu, `docs/options-page.md` |
 | `src/kingdom_battle/button_pictures.*` | Which textures of this game are buttons |

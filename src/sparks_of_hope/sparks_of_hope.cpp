@@ -11,10 +11,14 @@
 #include "opening.h"
 #include "picture_size.h"
 #include "port_settings.h"
+#include "quit_row.h"
+#include "script_choices.h"
 #include "settings_menu.h"
 #include "snowdrop/frame_limit.h"
 
 #include <main_symbols.hpp>
+
+#include <vector>
 
 namespace sparks::sparks_of_hope {
 
@@ -32,8 +36,8 @@ switchport::Game &repair(const TitleSetup &setup) {
 class SparksOfHope final : public TitlePart {
 public:
   explicit SparksOfHope(const TitleSetup &setup)
-      : menu_(repair(setup), port_settings(setup.options, setup.game.languages(), setup.updates)),
-        pages_(setup.game, menu_.list_rules()), words_(setup.game, menu_.texts()),
+      : quit_(setup.quit), menu_(all_settings(setup)), choices_(repair(setup), all_choices(setup.game)),
+        pages_(setup.game, all_rules()), words_(setup.game, all_texts()),
         limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
         buttons_(setup.game, button_pictures()), life_(setup.game), opening_(setup.game, life_),
         size_(setup.game.process(),
@@ -60,7 +64,31 @@ public:
   }
 
 private:
+  std::vector<Setting> all_settings(const TitleSetup &setup) {
+    std::vector<Setting> all = port_settings(setup.options, setup.game.languages(), setup.updates);
+    all.push_back(quit_.card());
+    return all;
+  }
+  std::vector<ScriptChoices::Enum> all_choices(const switchport::Game &game) {
+    const std::uint64_t base = known_program(game, kBuild).base;
+    std::vector<ScriptChoices::Enum> all = menu_.choices(base);
+    all.push_back(quit_.choices(base));
+    return all;
+  }
+  [[nodiscard]] std::vector<DataPages::Rule> all_rules() const {
+    std::vector<DataPages::Rule> all = menu_.list_rules();
+    all.push_back(QuitRow::list_rule());
+    return all;
+  }
+  [[nodiscard]] GameText::Texts all_texts() const {
+    GameText::Texts all = menu_.texts();
+    all.merge(quit_.texts());
+    return all;
+  }
+
+  QuitRow quit_;
   SettingsMenu menu_;
+  ScriptChoices choices_;
   DataPages pages_;
   GameText words_;
   snowdrop::FrameLimit limit_;
