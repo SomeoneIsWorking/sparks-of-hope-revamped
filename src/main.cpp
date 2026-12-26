@@ -125,14 +125,18 @@ int run(sparks::Config config) {
       updates->look_quietly();
     }
   }
-  const std::unique_ptr<sparks::TitlePart> part = title.make_part(
-      {.game = game, .options = options, .updates = updates ? &*updates : nullptr, .workers = config.game.cores});
+  sparks::QuitEntry quit;
+  const std::unique_ptr<sparks::TitlePart> part = title.make_part({.game = game,
+                                                                   .options = options,
+                                                                   .updates = updates ? &*updates : nullptr,
+                                                                   .quit = quit,
+                                                                   .workers = config.game.cores});
   apply(options, *part, nullptr);
   const sparks::ControlChannel control(config.control_port, game, controller, *part, pad ? &*pad : nullptr);
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
   const switchport::kernel::RunningProgram running = game.run();
   while (!game.process().wait(kInputPeriod)) {
-    if (window && !window->update()) {
+    if ((window && !window->update()) || quit.wanted()) {
       break;
     }
     if (updates && updates->wants_restart()) {

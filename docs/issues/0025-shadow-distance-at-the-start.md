@@ -19,4 +19,4 @@ Cause: `ImageStore::view` of switchport read the engine's layer count of 0, whic
 Fixed there (its issue 0028). In the castle grounds a rabbid, the bushes and the castle's own towers now have their shadows from afar.
 
 A player on Linux with an NVIDIA card (GitHub issue 1, 2026-12-26) says that shadows from the middle distance on move and are cut off. That fits this fault, which 0.3.0 still
-has. Unconfirmed for that player until a release has the correction.
+has. In 0.3.0 pieces of a tower's shadow also come and go at the right edge of the screen as the camera turns by the castle, which main does not do. Unconfirmed for that player until a release has the correction.

@@ -4,6 +4,7 @@
 #include "kingdom_battle/opening.h"
 #include "kingdom_battle/options_page.h"
 #include "kingdom_battle/picture_size.h"
+#include "kingdom_battle/quit_rows.h"
 #include "port_settings.h"
 #include "snowdrop/button_pictures.h"
 #include "snowdrop/frame_limit.h"
@@ -25,7 +26,7 @@ class KingdomBattle final : public TitlePart {
 public:
   explicit KingdomBattle(const TitleSetup &setup)
       : base_(known_program(setup.game, kBuild).base),
-        page_(port_settings(setup.options, setup.game.languages(), setup.updates)),
+        page_(port_settings(setup.options, setup.game.languages(), setup.updates)), quit_(setup.quit),
         graphs_(setup.game,
                 {.nodes_made = base_ + symbols::kingdom_battle::graph_nodes_made,
                  .node_shared = base_ + symbols::kingdom_battle::graph_node_shared,
@@ -55,12 +56,14 @@ private:
   std::vector<snowdrop::NodeChange> changes() {
     std::vector<snowdrop::NodeChange> all = page_.changes(base_);
     std::ranges::move(opening_.changes(base_), std::back_inserter(all));
+    std::ranges::move(quit_.changes(base_), std::back_inserter(all));
     return all;
   }
 
   std::uint64_t base_;
   OptionsPage page_;
   Opening opening_;
+  QuitRows quit_;
   snowdrop::GraphNodes graphs_;
   snowdrop::FrameLimit limit_;
   snowdrop::ButtonPictures buttons_;

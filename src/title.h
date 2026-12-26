@@ -2,6 +2,7 @@
 
 #include "known_build.h"
 #include "player_options.h"
+#include "quit_entry.h"
 #include "snowdrop/title_art.h"
 #include "updates.h"
 
@@ -51,6 +52,7 @@ struct TitleSetup {
   PlayerOptions &options;
   /// Null when the port does not look for its own updates.
   Updates *updates;
+  QuitEntry &quit;
   std::uint32_t workers;
 };
 

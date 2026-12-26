@@ -13,7 +13,10 @@ The menus of Kingdom Battle are graphs of small nodes in `.muigraph` files; how 
   it is. The channel `graph` of the log says which nodes were changed or left.
 - **Pins** are outputs first, then inputs. `set_*` writes an output. An input is shared with other nodes, so `show_number` puts a value of
   its own in front of it for one run of the node.
-- **Text**: a node whose output is a string gets the port's words through the program's own `string_assign`.
+- **Several changes of one node**, from different parts of the port, run in the order of the list.
+- **An output that nothing in the graph uses has no value**: reading its pin is a crash.
+- **Text**: a node whose output is a string gets the port's words through the program's own `string_assign`. An input that takes a string or a line of the
+  translations can be shown a string of up to 15 letters (`show_text`).
 - **Threads**: a graph runs on one thread at a time; what a change keeps between nodes must belong to one graph's run or be harmless.
 
 Only Kingdom Battle uses it. The scripts of Sparks of Hope are of a later kind, `src/sparks_of_hope/script_nodes.*`.

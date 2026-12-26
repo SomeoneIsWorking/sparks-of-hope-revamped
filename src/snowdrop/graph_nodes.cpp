@@ -6,6 +6,8 @@
 
 #include <lucent/log.h>
 
+#include <algorithm>
+#include <stdexcept>
 #include <utility>
 
 namespace sparks::snowdrop {
@@ -19,6 +21,8 @@ inline constexpr std::uint64_t kPins = 0x20;
 /// Of a value.
 inline constexpr std::uint64_t kValueFlags = 0x1F;
 inline constexpr std::uint8_t kElsewhere = 1;
+/// The last eight bytes of a value that holds a short text; its letters are the first ones.
+inline constexpr std::uint64_t kTextKind = 0x0205000100000000;
 
 /// Of a graph, and of what runs it.
 inline constexpr std::uint64_t kRunner = 0x78;
@@ -29,6 +33,28 @@ inline constexpr std::uint64_t kRecords = 0x58;
 
 /// The method that runs a node.
 inline constexpr std::size_t kRun = 0x78 / sizeof(std::uint64_t);
+
+using Work = std::function<void(NodePins &)>;
+
+Work both(Work first, Work second) {
+  if (!first || !second) {
+    return first ? first : second;
+  }
+  return [first = std::move(first), second = std::move(second)](NodePins &pins) {
+    first(pins);
+    second(pins);
+  };
+}
+
+/// Adds another change of the same node.
+void join(NodeChange &change, NodeChange more) {
+  if (change.text && more.text) {
+    throw std::logic_error("two parts of the port give the same node its text");
+  }
+  change.before = both(std::move(change.before), std::move(more.before));
+  change.after = both(std::move(change.after), std::move(more.after));
+  change.text = change.text ? std::move(change.text) : std::move(more.text);
+}
 
 } // namespace
 
@@ -61,6 +87,20 @@ void NodePins::show_number(std::size_t pin, std::int32_t number) {
   write_guest(put_stand_in(pin), number);
 }
 
+void NodePins::show_text(std::size_t pin, std::string_view text) {
+  if (text.size() > kLongestShown) {
+    throw std::invalid_argument("the text is too long to show in a value");
+  }
+  const std::uint64_t stand_in = put_stand_in(pin);
+  stand_in_ = {0, 0, 0, kTextKind};
+  std::ranges::copy(text, reinterpret_cast<char *>(stand_in)); // NOLINT(performance-no-int-to-ptr)
+}
+
+void NodePins::move_up(float lines) {
+  const std::uint64_t height = value_at(0) + sizeof(float);
+  write_guest(height, read_guest<float>(height) + lines);
+}
+
 std::uint64_t NodePins::put_stand_in(std::size_t pin) {
   stand_in_ = read_guest<Value>(value_at(pin));
   const auto stand_in = reinterpret_cast<std::uint64_t>(&stand_in_);
@@ -73,7 +113,14 @@ std::uint64_t NodePins::put_stand_in(std::size_t pin) {
 GraphNodes::GraphNodes(switchport::Game &game, const Program &program, std::vector<NodeChange> changes) {
   changes_.reserve(changes.size());
   for (NodeChange &change : changes) {
-    changes_.emplace_back().change = std::move(change);
+    const auto same = std::ranges::find_if(changes_, [&](const Changed &known) {
+      return known.change.nodes == change.nodes && known.change.node == change.node;
+    });
+    if (same == changes_.end()) {
+      changes_.emplace_back().change = std::move(change);
+    } else {
+      join(same->change, std::move(change));
+    }
   }
 
   switchport::kernel::Process &process = game.process();
@@ -157,8 +204,12 @@ void GraphNodes::nodes_made(std::uint64_t graph) {
 }
 
 void GraphNodes::take(Changed &change, std::uint64_t node) const {
-  if (read_guest<std::uint64_t>(node) != change.change.methods) {
-    lucent::debug("graph", "node {} of a graph with {} is of another type", change.change.node, change.change.nodes);
+  if (const auto methods = read_guest<std::uint64_t>(node); methods != change.change.methods) {
+    lucent::debug("graph",
+                  "node {} of a graph with {} is of another type, with its methods at {:#x}",
+                  change.change.node,
+                  change.change.nodes,
+                  methods);
     return;
   }
   const std::uint64_t table = change.change.methods - sizeof(change.heading);

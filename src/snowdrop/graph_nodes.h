@@ -9,6 +9,7 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace sparks::snowdrop {
@@ -29,6 +30,12 @@ public:
   void set_flag(std::size_t pin, bool flag);
   /// The node finds this number at an input; for one input of a node.
   void show_number(std::size_t pin, std::int32_t number);
+  /// The same for a text of up to `kLongestShown` letters, also where the graph has one from the game's translations.
+  void show_text(std::size_t pin, std::string_view text);
+  /// Moves the place on the screen that is the node's output up by so many lines of 1080.
+  void move_up(float lines);
+
+  static constexpr std::size_t kLongestShown = 15;
 
 private:
   [[nodiscard]] std::uint64_t value_at(std::size_t pin) const;
@@ -64,7 +71,7 @@ public:
     std::uint64_t string_assign;
   };
 
-  /// Before the game starts, which outlives this.
+  /// Before the game starts, which outlives this. Changes of the same node follow one another in their order.
   GraphNodes(switchport::Game &game, const Program &program, std::vector<NodeChange> changes);
   GraphNodes(const GraphNodes &) = delete;
   GraphNodes &operator=(const GraphNodes &) = delete;

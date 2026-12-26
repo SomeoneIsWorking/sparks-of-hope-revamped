@@ -50,6 +50,7 @@ add_executable(sparks-of-hope
   src/kingdom_battle/opening.cpp
   src/kingdom_battle/options_page.cpp
   src/kingdom_battle/picture_size.cpp
+  src/kingdom_battle/quit_rows.cpp
   src/snowdrop/button_pictures.cpp
   src/snowdrop/button_sheet.cpp
   src/snowdrop/data_archive.cpp

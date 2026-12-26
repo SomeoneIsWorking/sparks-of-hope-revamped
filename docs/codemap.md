@@ -14,6 +14,8 @@
 | `src/snowdrop/title_art.*` | The pictures that stand for a game before it runs |
 | `src/snowdrop/guest_value.h` | Reading and writing a value in the program's memory |
 | `src/kingdom_battle/` | What belongs to Kingdom Battle alone, plan 0007, `external/kingdom-battle-decomp` |
+| `src/quit_entry.h` | The entry that ends the game: its words and whether it was taken, `docs/quit-entry.md` |
+| `src/kingdom_battle/quit_rows.*` | That entry in Kingdom Battle's pause menu and title |
 | `src/kingdom_battle/options_page.*` | The port's settings in the game's own menu, `docs/options-page.md` |
 | `src/kingdom_battle/button_pictures.*` | Which textures of this game are buttons |
 | `src/sparks_of_hope/` | What belongs to Sparks of Hope alone, tied to the addresses and data of its one known version: |
