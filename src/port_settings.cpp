@@ -32,8 +32,14 @@ Setting setting(Setting::Section section,
                 std::string title,
                 Option<Value> &option,
                 const std::vector<ValueChoice<Value>> &choices) {
-  Setting made{
-      .section = section, .title = std::move(title), .choices = {}, .chosen = {}, .choose = {}, .reset = {}, .act = {}};
+  Setting made{.section = section,
+               .title = std::move(title),
+               .choices = {},
+               .chosen = {},
+               .choose = {},
+               .reset = {},
+               .act = {},
+               .action = {}};
   std::vector<Value> values;
   for (const ValueChoice<Value> &choice : choices) {
     made.choices.push_back(choice.shown);
@@ -64,32 +70,32 @@ Setting language_setting(Option<long> &option, std::span<const std::string> lang
   return setting<long>(Setting::Section::Interface, "LANGUAGE", option, choices);
 }
 
-/// The setting that shows where an update is; a press to the right takes the next step.
+/// The button that shows where an update is; a press takes the next step.
 Setting update_setting(Updates &updates) {
-  Setting made{.section = Setting::Section::Interface,
-               .title = "UPDATES",
-               .choices = {},
-               .chosen =
-                   [&updates] {
-                     return updates.page();
-                   },
-               .choose = {},
-               .reset = {},
-               .act =
-                   [&updates] {
-                     updates.advance();
-                   }};
-  for (std::size_t page = 0; page < Updates::kPages; ++page) {
-    made.choices.push_back({.name =
-                                [&updates] {
-                                  return updates.name();
-                                },
-                            .description =
-                                [&updates] {
-                                  return updates.description();
-                                }});
-  }
-  return made;
+  return {.section = Setting::Section::Interface,
+          .title = "UPDATES",
+          .choices = {{.name =
+                           [&updates] {
+                             return updates.name();
+                           },
+                       .description =
+                           [&updates] {
+                             return updates.description();
+                           }}},
+          .chosen =
+              [] {
+                return std::size_t{0};
+              },
+          .choose = {},
+          .reset = {},
+          .act =
+              [&updates] {
+                updates.advance();
+              },
+          .action =
+              [&updates] {
+                return updates.next_step();
+              }};
 }
 
 } // namespace

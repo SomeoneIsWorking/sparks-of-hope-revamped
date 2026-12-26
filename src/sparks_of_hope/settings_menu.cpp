@@ -49,6 +49,9 @@ inline constexpr std::string_view kSection = "sectionId = ";
 /// The name of a card.
 inline constexpr std::string_view kCard = "SettingComponent ";
 inline constexpr std::string_view kCardEnd = " < uid=";
+/// The picture of the game's own button.
+inline constexpr std::string_view kButtonIcon =
+    R"(myIcon "mySpriteId = -555909736, mySpritesheet = F\"moria/ui/spritesheets/ui_menu_settings_icons_ss.spritesheet\"")";
 inline constexpr std::string_view kAfterSettings = "LanguageSyntaxRelatedSettings";
 
 /// The file that lists the identities, and the last name in it.
@@ -79,6 +82,16 @@ inline constexpr std::array kIdentities{
 /// A card with more choices than this has two faces, which both say the current choice, and no bar of positions, to
 /// save space. The game reads a card's words again only when its face changes.
 inline constexpr std::size_t kMostFaces = 4;
+
+/// The game's own button. The port's takes what the scripts have for it.
+inline constexpr std::uint32_t kGameButton = 28;
+/// The words of its prompt, "Nintendo eShop".
+inline constexpr GameText::Identifier kGamePrompt{.first = 0x42DF987D6253ED28, .second = 0x0004D3E4DD548136};
+/// The input of the first identity in a node that selects by it, and the identity whose input the port's others take.
+inline constexpr std::uint32_t kFirstInput = 2;
+inline constexpr std::uint32_t kStandIn = 26;
+/// More identities than there can be.
+inline constexpr std::uint32_t kNoPlace = 0xFFF;
 
 /// The parts of an entry's words, in the second half of their identifiers.
 inline constexpr std::uint64_t kTitle = 1;
@@ -116,16 +129,17 @@ std::uint64_t data_of(std::uint64_t pin) {
   return (read_guest<std::uint8_t>(pin + kDataFlags) & kElsewhere) != 0 ? read_guest<std::uint64_t>(pin) : pin;
 }
 
-std::uint64_t text_of(std::size_t entry, std::uint64_t part) {
-  return static_cast<std::uint64_t>(entry + 1) << 32U | part;
+GameText::Identifier text_of(std::size_t entry, std::uint64_t part) {
+  return {.first = GameText::kPort, .second = static_cast<std::uint64_t>(entry + 1) << 32U | part};
 }
 
 std::string text_line(std::size_t entry, std::uint64_t part) {
+  const GameText::Identifier text = text_of(entry, part);
   return std::format(
       R"("contextComment = \"\", enabled = true, guid = #{:016X}{:016X}, lineVersion = 0, maxLength = 9, )"
       R"(sectionId = 0, text = \"\"")",
-      GameText::kPort,
-      text_of(entry, part));
+      text.first,
+      text.second);
 }
 
 /// Adds the port's identities to the file that lists them.
@@ -238,9 +252,9 @@ bool is_folded(const Setting &entry) {
   return entry.choices.size() > kMostFaces;
 }
 
-/// How many positions the bar of a card has. A card with a state, or with more choices than faces, has none.
+/// How many positions the bar of a card has. One with more choices than faces has none.
 std::size_t positions_of(const Setting &entry) {
-  return is_folded(entry) || entry.act ? 0 : entry.choices.size();
+  return is_folded(entry) ? 0 : entry.choices.size();
 }
 
 std::size_t faces_of(const Setting &entry) {
@@ -258,13 +272,24 @@ words(const Setting &entry, std::size_t face, std::function<std::string()> Setti
   };
 }
 
+/// What a button says: its state, then what that means.
+std::string button_words(const Setting &entry) {
+  const Setting::Choice &state = entry.choices.at(entry.chosen());
+  return std::format("{}: {}", state.name(), state.description());
+}
+
+/// The place of the first button among the identities.
+std::uint32_t place_of_button(std::span<const Setting> entries) {
+  const auto button = std::ranges::find_if(entries, [](const Setting &entry) {
+    return bool{entry.act};
+  });
+  return button == entries.end() ? kNoPlace : kIdentities.at(static_cast<std::size_t>(button - entries.begin())).place;
+}
+
 /// A press to the right or the left of a card; whether it did anything.
 bool press_entry(const Setting &entry, bool more) {
   if (entry.act) {
-    if (more) {
-      entry.act();
-    }
-    return more;
+    return false;
   }
   const std::size_t chosen = entry.chosen();
   if (more ? chosen + 1 >= entry.choices.size() : chosen == 0) {
@@ -298,15 +323,18 @@ SettingsMenu::SettingsMenu(switchport::Game &game, std::vector<Setting> entries)
                          0xF9400129U, // ldr x9, [x9]
                          arm64::page_of(10, {code, identities_}),
                          arm64::add_offset_of(10, identities_),
-                         0xEB0A013FU, // cmp x9, x10
-                         0x54000221U, // b.ne other
-                         0x7100801FU, // cmp w0, #kFirstAdded
-                         0x52800389U, // mov w9, #28, the input of an identity the script knows
-                         0x1A882128U, // csel w8, w9, w8, hs
-                         0x8B284E68U, // add x8, x19, w8, uxtw #3
-                         0xF9401101U, // ldr x1, [x8, #0x20]
-                         0xB4000101U, // cbz x1, back
-                         0xF9401260U, // ldr x0, [x19, #0x20]
+                         0xEB0A013FU,                                     // cmp x9, x10
+                         0x54000281U,                                     // b.ne other
+                         0x7100801FU,                                     // cmp w0, #kFirstAdded
+                         0x52800009U | (kStandIn + kFirstInput) << 5U,    // mov w9, #...
+                         0x1A882128U,                                     // csel w8, w9, w8, hs
+                         0x7100001FU | place_of_button(entries_) << 10U,  // cmp w0, #...
+                         0x52800009U | (kGameButton + kFirstInput) << 5U, // mov w9, #...
+                         0x1A880128U,                                     // csel w8, w9, w8, eq
+                         0x8B284E68U,                                     // add x8, x19, w8, uxtw #3
+                         0xF9401101U,                                     // ldr x1, [x8, #0x20]
+                         0xB4000101U,                                     // cbz x1, back
+                         0xF9401260U,                                     // ldr x0, [x19, #0x20]
                          arm64::page_of(17, {code, copy}),
                          arm64::add_offset_of(17, copy),
                          0xD63F0220U, // blr x17
@@ -365,10 +393,19 @@ std::vector<DataPages::Rule> SettingsMenu::list_rules() const {
 
 GameText::Texts SettingsMenu::texts() const {
   GameText::Texts texts;
+  texts.emplace(kGamePrompt, [this] {
+    return prompt();
+  });
   for (std::size_t entry = 0; entry < entries_.size(); ++entry) {
     texts.emplace(text_of(entry, kTitle), [title = entries_[entry].title] {
       return title;
     });
+    if (entries_[entry].act) {
+      texts.emplace(text_of(entry, kDescriptions), [&button = entries_[entry]] {
+        return button_words(button);
+      });
+      continue;
+    }
     for (std::size_t face = 0; face < faces_of(entries_[entry]); ++face) {
       texts.emplace(text_of(entry, kDescriptions + face), words(entries_[entry], face, &Setting::Choice::description));
       texts.emplace(text_of(entry, kNames + face), words(entries_[entry], face, &Setting::Choice::name));
@@ -381,6 +418,16 @@ std::string SettingsMenu::written(Setting::Section section) const {
   std::string added;
   for (std::size_t entry = 0; entry < entries_.size(); ++entry) {
     if (entries_[entry].section != section) {
+      continue;
+    }
+    if (entries_[entry].act) {
+      added += std::format("InputBoxSettingComponent P{0} < uid=5350524B0000000200000000{0:08X} >\r\n{{\r\n"
+                           "myIdentity {1}\r\nmyTitle {2}\r\nmyDescription {3}\r\n{4}\r\nmyIsOnlyIcon TRUE\r\n}}\r\n",
+                           entry + 1,
+                           kIdentities.at(entry).name,
+                           text_line(entry, kTitle),
+                           text_line(entry, kDescriptions),
+                           kButtonIcon);
       continue;
     }
     const std::size_t faces = faces_of(entries_[entry]);
@@ -426,8 +473,17 @@ const Setting *SettingsMenu::entry_at(std::uint32_t place) const {
   return found == known.end() ? nullptr : &entries_[static_cast<std::size_t>(found - known.begin())];
 }
 
-void SettingsMenu::pick_value(const switchport::cpu::Core &core) const {
-  const Setting *entry = entry_at(read_guest<std::uint32_t>(core.sp() + 8));
+std::string SettingsMenu::prompt() const {
+  const Setting *button = button_;
+  return button == nullptr ? std::string() : button->action();
+}
+
+void SettingsMenu::pick_value(const switchport::cpu::Core &core) {
+  const auto place = read_guest<std::uint32_t>(core.sp() + 8);
+  const Setting *entry = entry_at(place);
+  if (place == kGameButton || (entry != nullptr && entry->act)) {
+    button_ = entry;
+  }
   const std::uint64_t output = read_guest<std::uint64_t>(core.x(19) + kPins);
   if (entry == nullptr || (read_guest<std::uint16_t>(output + kDataKind) & kKindMask) != kInteger) {
     return;
@@ -446,6 +502,12 @@ void SettingsMenu::press(switchport::cpu::Core &core) {
   }
   const Setting *entry = entry_at(place);
   if (entry == nullptr || read_guest<std::uint64_t>(read_guest<std::uint64_t>(core.x(20) + kNodeType)) != identities_) {
+    return;
+  }
+  if (entry->act && !ScriptNodes::wires_of(pins, kGameButton + kFirstOutput).empty()) {
+    entry->act();
+    core.set_x(9, 1);
+    core.set_x(20, 0);
     return;
   }
   const auto experience = ScriptNodes::wires_of(pins, kExperienceOutput);

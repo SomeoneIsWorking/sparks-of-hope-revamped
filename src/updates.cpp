@@ -55,6 +55,8 @@ void Updates::advance() {
   case self_update::Step::Available:
     if (status.installable) {
       updater_.update();
+    } else {
+      updater_.check_now();
     }
     break;
   case self_update::Step::Ready:
@@ -66,12 +68,20 @@ void Updates::advance() {
   }
 }
 
-std::size_t Updates::page() {
-  if (const self_update::Step step = updater_.status().step; step != shown_) {
-    shown_ = step;
-    page_ = 1 - page_;
+std::string Updates::next_step() const {
+  const self_update::Status status = updater_.status();
+  switch (status.step) {
+  case self_update::Step::Idle:
+  case self_update::Step::Current:
+  case self_update::Step::Failed:
+    return "Check now";
+  case self_update::Step::Available:
+    return status.installable ? "Install" : "Check again";
+  case self_update::Step::Ready:
+    return "Restart";
+  default:
+    return "Please wait";
   }
-  return page_;
 }
 
 std::string Updates::name() const {
@@ -96,16 +106,16 @@ std::string Updates::description() const {
   const self_update::Status status = updater_.status();
   switch (status.step) {
   case self_update::Step::Idle:
-    return status.returned_from.empty() ? "Right looks for a newer version."
+    return status.returned_from.empty() ? "Look for a newer version."
                                         : "Version " + status.returned_from + " did not start, so this one is back.";
   case self_update::Step::Current:
     return "This is the newest version.";
   case self_update::Step::Failed:
     return status.error;
   case self_update::Step::Available:
-    return (status.installable ? "Right installs it. " : status.not_installable + " ") + summary(status.notes);
+    return (status.installable ? "Can be installed now. " : status.not_installable + " ") + summary(status.notes);
   case self_update::Step::Ready:
-    return "Right closes the game and starts " + status.newest + ". Save first.";
+    return "Restarting closes the game and starts " + status.newest + ". Save first.";
   case self_update::Step::Checking:
     return "Asking for the newest version.";
   case self_update::Step::Downloading:

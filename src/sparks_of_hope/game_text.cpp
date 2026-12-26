@@ -23,14 +23,14 @@ GameText::GameText(switchport::Game &game, Texts texts) : texts_(std::move(texts
   const std::uint64_t next = found + 2 * sizeof(std::uint32_t);
   const std::uint64_t code = process.add_page();
   const std::uint64_t host = process.expose("text found", [this](switchport::cpu::Core &core) {
-    std::array<std::uint64_t, 2> identifier{};
+    Identifier identifier;
     const auto *at = reinterpret_cast<const void *>(core.x(21)); // NOLINT(performance-no-int-to-ptr)
-    std::memcpy(identifier.data(), at, sizeof(identifier));
-    if (identifier[0] != kPort) {
-      return;
-    }
-    if (const auto text = texts_.find(identifier[1]); text != texts_.end()) {
+    std::memcpy(&identifier, at, sizeof(identifier));
+    if (const auto text = texts_.find(identifier); text != texts_.end()) {
       std::string made = text->second();
+      if (made.empty()) {
+        return;
+      }
       const std::scoped_lock lock(mutex_);
       std::string &last = last_[&core];
       last = std::move(made);

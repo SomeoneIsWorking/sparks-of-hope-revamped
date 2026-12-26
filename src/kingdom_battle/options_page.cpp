@@ -188,9 +188,7 @@ void OptionsPage::open_page(const NodePins &inputs) {
 void OptionsPage::press() {
   const Setting &setting = *setting_in(selected_);
   if (setting.act) {
-    if (right_) {
-      setting.act();
-    }
+    setting.act();
     return;
   }
   // The game's own rows go round too.

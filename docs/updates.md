@@ -11,9 +11,8 @@ start. The port only gives it the program's facts and shows its state.
 
 - `begin_updates` is the first thing `main` does; it ends an update that was begun. `confirm_started` follows after 50 pictures: until then the
   new version counts as not started.
-- A press to the right on "Updates" does the next step: look, install, close the game and start the new version. The card names the
-  state. It has two choices that say the same, and moves between them whenever the state changes, because the game looks its words up
-  again only then.
+- "Updates" is a button that does the next step: look, install, close the game and start the new version. It says the state, and in Sparks of Hope
+  its prompt says the step (`Updates::next_step`). In Kingdom Battle it is a row that answers to either side.
 - With a newer version the card shows the first sentence of its release notes, so that one says what is new.
 - "Look for updates", Daily unless changed, looks once a day at the start. It installs nothing.
 - The new version plays the same game as the one that closed, `docs/game-chooser.md`.

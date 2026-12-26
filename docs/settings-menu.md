@@ -25,11 +25,13 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
   pins for those, so the port gives them the pin of an identity the script knows and then puts its own number in.
 - **The value shown.** The screen's script picks a card's number by identity (`script_enum_select`); for these the port gives it.
 - **A setting with more than four choices**, the language, has a card with two faces. Each press shows the other face with the words of
-  the next choice, because every face costs room in the list. Such a card has no bar of positions (`myGaugeNumber` 0), and neither has
-  one that shows a state.
+  the next choice, because every face costs room in the list. Such a card has no bar of positions (`myGaugeNumber` 0).
 - **A press to either side.** The script has one node for less and one for more, both choosing by identity. For these the port
-  changes its own option there and sends the script on to the sound of a change. A card can also stand for a state instead of a choice
-  (`Setting::act`): then only a press to the right does something.
+  changes its own option there and sends the script on to the sound of a change.
+- **A button** (`Setting::act`), the version check, is an `InputBox` card like the game's "Redeem Your Code". The scripts choose its picture and
+  its prompt by identity, so it takes the inputs of the game's button (`kGameButton`), its picture too. A press of the confirm button reaches the one node
+  that has the output of the game's button wired. The words of the prompt come from `Setting::action` while the port's button is chosen, and the
+  card's words are looked up all the time.
 - **Which node is which** is read from the wires of the loaded script (`ScriptNodes`, `src/sparks_of_hope/script_nodes.*`), never from node numbers: those differ
   between the title's menu and the pause menu.
 - **Reset** (confirmed) leads through one node of the script with an output for each section. The port sets back its own

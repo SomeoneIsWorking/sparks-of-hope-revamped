@@ -29,8 +29,10 @@ struct Setting {
   std::function<std::size_t()> chosen;
   std::function<void(std::size_t)> choose;
   std::function<void()> reset;
-  /// For a setting whose choices are states instead: what a press to the right does. `choose` is not used then.
+  /// For a button, which has one choice with the words of its state: what a press does, and the name of that. `choose`
+  /// is not used then.
   std::function<void()> act;
+  std::function<std::string()> action;
 };
 
 /// All of them, in the order menus show them. `languages` are the console's names of those the game has. `options` and
