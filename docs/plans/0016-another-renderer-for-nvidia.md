@@ -25,3 +25,6 @@ where Ryujinx uses pipelines and descriptor sets, which are known to work on NVI
 - The validation layer sees with it what shaders read, and found two things: textures of another kind than the shader reads, corrected
   for both ways, and buffers of whole numbers read as fractions, which Ryujinx does too.
 - In 0.3.0, published on 2026-12-26. Left: a player with an NVIDIA card. A new scene may stop for a moment at first, because pipelines are compiled when they are first drawn with.
+- The first word of it playing on an NVIDIA card: a player on RecompLauncher finds it as fast there as Ryujinx (passed on by the user, 2026-12-26).
+  The user expects that and it is no defect: the shader translator is Ryujinx's, and 0.3.0 hands work to the driver the same way. The version, card and
+  system are not known, so issues 0014 and 0020 stay open until a report names them.
