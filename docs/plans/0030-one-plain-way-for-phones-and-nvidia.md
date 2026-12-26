@@ -22,4 +22,21 @@ The user made it plain the same day: NVIDIA cards draw exactly as the phone does
 there is one plain way with the phone's features only, the default on NVIDIA cards and on any driver that lacks the rest. It can be chosen on every card,
 which lets it be proven and measured here on a Radeon.
 
-The drawing alone is not a phone version: the program, the .NET libraries, storage and touch are untried on Android.
+The user on the goal (2026-12-26): a phone is likely too slow for the game, and playing there is not the aim. The phone says which features the plain way
+may use, and is a real device to try it on, so that NVIDIA cards run without the suspected ones. So nothing is spent on speed on the phone, an Android
+version, touch or storage. Correct drawing there with the Card trial is enough, and the cost that counts is the one on desktop cards.
+
+## Progress
+
+The work is on switchport's branch `plain-way`, not yet on its `main` and not pinned here.
+
+- Done: the phone's driver has been compared with all that `pipelines` needs. Its full list is switchport's `docs/cards/adreno-722.json`, so the phone is
+  not needed for that any more. Beyond the two gaps above it lacks 64-bit numbers in shaders, the smallest-LOD and residency features and 8 samples, and
+  its limits are smaller: 128 MB for a storage buffer, 64 bytes of alignment for buffers, 64 KB for a uniform buffer.
+- Written: `ShaderUse::Plain`. The state goes into the pipelines, each memory pool has a copy on the card, and what the program flushed and what
+  shaders wrote is copied each batch. The device opens with the phone's features and limits only.
+- Done: the Card trial runs that way with the renderer's own parts and looks at the results (memory changed by both sides over 40 batches, a draw with
+  vertices, blending, a channel mask). It passes on the phone and on the Radeon, where the validation layer reports nothing about it.
+- To do: the games themselves that way, under the validation layer; the same frames as the present ways; pipelines and compile time in a title, a world
+  and a battle; the cost; the default on NVIDIA.
+- Not verified on the phone: textures, depth, indexed and indirect draws, texel buffers. On NVIDIA: nothing, nobody here has such a card.
