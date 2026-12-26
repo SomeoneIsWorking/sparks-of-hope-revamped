@@ -17,7 +17,7 @@ What does not, or is not known yet:
 - the add-ons are loaded, but none has been played
 - wide screens show black bars
 - a place nobody has recorded yet can stutter the first time, while its code and shaders are translated for the PC
-- a real Windows PC: one player reports that 0.1.2 runs well on Windows 11 with AMD graphics; the tests of each version are under Wine
+- a real Windows PC: one player reports that 0.1.2 runs well on Windows 11 with AMD graphics, another that 0.3.0 plays on Windows 10 with a GeForce RTX 3080; the tests of each version are under Wine
 - NVIDIA graphics on Windows: up to 0.2.3 the graphics card stopped answering at the start. Since 0.3.0 the port drives NVIDIA cards in another
   way. One player each on Windows (RTX 3080) and Linux (RTX 4090) confirms that the picture is right
 - Intel graphics
@@ -37,13 +37,15 @@ What does not, or is not known yet:
 What the port adds to the original game:
 
 - **60 frames a second** instead of 30, or 30 if that is preferred.
-- **720p to 4K**, chosen in the game's own options; the console's picture is 1080p at most, and Kingdom Battle's scenes 900 lines.
+- **720p to 4K**, chosen in the game's own options and changed at once; the console's picture is 1080p at most, and Kingdom Battle's scenes 900 lines.
 - **Xbox button pictures** in the game's own hints, Switch ones on request, and a choice of which button confirms.
 - **Few stutters from the first start on**: the port knows which code and shaders the game needs and prepares them behind the logos, and it
   remembers whatever else a run needed.
 - **Keyboard** play, full screen with F11.
 - **A window that asks for the game files** and says what is wrong with one that does not fit.
 - **Both games in one program**, chosen at the start.
+- **Quit Game** in the pause menu, in Kingdom Battle's title and among Sparks of Hope's settings.
+- **The logos and films before the title** are skipped with one press.
 - **Updates from inside the game**, in its own options.
 
 ## Your own files

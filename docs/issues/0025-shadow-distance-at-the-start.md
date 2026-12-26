@@ -22,4 +22,4 @@ A player on Linux with an NVIDIA card (GitHub issue 1, 2026-12-26) says that sha
 has. In 0.3.0 pieces of a tower's shadow also come and go at the right edge of the screen as the camera turns by the castle, which main does not do. Unconfirmed for that player until a release has the correction.
 
 Confirmed as the cause on an NVIDIA card too: Lexyana82 (GitHub issue 4, 2026-12-26) found misplaced shadows with 0.3.0 on a GeForce RTX 3080 and, independently, the count of 0 taken as 1 for the
-shadows' layers. The correction, switchport `e8bec7b`, is in the version after 0.3.0.
+shadows' layers. The correction, switchport `e8bec7b`, is in 0.4.0.
