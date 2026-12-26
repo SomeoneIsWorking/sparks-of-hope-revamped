@@ -22,4 +22,4 @@ Cause of the last two: a card with more than three choices had two faces to save
 the third choice looked the same. The version check used two faces to refresh its words, which looked like a switch.
 
 Done: the resolutions have a position each, in order. The language has no bar. The version check is a button like the
-game's "Redeem Your Code", with a prompt that says what a press does; it shares that button's picture, a bag.
+game's "Redeem Your Code", with a prompt that says what a press does. Its picture is the rocket of the section Online; that button's own is a bag.

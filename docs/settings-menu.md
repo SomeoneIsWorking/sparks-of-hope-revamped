@@ -29,7 +29,8 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
 - **A press to either side.** The script has one node for less and one for more, both choosing by identity. For these the port
   changes its own option there and sends the script on to the sound of a change.
 - **A button** (`Setting::act`), the version check, is an `InputBox` card like the game's "Redeem Your Code". The scripts choose its picture and
-  its prompt by identity, so it takes the inputs of the game's button (`kGameButton`), its picture too. A press of the confirm button reaches the one node
+  its prompt by identity, so it takes the inputs of the game's button (`kGameButton`). Which picture that is stands in the card itself (`kButtonIcon`): the rocket of the
+  section Online, from the game's sheet of these icons. A press of the confirm button reaches the one node
   that has the output of the game's button wired. The words of the prompt come from `Setting::action` while the port's button is chosen, and the
   card's words are looked up all the time.
 - **Which node is which** is read from the wires of the loaded script (`ScriptNodes`, `src/sparks_of_hope/script_nodes.*`), never from node numbers: those differ

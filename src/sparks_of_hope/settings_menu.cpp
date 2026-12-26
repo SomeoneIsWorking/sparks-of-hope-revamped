@@ -49,9 +49,9 @@ inline constexpr std::string_view kSection = "sectionId = ";
 /// The name of a card.
 inline constexpr std::string_view kCard = "SettingComponent ";
 inline constexpr std::string_view kCardEnd = " < uid=";
-/// The picture of the game's own button.
+/// "Online" of the game's icons of the settings, a rocket.
 inline constexpr std::string_view kButtonIcon =
-    R"(myIcon "mySpriteId = -555909736, mySpritesheet = F\"moria/ui/spritesheets/ui_menu_settings_icons_ss.spritesheet\"")";
+    R"(myIcon "mySpriteId = 886565089, mySpritesheet = F\"moria/ui/spritesheets/ui_menu_settings_icons_ss.spritesheet\"")";
 inline constexpr std::string_view kAfterSettings = "LanguageSyntaxRelatedSettings";
 
 /// The file that lists the identities, and the last name in it.
