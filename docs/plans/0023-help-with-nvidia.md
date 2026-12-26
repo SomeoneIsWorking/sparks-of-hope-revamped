@@ -13,7 +13,7 @@ The user's ideas (2026-12-26). Nobody here has an NVIDIA card, so the fault of i
 
 ## Progress
 
-- Part 1: the prompt is `docs/nvidia-help.md`. Left: the issue on GitHub, once the user agrees to its text.
+- Part 1: the prompt is `docs/nvidia-help.md`. GitHub issue 4 asks for help with it since 2026-12-26. Left: someone who takes it up.
 - Part 2, looked at and not started. There is no Android build of the port or switchport. The driver's account in issue 0020 points at memory
   NVIDIA's driver seems to keep for itself, which another maker's driver would not share. A fault of the port's own could still show on a phone, so the
   cheap try is a small Vulkan program without the game that uses shader objects and descriptor buffers. Whether the drivers of the phones at hand have
