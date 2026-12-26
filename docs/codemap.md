@@ -28,7 +28,7 @@
 | `src/sparks_of_hope/script_nodes.*` | How the nodes of a loaded script of the game are wired |
 | `src/sparks_of_hope/game_text.*` | The port's words in the game, `docs/game-text.md` |
 | `src/sparks_of_hope/life_cycle.*` | Which stage the game is in, for `/state` |
-| `src/sparks_of_hope/opening.*` | Skipping the logos and films before the title, `docs/opening.md` |
+| `src/sparks_of_hope/opening.*`, `src/kingdom_battle/opening.*` | Skipping the logos and films before the title, `docs/opening.md` |
 | `src/sparks_of_hope/data_pages.*` | Changes to the game's data as it is unpacked, `docs/data-pages.md` |
 | `src/config.*` | What a run is told by the command line, the environment and RecompLauncher; the file of its log |
 | `src/game_files.*` | Where the player's own files are, kept between runs, `docs/game-files.md` |

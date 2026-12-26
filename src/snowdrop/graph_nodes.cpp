@@ -57,13 +57,17 @@ void NodePins::set_flag(std::size_t pin, bool flag) {
   write_guest(value_at(pin), static_cast<std::uint8_t>(flag ? 1 : 0));
 }
 
-void NodePins::show_zero(std::size_t pin) {
+void NodePins::show_number(std::size_t pin, std::int32_t number) {
+  write_guest(put_stand_in(pin), number);
+}
+
+std::uint64_t NodePins::put_stand_in(std::size_t pin) {
   stand_in_ = read_guest<Value>(value_at(pin));
   const auto stand_in = reinterpret_cast<std::uint64_t>(&stand_in_);
   const std::uint32_t flags = read_guest<std::uint8_t>(stand_in + kValueFlags);
   write_guest(stand_in + kValueFlags, static_cast<std::uint8_t>(flags & ~std::uint32_t{kElsewhere}));
-  write_guest(stand_in, std::int32_t{0});
   write_guest(pins_ + kPins + pin * sizeof(std::uint64_t), stand_in);
+  return stand_in;
 }
 
 GraphNodes::GraphNodes(switchport::Game &game, const Program &program, std::vector<NodeChange> changes) {

@@ -102,7 +102,7 @@ void OptionsPage::change_menu(std::vector<NodeChange> &changes, const Menu &menu
   // A press in a row of the port goes the way of one in the first row, which plays the sound of a change.
   add(menu.press, places::node_multi_select_execute_methods).before = [this](NodePins &pins) {
     if (setting_in(selected_) != nullptr) {
-      pins.show_zero(1);
+      pins.show_number(1, 0);
     }
   };
   add(menu.press_side, places::node_or_methods).after = [this](NodePins &pins) {

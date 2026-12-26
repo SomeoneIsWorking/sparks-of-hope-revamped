@@ -27,12 +27,14 @@ public:
   /// Changes an output that the node has set.
   void set_number(std::size_t pin, std::int32_t number);
   void set_flag(std::size_t pin, bool flag);
-  /// The node finds 0 at an input; for one input of a node.
-  void show_zero(std::size_t pin);
+  /// The node finds this number at an input; for one input of a node.
+  void show_number(std::size_t pin, std::int32_t number);
 
 private:
   [[nodiscard]] std::uint64_t value_at(std::size_t pin) const;
   [[nodiscard]] std::uint64_t data_at(std::size_t pin) const;
+  /// Puts a value of its own at an input and returns where it is.
+  [[nodiscard]] std::uint64_t put_stand_in(std::size_t pin);
 
   std::uint64_t pins_;
   Value &stand_in_;

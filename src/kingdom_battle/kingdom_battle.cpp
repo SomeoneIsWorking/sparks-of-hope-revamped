@@ -1,6 +1,7 @@
 #include "kingdom_battle/kingdom_battle.h"
 
 #include "kingdom_battle/button_pictures.h"
+#include "kingdom_battle/opening.h"
 #include "kingdom_battle/options_page.h"
 #include "kingdom_battle/picture_size.h"
 #include "port_settings.h"
@@ -10,8 +11,11 @@
 
 #include <kingdom_battle_symbols.hpp>
 
+#include <algorithm>
 #include <cstdint>
+#include <iterator>
 #include <memory>
+#include <vector>
 
 namespace sparks::kingdom_battle {
 
@@ -27,7 +31,7 @@ public:
                  .node_shared = base_ + symbols::kingdom_battle::graph_node_shared,
                  .node_kept = base_ + symbols::kingdom_battle::graph_node_kept,
                  .string_assign = base_ + symbols::kingdom_battle::string_assign},
-                page_.changes(base_)),
+                changes()),
         limit_(base_ + symbols::kingdom_battle::g_fps_option_most), buttons_(setup.game, button_pictures()),
         size_(setup.game.process(),
               prepare_picture_size(setup.game, setup.options.picture_lines.get()),
@@ -43,9 +47,20 @@ public:
     buttons_.show({.xbox = xbox, .bottom_is_a = bottom_is_a});
   }
 
+  void skip_opening() override {
+    opening_.skip();
+  }
+
 private:
+  std::vector<snowdrop::NodeChange> changes() {
+    std::vector<snowdrop::NodeChange> all = page_.changes(base_);
+    std::ranges::move(opening_.changes(base_), std::back_inserter(all));
+    return all;
+  }
+
   std::uint64_t base_;
   OptionsPage page_;
+  Opening opening_;
   snowdrop::GraphNodes graphs_;
   snowdrop::FrameLimit limit_;
   snowdrop::ButtonPictures buttons_;
