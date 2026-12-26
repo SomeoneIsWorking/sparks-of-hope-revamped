@@ -29,8 +29,9 @@ version, touch or storage. Correct drawing there with the Card trial is enough, 
 ## Progress
 
 Built and landed on 2026-12-26 in switchport (`docs/nvn.md`, Three ways to the driver) and pinned here: `SPARKS_SHADER_USE=plain` on any card. It is chosen by
-itself only where a driver lacks what the other ways need. **Open: the user's decision whether it becomes the default on NVIDIA cards.** They keep `pipelines`
-until then, because the cost is more than the tenth that was set as the limit.
+itself only where a driver lacks what the other ways need. NVIDIA cards keep `pipelines` as their default: it draws for the one player who reported on it
+(issue 0014), and `plain` costs about a tenth more. `plain` stays a choice for cards where `pipelines` does not draw. Decided by the coordinating session on
+2026-12-26, since the user had no preference; to be looked at again when a card on Windows is reported on.
 
 - **What the phone has** is in switchport's `docs/cards/adreno-722.json`. In the plain way every card is held to its features and limits.
 - **Drawing on the Radeon.** Sparks of Hope: title, world, battle, 19 changes of the resolution, 4K. Kingdom Battle: start, title, opening, World 1-1,
@@ -51,4 +52,4 @@ until then, because the cost is more than the tenth that was set as the limit.
 - **Why it costs:** the games write meshes without telling the driver, so all memory in use has to be compared once a picture. Comparing less would miss changes.
 - **The phone:** the Card trial passes there: memory changed by both sides, vertices, blending, a channel mask. Not tried on it: textures, depth, indexed and indirect
   draws, texel buffers.
-- **NVIDIA:** not tried, nobody here has such a card.
+- **NVIDIA:** `plain` is not tried, nobody here has such a card.

@@ -6,7 +6,7 @@ symptom: the title shows only sky or stars, play shows the grass a hero kicks up
 state_items: [S004, S009]
 tags: [nvidia, graphics, sound, linux]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Reported on GitHub as issue 1 on 2026-12-25, passed on by the user: version 0.1.2 on CachyOS, GeForce RTX 4090, a DualSense Edge. The first
@@ -58,3 +58,9 @@ formats, vertex input, memory types). That and the validation layer gave one mor
 
 0.2.3 on the reporter's GeForce RTX 4090 (Linux, 2026-12-25): the sound is right now and the game files are remembered (issue 0015); the picture is mostly
 as before. The log has no lost card. To be tried with 0.3.0, which draws NVIDIA cards with pipelines (plan 0016).
+
+The reporter, asked on 2026-12-26 to try 0.3.0, says the same day that the picture is there now: the title and what follows up to the first story scenes look
+right. The answer does not repeat the version and has no log. So one card, a GeForce RTX 4090 on Linux, is known to draw the start of the game, most
+likely with `pipelines`, NVIDIA's default since 0.3.0. Later parts of the game are not reported on. Open until a log or a second player confirms it.
+
+Three smaller remarks came with it: shadows at a distance (issue 0025), the edges of the screen (issue 0031) and no way to quit (plan 0032).

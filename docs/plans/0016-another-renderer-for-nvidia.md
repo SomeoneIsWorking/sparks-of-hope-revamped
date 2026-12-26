@@ -28,3 +28,6 @@ where Ryujinx uses pipelines and descriptor sets, which are known to work on NVI
 - The first word of it playing on an NVIDIA card: a player on RecompLauncher finds it as fast there as Ryujinx (passed on by the user, 2026-12-26).
   The user expects that and it is no defect: the shader translator is Ryujinx's, and 0.3.0 hands work to the driver the same way. The version, card and
   system are not known, so issues 0014 and 0020 stay open until a report names them.
+
+- The first report that names a card: the picture of the start of the game is there on a GeForce RTX 4090 under Linux, whose player was asked to try 0.3.0 (issue 0014,
+  2026-12-26). Neither a log nor the version came with it. Left: later parts of the game, and any NVIDIA card on Windows.

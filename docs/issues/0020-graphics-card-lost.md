@@ -86,3 +86,6 @@ result in it. Left: a player with an NVIDIA card who says whether it plays, or s
 
 GitHub issue 3 (2026-12-26): the same loss with 0.2.3 on Windows with a GeForce RTX 4060, at 24 s. Its trial too finds no shader that does it, 63 tried. To be
 tried with 0.3.0.
+
+On Linux a GeForce RTX 4090 draws the start of the game since its player was asked to try 0.3.0 (issue 0014, 2026-12-26). That card never lost the device, so
+it says nothing about this fault. Windows is still unknown.

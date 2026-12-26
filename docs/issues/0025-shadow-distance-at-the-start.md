@@ -17,3 +17,6 @@ the ground, the line moves with the player, and more of the shadow comes as one 
 Cause: `ImageStore::view` of switchport read the engine's layer count of 0, which stands for all, as 1. The sun's shadows are four layers, here up to
 22, 48, 85 and 166 units from the camera, and only the first was read, so every shadow ended where it does. Textures lost their smaller levels the same way.
 Fixed there (its issue 0028). In the castle grounds a rabbid, the bushes and the castle's own towers now have their shadows from afar.
+
+A player on Linux with an NVIDIA card (GitHub issue 1, 2026-12-26) says that shadows from the middle distance on move and are cut off. That fits this fault, which 0.3.0 still
+has. Unconfirmed for that player until a release has the correction.
