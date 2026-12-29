@@ -17,6 +17,10 @@ title screen with timed button presses, which takes minutes for each run and fai
 
 The games are not played through to find faults (the user, 2026-12-25): each place is started directly, looked at for a few seconds, and left.
 
+The user does not want tests made of scripted button presses (2026-12-29). So none is written any more: what a tool needs done gets a command of the
+control channel, and only a check of the player's input itself presses a button. That day two checks of an update missed their card, as the settings
+page had changed since the script was written.
+
 ## Progress
 
 - 2026-12-26, Sparks of Hope: `/state` says starting, opening the main menu, main menu, loading, playing or leaving (`src/sparks_of_hope/life_cycle.*`),

@@ -15,7 +15,7 @@ re-harness; this file holds only this repository's facts.
 - `tools/build_appimage.py` makes the release's Linux package in `build/release`, `docs/linux-package.md`.
 - `tools/build_windows_zip.py` makes the release's Windows package, `docs/windows-package.md`. `tools/run_wine.py` runs it or `build/windows`
   (configured with target-platform's `provision windows`) under Wine.
-- `tools/install.py ally-player --games <folder> --keys <folder>` puts `build/player` on the Ally (`~/Games/sparks-of-hope`) and in its openSU.
+- `tools/install.py ally --games <folder> --keys <folder>` puts `build/player` on the Ally (`~/Games/sparks-of-hope`) and in its openSU.
   Fedora's openSU starts the menu entry above, so it follows `build/player` by itself. Reinstall after each landed change.
 - The player's saves are in `~/.config/sparks-of-hope-revamped/saves`. No tool run touches them: `run_hidden.py` keeps its own,
   and a test of the player's start sets `XDG_CONFIG_HOME` and `XDG_STATE_HOME`. A player's run takes any free control
