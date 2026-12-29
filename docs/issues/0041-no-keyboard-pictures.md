@@ -23,3 +23,5 @@ last, and "Keyboard" in the settings keeps the keys. `docs/button-pictures.md` h
 
 Seen: Sparks of Hope's title, a battle's start and a tutorial at 4K; Kingdom Battle's title and notices. Not seen: Kingdom Battle's battle and its sticks' pictures, and the change
 between keyboard and pad during play. Kingdom Battle's picture of a pressed stick stays, as nothing says which stick it means.
+
+In 0.5.0 (2026-12-29).

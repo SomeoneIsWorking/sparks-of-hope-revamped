@@ -23,3 +23,5 @@ Another player saw text scroll oddly in some text boxes at 4K, without saying wh
 
 **Cause** (`docs/interface-areas.md`): areas that belong to a place in the world are 1920x1080 whatever the picture is, and a size that follows its content is measured in the picture's pixels
 and scaled once more. **Fix**: `src/sparks_of_hope/interface_areas.*`. Seen right at 4K on 2026-12-29: the title's ribbon and "HERE WE GO!". A speech bubble and the odd scrolling have not been seen.
+
+In 0.5.0 (2026-12-29).

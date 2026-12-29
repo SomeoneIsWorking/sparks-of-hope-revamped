@@ -23,3 +23,5 @@ code with it. NVIDIA's driver fails with that same pair (issue 0014). One player
 Tried on 2026-12-29 on an RX 6700 XT with AMD's own open driver for Linux (2025.Q2.1), whose shader compiler is the one in the player's log: Beacon Beach is drawn right with
 pipelines and shared memory, and the plain way with copied memory. That driver cannot do shader objects with descriptor buffers, so the black picture itself was not reproduced. Whether it
 is gone is for a player with such a card to say.
+
+In 0.5.0 (2026-12-29).

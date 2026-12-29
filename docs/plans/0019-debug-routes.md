@@ -27,4 +27,5 @@ page had changed since the script was written.
   and `/start-file?0` goes from the title into a saved file without a button. A hidden run stood in a battle 50 s after its start. With
   `tools/scene_save.py` that reaches any world or battle.
 - `SPARKS_ARGUMENTS` gives a game's program a command line (switchport), for the switches its makers left in it.
+- 2026-12-29: `/update` and `/update?next` do the steps of the "Updates" card, and `tools/check_update.py` checks a package with them.
 - Left: the settings page, the same for Kingdom Battle, the list at the end of a run, one command for all places.

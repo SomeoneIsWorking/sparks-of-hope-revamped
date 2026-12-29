@@ -135,7 +135,8 @@ int run(sparks::Config config) {
                                                                    .quit = quit,
                                                                    .workers = config.game.cores});
   apply(options, *part, nullptr);
-  const sparks::ControlChannel control(config.control_port, game, controller, *part, pad ? &*pad : nullptr);
+  const sparks::ControlChannel control(
+      config.control_port, game, controller, *part, pad ? &*pad : nullptr, updates ? &*updates : nullptr);
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
   const switchport::kernel::RunningProgram running = game.run();
   while (!game.process().wait(kInputPeriod)) {

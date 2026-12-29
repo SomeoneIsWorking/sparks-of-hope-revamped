@@ -24,6 +24,7 @@ re-harness; this file holds only this repository's facts.
   port 7391 answers `/state` (what the game is doing, such as "main menu" or "playing"), `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
 - `SPARKS_FRAME_LIMIT=30` starts at the console's rate (60 without it); `/frame-limit?30` changes it during a run.
 - `/free-cores?1` lets the game's threads take any idle core during a run, `/free-cores?0` keeps them on the console's again (the default).
+- `/update` tells what the "Updates" card shows and `/update?next` does its next step; `tools/check_update.py` uses them on a package.
 - `/lose-graphics` behaves as if the graphics card was lost: the game ends with a message.
 - `SPARKS_WORKERS=3` gives the engine the console's three threads for a picture (4 without it).
 - `tools/read_timeline.py` shows where the time of a picture goes in a run: cores, threads, renderer, graphics card.

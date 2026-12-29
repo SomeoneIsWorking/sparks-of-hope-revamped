@@ -139,8 +139,9 @@ ControlChannel::ControlChannel(std::uint16_t port,
                                switchport::Game &game,
                                ScriptedController &controller,
                                TitlePart &title,
-                               switchport::input::VirtualPad *pad)
-    : game_(game), controller_(controller), title_(title), pad_(pad),
+                               switchport::input::VirtualPad *pad,
+                               Updates *updates)
+    : game_(game), controller_(controller), title_(title), pad_(pad), updates_(updates),
       server_({.port = port}, [this](const lucent::http::Request &request) {
         return answer(request);
       }) {
@@ -172,6 +173,9 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   }
   if (path == "/pad") {
     return move_pad(request.query());
+  }
+  if (path == "/update") {
+    return update(request.query());
   }
   if (path == "/frame-limit") {
     float limit = 0;
@@ -226,7 +230,19 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
       "Not Found",
       "/state /start-file?0 /threads /timeline /graphics /frame /draws /texture?at=10d07aae00 "
       "/memory?at=ffff8001029bad00&bytes=100 "
-      "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /free-cores?0 /lose-graphics /quit\n");
+      "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /free-cores?0 /update?next /lose-graphics /quit\n");
+}
+
+lucent::http::Response ControlChannel::update(std::string_view query) const {
+  using lucent::http::Response;
+  if (updates_ == nullptr) {
+    return Response::text(404, "Not Found", "this run does not update itself\n");
+  }
+  if (query == "next") {
+    updates_->advance();
+  }
+  return Response::text(
+      200, "OK", std::format("{}\n{}\n{}\n", updates_->next_step(), updates_->name(), updates_->description()));
 }
 
 lucent::http::Response ControlChannel::move_pad(std::string_view query) const {

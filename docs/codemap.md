@@ -64,6 +64,7 @@
 | `tools/opensu_keys.py` | What the menu entries tell openSU, from the package's entry |
 | `tools/install_shortcut.py` | This machine's menu and desktop entry |
 | `tools/run_wine.py` | One run of the Windows program under Wine, unseen, with its log |
+| `tools/check_update.py` | One package replacing itself with the newest release, through the control channel |
 | `tools/run_hidden.py` | One hidden run with its log |
 | `tools/read_timeline.py` | Where the time of a picture goes in a running game |
 | `tools/survey_modules.py` | What the game's modules import and export |
