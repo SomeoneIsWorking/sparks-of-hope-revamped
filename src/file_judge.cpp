@@ -11,7 +11,9 @@
 #include <exception>
 #include <format>
 #include <fstream>
+#include <map>
 #include <optional>
+#include <ranges>
 #include <string_view>
 
 namespace sparks {
@@ -84,8 +86,8 @@ recognise_package(const PackageSurvey &survey, const fs::path &file, const fs::p
     return *role;
   }
   if (title_with_add_on(survey) != nullptr) {
-    reason = name + " is an add-on. Leave it beside the game's file, where it is found by itself.";
-    return FileRole::None;
+    reason = name + " is an add-on. Its folder is remembered, with all add-ons in it.";
+    return FileRole::AddOn;
   }
   if (!survey.titles.empty()) {
     reason = other_game(name);
@@ -129,25 +131,40 @@ FileRole recognise(const fs::path &file, const fs::path &keys, std::string &reas
   return FileRole::None;
 }
 
-std::vector<fs::path> add_ons_beside(const fs::path &folder, const GameFiles &files) {
+const Title *title_of_add_on(const fs::path &file) {
+  try {
+    return title_with_add_on(switchport::loader::survey_package({}, file));
+  } catch (const std::exception &error) {
+    lucent::warn("files", "{} is left out: {}", file.string(), error.what());
+    return nullptr;
+  }
+}
+
+std::vector<fs::path> find_add_ons(const std::set<fs::path> &places, const GameFiles &files) {
   const PackageSurvey game = switchport::loader::survey_package(files.keys, files.game);
-  std::vector<fs::path> found;
-  std::error_code unreadable;
-  for (const auto &entry : fs::directory_iterator(folder, unreadable)) {
-    if (!is_package_named(entry.path(), ".nsp") || !entry.is_regular_file(unreadable)) {
+  std::map<fs::path, fs::path> found;
+  const auto look_at = [&](const fs::path &file) {
+    std::error_code unreadable;
+    if (!is_package_named(file, ".nsp") || !fs::is_regular_file(file, unreadable)) {
+      return;
+    }
+    const Title *title = title_of_add_on(file);
+    if (title != nullptr && std::ranges::find(game.titles, title->program_id) != game.titles.end()) {
+      found.emplace(file.filename(), file);
+    }
+  };
+  for (const fs::path &place : places) {
+    std::error_code unreadable;
+    if (!fs::is_directory(place, unreadable)) {
+      look_at(place);
       continue;
     }
-    try {
-      const Title *title = title_with_add_on(switchport::loader::survey_package({}, entry.path()));
-      if (title != nullptr && std::ranges::find(game.titles, title->program_id) != game.titles.end()) {
-        found.push_back(entry.path());
-      }
-    } catch (const std::exception &error) {
-      lucent::warn("files", "{} is left out: {}", entry.path().string(), error.what());
+    for (const auto &entry : fs::directory_iterator(place, unreadable)) {
+      look_at(entry.path());
     }
   }
-  std::ranges::sort(found);
-  return found;
+  const auto files_found = std::views::values(found);
+  return {files_found.begin(), files_found.end()};
 }
 
 std::string judge(const GameFiles &files) {

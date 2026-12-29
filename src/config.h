@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <optional>
 #include <span>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -20,6 +21,12 @@ struct OwnedGame;
 
 /// The port's own name.
 inline constexpr std::string_view kProduct = "Sparks of Hope: Revamped";
+
+/// The command line asks for something the port does not know.
+class BadArgument : public std::runtime_error {
+public:
+  using std::runtime_error::runtime_error;
+};
 
 /// Everything a run is told from outside, read once at start-up.
 struct Config {

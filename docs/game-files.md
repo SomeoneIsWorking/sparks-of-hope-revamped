@@ -19,7 +19,9 @@ stay where they are and are only read.
 - **Files are judged by content.** A package's tickets name its titles without keys, so another game, an add-on or a second update is
   told before the keys are there. With all three the game is opened and its version compared with the known one (`src/known_build.h`).
 - **No CRC32 is computed.** It is for the player to compare; reading 8 GB would take long and other good copies exist.
-- **Add-ons** of the chosen game that lie beside the game or the update are loaded too; those of the other game are not.
+- **Add-ons** of the chosen game that lie beside the game or the update are loaded too; those of the other game are not. From another folder one of
+  them is chosen or dropped in the window: its folder is kept with the game (`add-ons` in `files.cfg`), and everything of that game in it is loaded. For
+  a game chosen before nothing else has to be chosen again. `--add-on=<file or folder>` does the same for one run, as RecompLauncher uses it.
 - **Which game** the packages hold decides the title's part (`title_of`, `src/title.*`), and the update the window
   asks for.
 - **Both games.** The window asks for one game. Asked again it takes that game's files anew or the other's, which are then kept beside the

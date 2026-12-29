@@ -13,7 +13,8 @@ colour (the shared Slant Stage format). A player with one game never sees it.
 | Which pictures of a game stand for it | `kArt` beside each title's `kTitle` |
 | Reading them from the player's packages | `load_art` and `DataArchive`, `src/snowdrop`; `PackageFiles` and `unpack_astc_5x5` in switchport |
 
-- **Which game.** `--title=` names one, then `SPARKS_TITLE`; the words are `sparks-of-hope` and `kingdom-battle`. `--game`, `--update` and
+- **Which game.** `--title <name>` names one, then `SPARKS_TITLE`; the words are `sparks-of-hope` and `kingdom-battle`. Without that game's files the
+  window asks for them, and an unknown name ends the port with exit code 2. openSU and Steam entries start one game this way. `--game`, `--update` and
   `--keys` name one by its files, as RecompLauncher does. Otherwise the choice opens when there are two, on the game played last.
 - **A restart into a new version** leaves `title.resume` in the options, so the next start plays the same game without asking, once. The
   updater gives the new version the environment the old one was first given, so nothing can be handed over there.

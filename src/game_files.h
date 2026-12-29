@@ -13,6 +13,8 @@ struct GameFiles {
   std::filesystem::path keys;
   std::filesystem::path game;
   std::filesystem::path update;
+  /// Add-ons, or folders of them, that do not lie beside the game or its update.
+  std::vector<std::filesystem::path> add_ons;
 
   /// Those that are not there, or not named, which gives an empty path.
   [[nodiscard]] std::vector<std::filesystem::path> missing() const;
@@ -38,7 +40,7 @@ void keep_games(std::span<const KeptGame> games, const std::filesystem::path &to
 
 /// The packages in a folder, in the order of their names.
 [[nodiscard]] std::vector<std::filesystem::path> packages_in(const std::filesystem::path &folder);
-/// The game, its update and the add-ons of the game that lie beside either.
+/// The game, its update and the add-ons of the game: those beside either, and those of `GameFiles::add_ons`.
 [[nodiscard]] std::vector<std::filesystem::path> packages_of(const GameFiles &files);
 
 } // namespace sparks

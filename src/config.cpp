@@ -94,8 +94,16 @@ fs::path open_log() {
   return log;
 }
 
-/// "--game=/path": the value after the name, if the argument is of that name.
-std::optional<std::string_view> value_of(std::string_view argument, std::string_view name) {
+/// "--game=/path" or "--game /path": the value, if the first argument is of that name. Takes a value of its own away.
+std::optional<std::string_view> value_of(std::span<char *const> &arguments, std::string_view name) {
+  const std::string_view argument = arguments.front();
+  if (argument == name) {
+    if (arguments.size() < 2) {
+      throw BadArgument(std::format("{} needs a value; --help lists them", name));
+    }
+    arguments = arguments.subspan(1);
+    return arguments.front();
+  }
   if (!argument.starts_with(name) || argument.substr(name.size(), 1) != "=") {
     return std::nullopt;
   }
@@ -103,21 +111,24 @@ std::optional<std::string_view> value_of(std::string_view argument, std::string_
 }
 
 void read_arguments(std::span<char *const> arguments, Config &config) {
-  for (const std::string_view argument : arguments) {
-    if (const auto game = value_of(argument, "--game")) {
+  for (; !arguments.empty(); arguments = arguments.subspan(1)) {
+    const std::string_view argument = arguments.front();
+    if (const auto game = value_of(arguments, "--game")) {
       config.named_files.game = *game;
-    } else if (const auto update = value_of(argument, "--update")) {
+    } else if (const auto update = value_of(arguments, "--update")) {
       config.named_files.update = *update;
-    } else if (const auto keys = value_of(argument, "--keys")) {
+    } else if (const auto keys = value_of(arguments, "--keys")) {
       config.named_files.keys = *keys;
-    } else if (const auto title = value_of(argument, "--title")) {
+    } else if (const auto add_on = value_of(arguments, "--add-on")) {
+      config.named_files.add_ons.emplace_back(*add_on);
+    } else if (const auto title = value_of(arguments, "--title")) {
       config.title = *title;
     } else if (argument == "--choose-files") {
       config.choose_files = true;
     } else if (argument == "--help") {
       config.help = true;
     } else {
-      throw std::runtime_error("unknown argument " + std::string(argument) + "; --help lists them");
+      throw BadArgument("unknown argument " + std::string(argument) + "; --help lists them");
     }
   }
 }
@@ -218,7 +229,7 @@ Config read_config(std::span<char *const> arguments) {
     config.title = lucent::config::text("TITLE");
   }
   if (!config.title.empty() && title_named(config.title) == nullptr) {
-    throw std::runtime_error("the port has no game named " + config.title);
+    throw BadArgument("the port has no game named " + config.title + "; --help lists them");
   }
   config.save_folder = find_save_folder();
   config.data_folder = config.save_folder.parent_path();

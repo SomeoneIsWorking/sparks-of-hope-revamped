@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 
+import opensu_keys
 import settings
 
 NAME = "sparks-of-hope-revamped"
@@ -42,7 +43,7 @@ def write_entries(uv: str) -> None:
     text = "\n".join([
         "[Desktop Entry]", "Type=Application", "Name=Sparks of Hope (test)",
         "Comment=The PC port of Mario + Rabbids Sparks of Hope, newest build", f"Exec={shlex.join([*command, '--built'])}",
-        f"Path={settings.ROOT}", f"Icon={ICON}", "Categories=Game;", "Terminal=false", ""])
+        f"Path={settings.ROOT}", f"Icon={ICON}", "Categories=Game;", "Terminal=false", *opensu_keys.lines(), ""])
     for entry in ENTRIES:
         entry.parent.mkdir(parents=True, exist_ok=True)
         entry.write_text(text)

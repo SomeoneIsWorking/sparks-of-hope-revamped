@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 
+import opensu_keys
 import player_build
 
 NAME = "sparks-of-hope-revamped"
@@ -24,7 +25,7 @@ START = """#!/bin/sh
 here=$(dirname "$(readlink -f "$0")")
 export LD_LIBRARY_PATH="$here/lib${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}"
 export SPARKS_GAME_FOLDER={games} SPARKS_KEY_FOLDER={keys} SPARKS_FULLSCREEN="${{SPARKS_FULLSCREEN-1}}"
-exec "$here/sparks-of-hope"
+exec "$here/sparks-of-hope" "$@"
 """
 
 ENTRY = """[Desktop Entry]
@@ -37,6 +38,7 @@ Path={folder}
 Icon={folder}/icon.png
 Categories=Game;
 Terminal=false
+{opensu}
 """
 
 
@@ -60,7 +62,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as made:
         start, entry = pathlib.Path(made, "play.sh"), pathlib.Path(made, f"{NAME}.desktop")
         start.write_text(START.format(games=shlex.quote(arguments.games), keys=shlex.quote(arguments.keys)))
-        entry.write_text(ENTRY.format(title=TITLE, folder=folder))
+        entry.write_text(ENTRY.format(title=TITLE, folder=folder, opensu="\n".join(opensu_keys.lines())))
         start.chmod(0o755)
         entry.chmod(0o755)
         libraries = [player_build.SWITCHPORT / "build/managed/lib" / name for name in LIBRARIES]

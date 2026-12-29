@@ -36,10 +36,13 @@ constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope or King
                                    "  --game=<file>    the game, XCI or NSP\n"
                                    "  --update=<file>  its last update, NSP\n"
                                    "  --keys=<file>    prod.keys of your Switch\n"
-                                   "  --title=<name>   sparks-of-hope or kingdom-battle, without asking which\n"
+                                   "  --add-on=<path>  an add-on or a folder of them; those beside the game are found\n"
+                                   "  --title <name>   sparks-of-hope or kingdom-battle, without asking which\n"
                                    "  --choose-files   ask for a game's files again, or for the other game's\n\n"
                                    "Without the three files a window asks for them the first time. With both games\n"
                                    "you choose one at each start.\n";
+/// How the program ends when its command line is wrong.
+constexpr int kBadArgument = 2;
 /// After this many pictures the game runs, so this version works.
 constexpr std::uint64_t kWorkingPictures = 50;
 /// How often the player's input is read.
@@ -192,6 +195,6 @@ int main(int count, char **arguments) {
     if (!sparks::is_hidden_run()) {
       switchport::host::show_error(sparks::kProduct, error.what());
     }
-    return 1;
+    return dynamic_cast<const sparks::BadArgument *>(&error) != nullptr ? kBadArgument : 1;
   }
 }

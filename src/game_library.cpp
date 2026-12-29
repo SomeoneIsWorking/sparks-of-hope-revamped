@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <optional>
+#include <set>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
@@ -34,8 +35,8 @@ void add(std::vector<OwnedGame> &games, OwnedGame game) {
 /// Asks for one game's files, and keeps them beside those of the other game.
 std::optional<OwnedGame>
 ask_for_game(const Config &config, std::vector<KeptGame> kept, const std::vector<fs::path> &missing) {
-  const fs::path keys = kept.empty() ? fs::path() : kept.back().files.keys;
-  const std::optional<GameFiles> files = ask_for_game_files(keys, missing, config.setup_trial);
+  std::optional<GameFiles> files =
+      ask_for_game_files(kept, missing, config.title.empty() ? nullptr : title_named(config.title), config.setup_trial);
   if (!files) {
     return std::nullopt;
   }
@@ -45,6 +46,15 @@ ask_for_game(const Config &config, std::vector<KeptGame> kept, const std::vector
       other.title = title_of(other.files.keys, std::vector{other.files.game, other.files.update}).word;
     }
   }
+  for (const KeptGame &other : kept) {
+    if (other.title == game.title->word) {
+      const std::vector<fs::path> &before = other.files.add_ons;
+      files->add_ons.insert(files->add_ons.begin(), before.begin(), before.end());
+    }
+  }
+  const std::set<fs::path> each(files->add_ons.begin(), files->add_ons.end());
+  files->add_ons.assign(each.begin(), each.end());
+  game.packages = packages_of(*files);
   std::erase_if(kept, [&game](const KeptGame &other) {
     return other.title.empty() || other.title == game.title->word;
   });
@@ -68,7 +78,10 @@ std::vector<OwnedGame> find_kept(const Config &config, PlayerOptions &options) {
       add(games, owned(game.files));
     }
   }
-  if (!config.setup_trial && !config.choose_files && !options.choose_files.get() && !games.empty()) {
+  const bool has_wanted = config.title.empty()
+                              ? !games.empty()
+                              : std::ranges::find(games, title_named(config.title), &OwnedGame::title) != games.end();
+  if (!config.setup_trial && !config.choose_files && !options.choose_files.get() && has_wanted) {
     return games;
   }
   if (config.game.hidden && !config.setup_trial) {

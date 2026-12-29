@@ -59,6 +59,7 @@
 | `tools/draw_buttons.py` | The pictures of buttons as masks, during the build |
 | `tools/list_accepted_files.py` | The CRC32 list of the setup window, from `recomplauncher.json`, during the build |
 | `tools/settings.py` | Reading `.env` for the tools |
+| `tools/opensu_keys.py` | What the menu entries tell openSU, from the package's entry |
 | `tools/install_shortcut.py` | This machine's menu and desktop entry |
 | `tools/run_wine.py` | One run of the Windows program under Wine, unseen, with its log |
 | `tools/run_hidden.py` | One hidden run with its log |

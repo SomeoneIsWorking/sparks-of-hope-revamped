@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <fstream>
 #include <functional>
+#include <ranges>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -29,6 +30,9 @@ constexpr std::array kLines{Line{.name = "keys", .file = &GameFiles::keys},
                             Line{.name = "game", .file = &GameFiles::game},
                             Line{.name = "update", .file = &GameFiles::update}};
 constexpr std::string_view kTitleLine = "title";
+constexpr std::string_view kAddOnsLine = "add-ons";
+/// No name of a file holds it on Windows.
+constexpr char kBetweenAddOns = '|';
 
 } // namespace
 
@@ -63,6 +67,10 @@ std::vector<KeptGame> read_kept_games(const fs::path &from) {
       games.back().files.*line->file = fs::path(value);
     } else if (name == kTitleLine) {
       games.back().title = value;
+    } else if (name == kAddOnsLine) {
+      for (const auto place : std::views::split(value, kBetweenAddOns)) {
+        games.back().files.add_ons.emplace_back(std::string(place.begin(), place.end()));
+      }
     }
   }
   return games;
@@ -74,6 +82,15 @@ void keep_games(std::span<const KeptGame> games, const fs::path &to) {
     text.append(kTitleLine).append("=").append(game.title).append("\n");
     for (const Line &line : kLines) {
       text.append(line.name).append("=").append((game.files.*line.file).string()).append("\n");
+    }
+    if (!game.files.add_ons.empty()) {
+      text.append(kAddOnsLine);
+      char before = '=';
+      for (const fs::path &place : game.files.add_ons) {
+        text.append(1, before).append(place.string());
+        before = kBetweenAddOns;
+      }
+      text.append("\n");
     }
   }
   if (std::string error; !lucent::platform::write_file_atomically(to, text, error)) {
@@ -98,12 +115,12 @@ std::vector<fs::path> packages_in(const fs::path &folder) {
 }
 
 std::vector<fs::path> packages_of(const GameFiles &files) {
+  std::set places{files.game.parent_path(), files.update.parent_path()};
+  places.insert(files.add_ons.begin(), files.add_ons.end());
+  const std::vector<fs::path> add_ons = find_add_ons(places, files);
   std::vector<fs::path> packages{files.game, files.update};
-  for (const fs::path &folder : std::set{files.game.parent_path(), files.update.parent_path()}) {
-    const std::vector<fs::path> add_ons = add_ons_beside(folder, files);
-    packages.insert(packages.end(), add_ons.begin(), add_ons.end());
-  }
-  lucent::info("files", "{} add-ons beside the game", packages.size() - 2);
+  packages.insert(packages.end(), add_ons.begin(), add_ons.end());
+  lucent::info("files", "{} add-ons found in {} places", add_ons.size(), places.size());
   return packages;
 }
 

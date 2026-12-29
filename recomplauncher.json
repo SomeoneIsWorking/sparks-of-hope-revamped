@@ -29,11 +29,61 @@
       "help": "The game's files are encrypted; the console's keys open them.",
       "role": "key",
       "formats": [{ "type": "file", "extensions": ["keys"] }]
+    },
+    {
+      "id": "dlc1",
+      "label": "Add-on 1 (.nsp)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["nsp"] }]
+    },
+    {
+      "id": "dlc2",
+      "label": "Add-on 2 (.nsp)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["nsp"] }]
+    },
+    {
+      "id": "dlc3",
+      "label": "Add-on 3 (.nsp)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["nsp"] }]
+    },
+    {
+      "id": "dlc4",
+      "label": "Add-on 4 (.nsp)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["nsp"] }]
+    },
+    {
+      "id": "dlc5",
+      "label": "Add-on 5 (.nsp)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["nsp"] }]
+    },
+    {
+      "id": "dlc6",
+      "label": "Add-on 6 (.nsp)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["nsp"] }]
+    },
+    {
+      "id": "dlc7",
+      "label": "Add-on 7 (.nsp)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["nsp"] }]
     }
   ],
   "start": {
     "program": ["Sparks of Hope Revamped.exe", "Sparks_of_Hope_Revamped-x86_64.AppImage", "AppRun"],
-    "args": ["--game={input:game}", "--update={input:update}", "--keys={input:keys}"]
+    "args": ["--game={input:game}", "--update={input:update}", "--keys={input:keys}",
+             "--add-on={input:dlc1}", "--add-on={input:dlc2}", "--add-on={input:dlc3}", "--add-on={input:dlc4}", "--add-on={input:dlc5}", "--add-on={input:dlc6}", "--add-on={input:dlc7}"]
   },
   "saves": ["{data}/saves", "{data}/kingdom-battle/saves", "{data}/options.cfg"],
   "config": [{ "id": "main", "format": "ini", "file": [{ "path": "{data}/options.cfg" }] }],

@@ -6,3 +6,6 @@ Exec=sparks-of-hope
 Icon=io.github.SomeoneIsWorking.sparks-of-hope-revamped
 Categories=Game;
 Terminal=false
+X-OpenSU-Label=Revamped
+X-OpenSU-BoxArt=switch/Mario + Rabbids Sparks of Hope
+X-OpenSU-Games=sparks-of-hope:switch/Mario + Rabbids Sparks of Hope;kingdom-battle:switch/Mario + Rabbids Kingdom Battle;

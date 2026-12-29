@@ -2,6 +2,7 @@
 
 #include "accepted_files.h"
 #include "file_judge.h"
+#include "title.h"
 
 #include <SDL3/SDL.h>
 #include <lucent/log.h>
@@ -102,16 +103,38 @@ private:
   std::shared_ptr<Answer> answer_ = std::make_shared<Answer>();
 };
 
-setup_ui::Config screen(std::shared_ptr<fs::path> keys, const std::vector<fs::path> &missing) {
+/// What the player chose beside the three files that are asked for, and what earlier runs know.
+struct Chosen {
+  std::span<const KeptGame> kept;
+  fs::path keys;
+  std::vector<fs::path> add_ons;
+  /// A game of an earlier run that the player added something to.
+  const KeptGame *extended = nullptr;
+
+  void take_add_on(const fs::path &file) {
+    add_ons.push_back(file.parent_path());
+    const Title *title = title_of_add_on(file);
+    const auto known = std::ranges::find_if(kept, [title](const KeptGame &game) {
+      return title != nullptr && game.title == title->word && game.files.present();
+    });
+    if (known != kept.end()) {
+      extended = &*known;
+    }
+  }
+};
+
+setup_ui::Config screen(Chosen &chosen, const std::vector<fs::path> &missing, const Title *wanted) {
   setup_ui::Config config;
   config.title = "Sparks of Hope: Revamped";
-  config.message = "Choose your own copy of Sparks of Hope or Kingdom Battle, its last update and your Switch's keys.";
+  config.message = std::format("Choose your own copy of {}, its last update and your Switch's keys.",
+                               wanted == nullptr ? "Sparks of Hope or Kingdom Battle" : wanted->name);
   if (!missing.empty()) {
     config.message =
         std::format("A file chosen before is not there now: {}. Connect its drive and start again, or choose anew.",
                     missing.front().string());
   }
   config.hint = "You can choose all three at once, or drop them here.\n"
+                "Add-ons beside the game are found by themselves; from another folder, choose or drop one of them here.\n"
                 "The other game can be added later in the game's options, under GAME FILES.";
   for (const AcceptedFile &file : kAcceptedFiles) {
     config.hint += std::format("\n{}: CRC32 {}", file.name, file.crc32);
@@ -123,10 +146,12 @@ setup_ui::Config screen(std::shared_ptr<fs::path> keys, const std::vector<fs::pa
     config.files.push_back(
         {.key = std::string(asked.key), .name = std::string(asked.name), .label = std::string(asked.label)});
   }
-  config.identify = [keys = std::move(keys)](const fs::path &path, std::string &reason) {
-    const FileRole role = recognise(path, *keys, reason);
+  config.identify = [&chosen](const fs::path &path, std::string &reason) {
+    const FileRole role = recognise(path, chosen.keys, reason);
     if (role == FileRole::Keys) {
-      *keys = path;
+      chosen.keys = path;
+    } else if (role == FileRole::AddOn) {
+      chosen.take_add_on(path);
     }
     const auto asked = std::ranges::find(kAsked, role, &Asked::role);
     return asked == kAsked.end() ? std::string() : std::string(asked->key);
@@ -144,11 +169,14 @@ GameFiles gather(std::span<const setup_ui::StagedFile> chosen) {
   return files;
 }
 
-void choose(setup_ui::Session &session, const std::vector<fs::path> &chosen) {
+void choose(setup_ui::Session &session, const std::vector<fs::path> &files, Chosen &chosen) {
   std::string refused;
-  session.add_selected(chosen, refused);
+  session.add_selected(files, refused);
   if (!refused.empty()) {
     lucent::info("setup", "{}", refused);
+  }
+  if (const KeptGame *game = std::exchange(chosen.extended, nullptr)) {
+    session.add_selected({game->files.keys, game->files.game, game->files.update}, refused);
   }
 }
 
@@ -178,23 +206,27 @@ void keep_picture(setup_ui::View &view, const fs::path &file) {
 
 } // namespace
 
-std::optional<GameFiles>
-ask_for_game_files(const fs::path &keys, const std::vector<fs::path> &missing, const std::optional<SetupTrial> &trial) {
+std::optional<GameFiles> ask_for_game_files(const std::vector<KeptGame> &kept,
+                                            const std::vector<fs::path> &missing,
+                                            const Title *wanted,
+                                            const std::optional<SetupTrial> &trial) {
   GameFiles files;
+  Chosen beside{.kept = kept, .keys = {}, .add_ons = {}};
   setup_ui::Session session(
-      screen(std::make_shared<fs::path>(), missing), {}, [&files](const std::vector<setup_ui::StagedFile> &chosen) {
+      screen(beside, missing, wanted), {}, [&files, &beside](const std::vector<setup_ui::StagedFile> &chosen) {
         files = gather(chosen);
+        files.add_ons = beside.add_ons;
         return judge(files);
       });
-  if (std::error_code none; fs::is_regular_file(keys, none)) {
-    choose(session, {keys});
+  if (std::error_code none; !kept.empty() && fs::is_regular_file(kept.back().files.keys, none)) {
+    choose(session, {kept.back().files.keys}, beside);
   }
   setup_ui::View view(session, view_options(session, trial));
   if (!view.open()) {
     throw std::runtime_error("the screen that asks for the game cannot open: " + view.last_error());
   }
   if (trial) {
-    choose(session, trial->chosen);
+    choose(session, trial->chosen, beside);
     session.validate_if_ready();
     view.frame();
     keep_picture(view, trial->picture);
@@ -210,7 +242,7 @@ ask_for_game_files(const fs::path &keys, const std::vector<fs::path> &missing, c
       }
     }
     if (const std::vector<fs::path> chosen = picker.take(); !chosen.empty()) {
-      choose(session, chosen);
+      choose(session, chosen, beside);
     }
     session.validate_if_ready();
     view.frame();
