@@ -4,14 +4,14 @@
 #include "game_language.h"
 #include "game_library.h"
 #include "help.h"
+#include "picture_lines.h"
+#include "player_input.h"
 #include "player_options.h"
-#include "scripted_controller.h"
 #include "title.h"
 #include "updates.h"
 
 #include "switchport/host/window.h"
 #include "switchport/input/controllers.h"
-#include "switchport/input/virtual_pad.h"
 
 #include <lucent/log.h>
 #include <lucent/text.h>
@@ -32,15 +32,16 @@
 
 namespace {
 
-constexpr std::string_view kHelp = "Plays Mario + Rabbids Sparks of Hope or Kingdom Battle from your own files.\n\n"
-                                   "  --game=<file>    the game, XCI or NSP\n"
-                                   "  --update=<file>  its last update, NSP\n"
-                                   "  --keys=<file>    prod.keys of your Switch\n"
-                                   "  --add-on=<path>  an add-on or a folder of them; those beside the game are found\n"
-                                   "  --title <name>   sparks-of-hope or kingdom-battle, without asking which\n"
-                                   "  --choose-files   ask for a game's files again, or for the other game's\n\n"
-                                   "Without the three files a window asks for them the first time. With both games\n"
-                                   "you choose one at each start.\n";
+constexpr std::string_view kHelp =
+    "Plays Mario + Rabbids Sparks of Hope or Kingdom Battle from the original game's files.\n\n"
+    "  --game=<file>    the game, XCI or NSP\n"
+    "  --update=<file>  its last update, NSP\n"
+    "  --keys=<file>    prod.keys of the Switch\n"
+    "  --add-on=<path>  an add-on or a folder of them; those beside the game are found\n"
+    "  --title <name>   sparks-of-hope or kingdom-battle, without asking which\n"
+    "  --choose-files   ask for a game's files again, or for the other game's\n\n"
+    "Without the three files a window asks for them the first time. With both games\n"
+    "the choice comes at each start.\n";
 /// How the program ends when its command line is wrong.
 constexpr int kBadArgument = 2;
 /// After this many pictures the game runs, so this version works.
@@ -76,7 +77,6 @@ private:
 /// Gives the options to those who follow them while the game runs.
 void apply(const sparks::PlayerOptions &options, sparks::TitlePart &part, switchport::host::Window *window) {
   part.limit_frames(static_cast<float>(options.frame_rate.get()));
-  part.size_pictures(options.picture_lines.get());
   if (window != nullptr) {
     window->set_fullscreen(options.full_screen.get());
   }
@@ -110,17 +110,13 @@ int run(sparks::Config config) {
     lucent::info("window", "no display, so pictures only reach the control channel");
   }
   choice.close_window();
-  std::optional<switchport::input::VirtualPad> pad;
-  if (config.virtual_pad) {
-    pad.emplace();
-  }
-  // Any other hidden run takes its input from the control channel alone.
+  // Nobody plays a hidden run, so the pads of the desktop's user are not for it.
   std::optional<switchport::input::Controllers> player;
-  if (!config.game.hidden || pad) {
+  if (!config.game.hidden) {
     player.emplace();
   }
-  sparks::ScriptedController controller(player ? &*player : nullptr);
-  switchport::Game game(config.game, controller, window ? &*window : nullptr);
+  sparks::PlayerInput input(player ? &*player : nullptr);
+  switchport::Game game(config.game, input, window ? &*window : nullptr);
   std::optional<sparks::Updates> updates;
   if (!self_update::started_by_launcher()) {
     updates.emplace(config.data_folder, config.release_server);
@@ -128,15 +124,20 @@ int run(sparks::Config config) {
       updates->look_quietly();
     }
   }
+  const auto window_size = [&window] {
+    return window ? window->size() : switchport::host::PixelSize{};
+  };
+  sparks::PictureLines lines(options.picture_lines.get(), window_size());
   sparks::QuitEntry quit;
   const std::unique_ptr<sparks::TitlePart> part = title.make_part({.game = game,
                                                                    .options = options,
                                                                    .updates = updates ? &*updates : nullptr,
                                                                    .quit = quit,
-                                                                   .workers = config.game.cores});
+                                                                   .workers = config.game.cores,
+                                                                   .picture_lines = lines.get()});
   apply(options, *part, nullptr);
   const sparks::ControlChannel control(
-      config.control_port, game, controller, *part, pad ? &*pad : nullptr, updates ? &*updates : nullptr);
+      config.control_port, game, *part, updates ? &*updates : nullptr, window ? &*window : nullptr);
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
   const switchport::kernel::RunningProgram running = game.run();
   while (!game.process().wait(kInputPeriod)) {
@@ -156,11 +157,13 @@ int run(sparks::Config config) {
     } else if (window) {
       options.full_screen.set(window->fullscreen());
     }
+    lines.follow(options.picture_lines.get(), window_size(), sparks::PictureLines::Clock::now());
+    part->size_pictures(lines.get());
     if (player) {
       player->set_bottom_is_a(options.bottom_confirms.get());
       player->update();
     }
-    if (controller.take_confirm()) {
+    if (input.take_confirm()) {
       part->skip_opening();
     }
     if (game.graphics().stopped()) {

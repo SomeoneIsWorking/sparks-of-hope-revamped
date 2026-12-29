@@ -4,17 +4,15 @@
 
 #include <atomic>
 #include <cstdint>
-#include <mutex>
 
 namespace sparks {
 
-/// Lets whoever drives the run hold player one's controller; the player's own counts while nothing is held.
-class ScriptedController final : public switchport::input::ControllerSource {
+/// The players' controllers on their way to the game, watched for the press that skips the opening.
+class PlayerInput final : public switchport::input::ControllerSource {
 public:
-  /// `player` may be null and outlives this.
-  explicit ScriptedController(switchport::input::ControllerSource *player) : player_(player) {}
+  /// `players` outlives this. Without it, as in a hidden run, the first controller is there and nobody touches it.
+  explicit PlayerInput(switchport::input::ControllerSource *players) : players_(players) {}
 
-  void hold(const switchport::input::ControllerState &state);
   /// Whether any player pressed A or + since the last call. A button held since before the first sample does not count.
   [[nodiscard]] bool take_confirm();
 
@@ -22,11 +20,9 @@ public:
   void rumble(std::size_t player, bool right_side, const switchport::input::Rumble &value) override;
 
 private:
-  switchport::input::ControllerSource *player_;
+  switchport::input::ControllerSource *players_;
   std::uint64_t held_before_ = ~std::uint64_t{0};
   std::atomic<bool> confirmed_ = false;
-  std::mutex mutex_;
-  switchport::input::ControllerState state_{.connected = true};
 };
 
 } // namespace sparks

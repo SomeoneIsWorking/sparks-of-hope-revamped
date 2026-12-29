@@ -3,6 +3,10 @@
 The choice is `PlayerOptions::picture_lines`, 720 to 2160 lines, 16 to 9; `SPARKS_PICTURE_LINES=1440` sets it for one run. A choice in the menu
 counts from the game's next picture on.
 
+Automatic (`kWindowLines`) is the choice until the player makes one. `PictureLines` (`src/picture_lines.*`) then takes the largest such picture that fits
+the window in real pixels, once the window has kept a size for 150 ms. A run without a window gets 1080 lines. The swapchain does not widen a picture that is
+up to four pixels narrower than the window's room, so it is not blurred.
+
 `snowdrop::PictureSize` (`src/snowdrop/picture_size.*`) owns what the choice means in both games. Each game's `picture_size.cpp` prepares its program
 and says where the engine's functions are; the engine's side is in `external/decomp/docs/notes/picture-size.md`.
 
@@ -17,4 +21,4 @@ and says where the engine's functions are; the engine's side is in `external/dec
 Kingdom Battle draws its scenes at five sixths of the picture's width and height on a television, 1600x900 of 1920x1080, and enlarges
 them. The port sets that part to the whole, so the scenes have the lines that were chosen.
 
-Check in a hidden run: change the resolution in the options and take `/frame`. It has the new size, and the picture fills it.
+Check in a hidden run: `/window?2560x1440` gives the window another size, or change the resolution in the options, and take `/frame`. It has the new size, and the picture fills it.

@@ -5,6 +5,7 @@
 | `src/main.cpp` | Putting the parts together |
 | `src/title.*` | The games the port plays, and what it asks of the part for each; the game is told by its packages |
 | `src/known_build.*` | Checking that a game's program is the one version whose addresses are known; each title's `build.h` names it |
+| `src/picture_lines.*` | How many lines the pictures have: the chosen ones, or with Automatic those that fit the window |
 | `src/snowdrop/` | What the port does to the engine in both games, whatever the addresses: |
 | `src/snowdrop/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
 | `src/snowdrop/picture_size.*` | The size of the pictures and the memory they need, `docs/picture-size.md` |
@@ -48,7 +49,7 @@
 | `src/port_settings.*` | Which of the player's options the games' menus show, in which words |
 | `src/updates.*` | The program's updates as the menu shows them, `docs/updates.md` |
 | `src/control_channel.*` | The loopback port tools use |
-| `src/scripted_controller.*` | Player one's controller as tools hold it, otherwise the player's own |
+| `src/player_input.*` | The players' controllers on their way to the game, and the press that skips the opening |
 | `src/help.*` | The words of `--help`, on Windows in the console that started it |
 | `run.sh`, `bootstrap.py` | The player's start from a clone: build, then the game |
 | `recomplauncher.json` | What RecompLauncher asks for, passes on and shows as settings |

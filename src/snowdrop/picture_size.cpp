@@ -28,7 +28,8 @@ void go_to(switchport::kernel::Process &process, std::uint64_t place, std::uint6
 } // namespace
 
 Pictures pictures_of(long lines) {
-  return {.width = static_cast<std::uint16_t>(lines * 16 / 9), .height = static_cast<std::uint16_t>(lines)};
+  // To the nearest even number, so a window of 1366x768 gets its own size.
+  return {.width = static_cast<std::uint16_t>((lines * 16 + 9) / 18 * 2), .height = static_cast<std::uint16_t>(lines)};
 }
 
 std::uint32_t most_render_target_bytes() {

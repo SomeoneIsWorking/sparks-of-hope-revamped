@@ -36,8 +36,9 @@ add_executable(sparks-of-hope
   src/help.cpp
   src/known_build.cpp
   src/player_options.cpp
+  src/picture_lines.cpp
   src/port_settings.cpp
-  src/scripted_controller.cpp
+  src/player_input.cpp
   src/setup_screen.cpp
   src/title.cpp
   src/updates.cpp

@@ -12,59 +12,6 @@ namespace sparks {
 
 namespace {
 
-using switchport::input::ControllerState;
-
-struct NamedButton {
-  std::string_view name;
-  std::uint64_t bit;
-};
-
-constexpr std::array<NamedButton, 16> kButtons = {{{"a", switchport::input::kA},
-                                                   {"b", switchport::input::kB},
-                                                   {"x", switchport::input::kX},
-                                                   {"y", switchport::input::kY},
-                                                   {"l", switchport::input::kL},
-                                                   {"r", switchport::input::kR},
-                                                   {"zl", switchport::input::kZL},
-                                                   {"zr", switchport::input::kZR},
-                                                   {"plus", switchport::input::kPlus},
-                                                   {"minus", switchport::input::kMinus},
-                                                   {"left", switchport::input::kLeft},
-                                                   {"up", switchport::input::kUp},
-                                                   {"right", switchport::input::kRight},
-                                                   {"down", switchport::input::kDown},
-                                                   {"stickl", switchport::input::kStickL},
-                                                   {"stickr", switchport::input::kStickR}}};
-
-std::int32_t axis(std::string_view text) {
-  float value = 0;
-  std::from_chars(text.data(), text.data() + text.size(), value);
-  return static_cast<std::int32_t>(std::lround(std::clamp(value, -1.0F, 1.0F) * switchport::input::kStickRange));
-}
-
-/// "a=1&lx=0.5": the buttons and stick positions held from now on.
-ControllerState parse_controller(std::string_view query) {
-  ControllerState state{.connected = true};
-  std::vector<lucent::http::FormField> fields;
-  std::string error;
-  lucent::http::parse_form_urlencoded(query, fields, error);
-  for (const auto &field : fields) {
-    for (const NamedButton &button : kButtons) {
-      state.buttons |= field.name == button.name ? button.bit : 0;
-    }
-    if (field.name == "lx") {
-      state.left.x = axis(field.value);
-    } else if (field.name == "ly") {
-      state.left.y = axis(field.value);
-    } else if (field.name == "rx") {
-      state.right.x = axis(field.value);
-    } else if (field.name == "ry") {
-      state.right.y = axis(field.value);
-    }
-  }
-  return state;
-}
-
 /// A 32-bit BMP: the simplest file every viewer opens.
 std::string write_bitmap(const switchport::nvn::Frame &frame) {
   constexpr std::uint32_t kHeaderBytes = 54;
@@ -135,13 +82,9 @@ std::string write_raw(const switchport::nvn::RawPicture &picture) {
 
 } // namespace
 
-ControlChannel::ControlChannel(std::uint16_t port,
-                               switchport::Game &game,
-                               ScriptedController &controller,
-                               TitlePart &title,
-                               switchport::input::VirtualPad *pad,
-                               Updates *updates)
-    : game_(game), controller_(controller), title_(title), pad_(pad), updates_(updates),
+ControlChannel::ControlChannel(
+    std::uint16_t port, switchport::Game &game, TitlePart &title, Updates *updates, switchport::host::Window *window)
+    : game_(game), title_(title), updates_(updates), window_(window),
       server_({.port = port}, [this](const lucent::http::Request &request) {
         return answer(request);
       }) {
@@ -167,12 +110,12 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     return title_.start_file(file) ? Response::text(200, "OK", "started\n")
                                    : Response::text(409, "Conflict", "the game is not at its main menu\n");
   }
-  if (path == "/controller") {
-    controller_.hold(parse_controller(request.query()));
-    return Response::text(200, "OK", "held\n");
+  if (path == "/skip-opening") {
+    title_.skip_opening();
+    return Response::text(200, "OK", "asked for\n");
   }
-  if (path == "/pad") {
-    return move_pad(request.query());
+  if (path == "/window") {
+    return resize_window(request.query());
   }
   if (path == "/update") {
     return update(request.query());
@@ -225,12 +168,29 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     game_.process().stop();
     return Response::text(200, "OK", "stopping\n");
   }
-  return Response::text(
-      404,
-      "Not Found",
-      "/state /start-file?0 /threads /timeline /graphics /frame /draws /texture?at=10d07aae00 "
-      "/memory?at=ffff8001029bad00&bytes=100 "
-      "/controller?a=1&lx=0.5 /pad?a=1&leftx=0.5 /frame-limit?60 /free-cores?0 /update?next /lose-graphics /quit\n");
+  return Response::text(404,
+                        "Not Found",
+                        "/state /start-file?0 /threads /timeline /graphics /frame /draws /texture?at=10d07aae00 "
+                        "/memory?at=ffff8001029bad00&bytes=100 "
+                        "/skip-opening /frame-limit?60 /free-cores?0 /update?next "
+                        "/window?2560x1440 /lose-graphics /quit\n");
+}
+
+lucent::http::Response ControlChannel::resize_window(std::string_view query) const {
+  using lucent::http::Response;
+  const auto number = [](std::string_view text) {
+    int value = 0;
+    std::from_chars(text.data(), text.data() + text.size(), value);
+    return value;
+  };
+  const std::size_t cross = query.find('x');
+  const int width = number(query.substr(0, cross));
+  const int height = cross == std::string_view::npos ? 0 : number(query.substr(cross + 1));
+  if (window_ == nullptr || width <= 0 || height <= 0) {
+    return Response::text(400, "Bad Request", "/window?2560x1440, in a run with a window\n");
+  }
+  window_->resize(width, height);
+  return Response::text(200, "OK", "asked for\n");
 }
 
 lucent::http::Response ControlChannel::update(std::string_view query) const {
@@ -243,25 +203,6 @@ lucent::http::Response ControlChannel::update(std::string_view query) const {
   }
   return Response::text(
       200, "OK", std::format("{}\n{}\n{}\n", updates_->next_step(), updates_->name(), updates_->description()));
-}
-
-lucent::http::Response ControlChannel::move_pad(std::string_view query) const {
-  using lucent::http::Response;
-  if (pad_ == nullptr) {
-    return Response::text(404, "Not Found", "started without SPARKS_VIRTUAL_PAD=1\n");
-  }
-  std::vector<lucent::http::FormField> fields;
-  std::string error;
-  lucent::http::parse_form_urlencoded(query, fields, error);
-  pad_->release();
-  for (const auto &field : fields) {
-    float value = 0;
-    std::from_chars(field.value.data(), field.value.data() + field.value.size(), value);
-    if (!pad_->move(field.name, value)) {
-      return Response::text(400, "Bad Request", "no button or axis is called " + field.name + "\n");
-    }
-  }
-  return Response::text(200, "OK", "held\n");
 }
 
 } // namespace sparks

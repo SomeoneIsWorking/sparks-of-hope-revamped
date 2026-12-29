@@ -62,8 +62,6 @@ struct Config {
   std::uint16_t control_port = 0;
   /// For tests: where new versions are looked for; empty for GitHub.
   std::string release_server;
-  /// For tests: a controller of SDL's that the control channel moves.
-  bool virtual_pad = false;
   std::optional<SetupTrial> setup_trial;
   std::optional<chooser::ChooserTrial> chooser_trial;
 

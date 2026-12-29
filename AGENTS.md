@@ -21,17 +21,16 @@ re-harness; this file holds only this repository's facts.
   and a test of the player's start sets `XDG_CONFIG_HOME` and `XDG_STATE_HOME`. A player's run takes any free control
   port and logs it.
 - Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
-  port 7391 answers `/state` (what the game is doing, such as "main menu" or "playing"), `/threads`, `/graphics`, `/frame` (BMP), `/controller?a=1&lx=0.5`, `/quit`.
+  port 7391 answers `/state` (what the game is doing, such as "main menu" or "playing"), `/threads`, `/graphics`, `/frame` (BMP), `/skip-opening`, `/quit`.
 - `SPARKS_FRAME_LIMIT=30` starts at the console's rate (60 without it); `/frame-limit?30` changes it during a run.
 - `/free-cores?1` lets the game's threads take any idle core during a run, `/free-cores?0` keeps them on the console's again (the default).
 - `/update` tells what the "Updates" card shows and `/update?next` does its next step; `tools/check_update.py` uses them on a package.
+- `/window?2560x1440` gives a run's window that size; a hidden one starts with 1280x720, so its pictures have 720 lines unless `SPARKS_PICTURE_LINES` is set.
 - `/lose-graphics` behaves as if the graphics card was lost: the game ends with a message.
 - `SPARKS_WORKERS=3` gives the engine the console's three threads for a picture (4 without it).
 - `tools/read_timeline.py` shows where the time of a picture goes in a run: cores, threads, renderer, graphics card.
 - `SPARKS_FULLSCREEN=1` starts full screen; F11 or Alt+Enter changes it. A hidden run opens a hidden window when there is a
-  desktop session, and takes input from the control channel only.
-- `SPARKS_VIRTUAL_PAD=1` adds an Xbox pad of SDL's to a run, hidden ones too, which nothing else on the machine sees:
-  `/pad?a=1&leftx=0.5` with SDL's names holds it, through the code a real one goes through. `/pad` lets go.
+  desktop session, and nobody's input reaches it.
 - `SPARKS_SETUP_PICTURE=<file>` shows the screen that asks for the game files without a window, gives it `SPARKS_SETUP_FILES`
   (paths parted by `:`) at `SPARKS_SETUP_WIDTH` and `_HEIGHT`, and leaves its picture for `external/setup-ui/tools/frame_png.py`.
 - `SPARKS_GAME_FOLDER` with a folder for each game, parted by `:`, has both; `SPARKS_TITLE=kingdom-battle` or `sparks-of-hope` plays one
@@ -50,5 +49,3 @@ re-harness; this file holds only this repository's facts.
 - `SPARKS_SOUND_FOLDER=<folder>` records the game's sound as WAV files, hidden runs too, with silence where it came late;
   `external/switchport/tools/check_sound.py` finds silence, gaps and clipping in them.
 - `tools/survey_modules.py` lists what the game's program imports.
-- Title screen to the opening: A, B through the unlock notices of a new save, A (game), A (file); the prologue at Peach's Castle
-  loads for about 80 s. A saved file: A four times.

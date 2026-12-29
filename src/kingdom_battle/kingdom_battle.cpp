@@ -34,9 +34,7 @@ public:
                  .string_assign = base_ + symbols::kingdom_battle::string_assign},
                 changes()),
         limit_(base_ + symbols::kingdom_battle::g_fps_option_most), buttons_(setup.game, button_pictures()),
-        size_(setup.game.process(),
-              prepare_picture_size(setup.game, setup.options.picture_lines.get()),
-              setup.options.picture_lines.get()) {}
+        size_(setup.game.process(), prepare_picture_size(setup.game, setup.picture_lines), setup.picture_lines) {}
 
   void limit_frames(float pictures_per_second) override {
     limit_.set(pictures_per_second);

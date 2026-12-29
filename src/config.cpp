@@ -261,7 +261,6 @@ Config read_config(std::span<char *const> arguments) {
   }
   config.control_port = static_cast<std::uint16_t>(lucent::config::number("CONTROL_PORT", 0));
   config.release_server = lucent::config::text("RELEASE_SERVER");
-  config.virtual_pad = lucent::config::flag("VIRTUAL_PAD");
   if (lucent::config::present("WORKERS")) {
     config.workers = static_cast<std::uint32_t>(lucent::config::number("WORKERS", 0));
   }

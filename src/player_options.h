@@ -19,6 +19,8 @@ namespace sparks {
 inline constexpr long kConsoleLines = 1080;
 inline constexpr long kLeastLines = 720;
 inline constexpr long kMostLines = 2160;
+/// The choice of as many lines as the window has room for.
+inline constexpr long kWindowLines = 0;
 
 /// One choice of the player. The game's threads read and set it, the main thread keeps it.
 template <typename Value> class Option {
@@ -81,8 +83,8 @@ public:
   Option<bool> full_screen{"fullscreen", false};
   /// The most pictures a second.
   Option<long> frame_rate{"frame.limit", 60};
-  /// The height of the pictures the game draws, from one of its next ones on.
-  Option<long> picture_lines{"picture.lines", kConsoleLines};
+  /// The height of the pictures the game draws, from one of its next ones on, or `kWindowLines`.
+  Option<long> picture_lines{"picture.lines", kWindowLines};
   /// The number of a `GameLanguage` or `kComputerLanguage`, from the game's next start on.
   Option<long> language{"game.language", kComputerLanguage};
   /// A `ButtonStyle`.

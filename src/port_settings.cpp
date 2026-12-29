@@ -115,7 +115,8 @@ std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::
       setting<long>(Setting::Section::Interface,
                     "RESOLUTION",
                     options.picture_lines,
-                    {{720, said("720p", "Fastest.")},
+                    {{kWindowLines, said("Automatic", "That of the window, up to 4K.")},
+                     {720, said("720p", "Fastest.")},
                      {1080, said("1080p", "As on the console.")},
                      {1440, said("1440p", "Sharper.")},
                      {2160, said("4K", "Sharpest.")}}),
@@ -129,7 +130,7 @@ std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::
       setting<long>(Setting::Section::Controls,
                     "BUTTON PICTURES",
                     options.button_style,
-                    {{0, said("Automatic", "Those of what you used last.")},
+                    {{0, said("Automatic", "Those of the device used last.")},
                      {1, said("Xbox", "A at the bottom, B on the right.")},
                      {2, said("Switch", "B at the bottom, A on the right.")},
                      {3, said("Keyboard", "Always the keys.")}}),
@@ -144,8 +145,8 @@ std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::
     settings.push_back(setting<bool>(Setting::Section::Interface,
                                      "LOOK FOR UPDATES",
                                      options.look_for_updates,
-                                     {{false, said("Off", "Only when you ask above.")},
-                                      {true, said("Daily", "Once a day. Nothing is installed without you.")}}));
+                                     {{false, said("Off", "Only when checked above.")},
+                                      {true, said("Daily", "Once a day. Nothing is installed by itself.")}}));
   }
   return settings;
 }

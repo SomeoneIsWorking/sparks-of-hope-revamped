@@ -55,6 +55,8 @@ struct TitleSetup {
   Updates *updates;
   QuitEntry &quit;
   std::uint32_t workers;
+  /// Of the first pictures.
+  long picture_lines;
 };
 
 /// One of the games the port plays.

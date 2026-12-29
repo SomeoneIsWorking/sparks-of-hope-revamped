@@ -1,7 +1,7 @@
 # Skipping the opening
 
 One press of A or + (or what stands for them on the player's controller or keyboard) ends the warning, the logos and their films before the title.
-The games themselves have no such press. `ScriptedController::take_confirm` notices it, whether or not the game reads its controllers yet. A button
+The games themselves have no such press. `PlayerInput::take_confirm` notices it, whether or not the game reads its controllers yet. A button
 held since before the start, such as the one that chose the game, does not count.
 
 ## Sparks of Hope
@@ -14,7 +14,7 @@ held since before the start, such as the one that chose the game, does not count
 Nothing else is touched, so the game loads what it needs in its own order and the title comes when that is done. Until then the last film may still
 show. Preparing code and shaders goes on in the background as without a skip. Only waits during the stage "starting" of `life_cycle.*` count.
 
-To check: `tools/run_hidden.py`, `/controller?a=1` during the start, `/state`. On the Fedora PC the main menu comes after 11 s with a press at once and after 35 s
+To check: `tools/run_hidden.py`, `/skip-opening` during the start, `/state`. On the Fedora PC the main menu comes after 11 s with a press at once and after 35 s
 without; also on a first start with nothing prepared, and into a saved file from there.
 
 ## Kingdom Battle

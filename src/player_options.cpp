@@ -28,8 +28,10 @@ PlayerOptions::PlayerOptions(std::filesystem::path file) : file_(std::move(file)
   if (frame_rate.get() < kLeastFrameRate) {
     throw std::runtime_error("the frame rate (SPARKS_FRAME_LIMIT) is at least 30");
   }
-  if (picture_lines.get() < kLeastLines || picture_lines.get() > kMostLines) {
-    throw std::runtime_error("the lines of a picture (SPARKS_PICTURE_LINES) are 720 to 2160");
+  const long lines = picture_lines.get();
+  if (lines != kWindowLines && (lines < kLeastLines || lines > kMostLines)) {
+    throw std::runtime_error(
+        "the lines of a picture (SPARKS_PICTURE_LINES) are 720 to 2160, or 0 for those of the window");
   }
 }
 

@@ -42,9 +42,7 @@ public:
         pages_(setup.game, all_rules()), words_(setup.game, all_texts()),
         limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
         buttons_(setup.game, button_pictures()), life_(setup.game), opening_(setup.game, life_),
-        size_(setup.game.process(),
-              prepare_picture_size(setup.game, setup.options.picture_lines.get()),
-              setup.options.picture_lines.get()) {}
+        size_(setup.game.process(), prepare_picture_size(setup.game, setup.picture_lines), setup.picture_lines) {}
 
   void limit_frames(float pictures_per_second) override {
     limit_.set(pictures_per_second);

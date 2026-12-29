@@ -126,14 +126,14 @@ struct Chosen {
 setup_ui::Config screen(Chosen &chosen, const std::vector<fs::path> &missing, const Title *wanted) {
   setup_ui::Config config;
   config.title = "Sparks of Hope: Revamped";
-  config.message = std::format("Choose your own copy of {}, its last update and your Switch's keys.",
+  config.message = std::format("Choose a copy of {}, its last update and the Switch's keys.",
                                wanted == nullptr ? "Sparks of Hope or Kingdom Battle" : wanted->name);
   if (!missing.empty()) {
     config.message =
         std::format("A file chosen before is not there now: {}. Connect its drive and start again, or choose anew.",
                     missing.front().string());
   }
-  config.hint = "You can choose all three at once, or drop them here.\n"
+  config.hint = "All three can be chosen at once or dropped here.\n"
                 "Add-ons beside the game are found by themselves; from another folder, choose or drop one of them here.\n"
                 "The other game can be added later in the game's options, under GAME FILES.";
   for (const AcceptedFile &file : kAcceptedFiles) {

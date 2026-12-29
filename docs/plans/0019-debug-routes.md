@@ -18,7 +18,8 @@ title screen with timed button presses, which takes minutes for each run and fai
 The games are not played through to find faults (the user, 2026-12-25): each place is started directly, looked at for a few seconds, and left.
 
 The user does not want tests made of scripted button presses (2026-12-29). So none is written any more: what a tool needs done gets a command of the
-control channel, and only a check of the player's input itself presses a button. That day two checks of an update missed their card, as the settings
+control channel. No exceptions (2026-12-30): nothing simulates a press, touch or pointer move, checks of the input included. The pad of SDL's and
+`/controller` are gone; the opening is skipped with `/skip-opening`. Kingdom Battle still has no command that opens a saved file. That day two checks of an update missed their card, as the settings
 page had changed since the script was written.
 
 ## Progress
