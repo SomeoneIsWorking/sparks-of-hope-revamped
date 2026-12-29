@@ -44,8 +44,8 @@ public:
   void size_pictures(long lines) override {
     size_.set(lines);
   }
-  void show_buttons(bool xbox, bool bottom_is_a) override {
-    buttons_.show({.xbox = xbox, .bottom_is_a = bottom_is_a});
+  void show_buttons(ButtonLook look, bool bottom_is_a) override {
+    buttons_.show({.look = look, .bottom_is_a = bottom_is_a});
   }
 
   void skip_opening() override {

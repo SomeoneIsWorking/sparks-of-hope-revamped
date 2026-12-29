@@ -120,7 +120,8 @@
       "choices": [
         { "label": "Automatic", "set": { "button.style": "0" } },
         { "label": "Xbox", "set": { "button.style": "1" } },
-        { "label": "Switch", "set": { "button.style": "2" } }
+        { "label": "Switch", "set": { "button.style": "2" } },
+        { "label": "Keyboard", "set": { "button.style": "3" } }
       ],
       "defaults": { "button.style": "0" }
     },

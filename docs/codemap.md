@@ -8,7 +8,8 @@
 | `src/snowdrop/` | What the port does to the engine in both games, whatever the addresses: |
 | `src/snowdrop/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
 | `src/snowdrop/picture_size.*` | The size of the pictures and the memory they need, `docs/picture-size.md` |
-| `src/snowdrop/button_pictures.*`, `button_sheet.*` | Xbox or Switch pictures of buttons, `docs/button-pictures.md` |
+| `src/snowdrop/button_pictures.*`, `button_sheet.*` | Xbox, Switch or keyboard pictures of buttons, `docs/button-pictures.md` |
+| `src/snowdrop/key_pictures.*`, `src/button_look.h` | The keys drawn in a button's place; whose buttons are shown |
 | `src/snowdrop/graph_nodes.*` | Changing single nodes of the engine's graphs, `docs/graph-nodes.md` |
 | `src/snowdrop/data_archive.*` | Reading the data of either game from the player's packages, without running it |
 | `src/snowdrop/title_art.*` | The pictures that stand for a game before it runs |
@@ -25,6 +26,7 @@
 | `src/sparks_of_hope/sparks_of_hope.*` | Putting that part together |
 | `src/sparks_of_hope/engine_workers.*` | How many threads share the work of a picture, `docs/engine-workers.md` |
 | `src/sparks_of_hope/battle_groups.*` | A repair of how battles place objects, `docs/battle-groups.md` |
+| `src/sparks_of_hope/interface_areas.*` | The interface's areas and the sizes that follow their content, above 1080p, `docs/interface-areas.md` |
 | `src/sparks_of_hope/film_player.*` | A repair of the game's film player, `docs/film-player.md` |
 | `src/sparks_of_hope/collector_threads.*` | A repair of how two threads of the game start, `docs/collector-threads.md` |
 | `src/sparks_of_hope/picture_size.*` | Where the size of the pictures goes in this program |

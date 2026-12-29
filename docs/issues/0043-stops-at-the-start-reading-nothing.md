@@ -10,4 +10,7 @@ updated: 2026-12-29
 ---
 
 Seen once on Fedora, 2026-12-29, thread #9 with priority 59, called from main+0xe7444, main+0xf24b4, main+0xfddec, main+0xa83e70. The starts before and after it were fine. It looks like
-those of issue 0003: something the engine uses before it is made, with a gap that is longer here. These functions are not read yet.
+those of issue 0003: something the engine uses before it is made, with a gap that is longer here.
+
+Read since: main+0xffdb0 makes an object of the type a data file names, and returned nothing: no maker was known for the name yet. So a file was read before the part of the
+engine that registers its type had run. The name was not in the log; the next step is to have it there.

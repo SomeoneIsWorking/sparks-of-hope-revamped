@@ -1,5 +1,6 @@
 #pragma once
 
+#include "button_look.h"
 #include "game_language.h"
 
 #include <lucent/cvar.hpp>
@@ -65,7 +66,7 @@ private:
 };
 
 /// Which pictures the game shows for buttons.
-enum class ButtonStyle : std::uint8_t { Automatic, Xbox, Switch };
+enum class ButtonStyle : std::uint8_t { Automatic, Xbox, Switch, Keyboard };
 
 /// What the player chose for the port itself, kept in a file of its own. See docs/settings-menu.md.
 class PlayerOptions {
@@ -117,8 +118,7 @@ private:
   std::filesystem::path file_;
 };
 
-/// Whether the pictures of buttons are Xbox ones, by the player's choice or else the controller in use, which may be
-/// null.
-[[nodiscard]] bool shows_xbox(const PlayerOptions &options, const switchport::input::Controllers *controllers);
+/// Whose buttons to show, by the player's choice or else by what was used last. `controllers` may be null.
+[[nodiscard]] ButtonLook shown_look(const PlayerOptions &options, const switchport::input::Controllers *controllers);
 
 } // namespace sparks

@@ -21,3 +21,5 @@ Measured by Lexyana82, the same view of Beacon Beach at 2160p, middle time of a 
 | pipelines | only pools in the CPU's cache copied | 16.8 |
 
 The last three are held by the limit of 60. So the card spends its time reading meshes and constants over PCI Express out of the program's memory.
+
+**Fix** (switchport issue 0031): a card with memory of its own gets a copy of the pools that are in the CPU's cache. For an NVIDIA card on Windows only a player can say.

@@ -25,6 +25,8 @@ public:
 
   /// Puts a glyph there. A texel on the place's edge keeps what the glyph does not reach.
   void draw(const Place &place, Glyph glyph);
+  /// Leaves nothing there.
+  void clear(const Place &place);
   void swap(const Place &left, const Place &right);
   /// Takes the colours out, as for a button that does nothing now.
   void mute(const Place &place);

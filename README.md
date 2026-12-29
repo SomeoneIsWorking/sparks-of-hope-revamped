@@ -38,7 +38,8 @@ What the port adds to the original game:
 
 - **60 frames a second** instead of 30, or 30 if that is preferred.
 - **720p to 4K**, chosen in the game's own options and changed at once; the console's picture is 1080p at most, and Kingdom Battle's scenes 900 lines.
-- **Xbox button pictures** in the game's own hints, Switch ones on request, and a choice of which button confirms.
+- **The right buttons in the game's own hints**: keys at the keyboard, Xbox or Switch pictures with a controller, changed at once with what is
+  used, and a choice of which button confirms.
 - **Few stutters from the first start on**: the port knows which code and shaders the game needs and prepares them behind the logos, and it
   remembers whatever else a run needed.
 - **Keyboard** play, full screen with F11.
@@ -90,14 +91,14 @@ On Windows they are in `%APPDATA%\sparks-of-hope-revamped\saves` and `%LOCALAPPD
 ## Controls
 
 A controller works by the place of its buttons, as on the Switch: on an Xbox controller B confirms and A goes back, Menu is
-Plus and View is Minus. The game shows Xbox pictures for them. Settings, Controls can make the bottom button confirm and
-show Switch pictures instead. Settings, Interface has the game's language, full screen, 30 or 60 frames a second and the resolution, from 720p
+Plus and View is Minus. The game shows Xbox pictures for them, and keys while the keyboard is used. Settings, Controls can make the
+bottom button confirm and keep the pictures to Xbox, Switch or keyboard ones. Settings, Interface has the game's language, full screen, 30 or 60 frames a second and the resolution, from 720p
 to 4K. Kingdom Battle has all of these under Options in its pause menu. The keyboard:
 
 | Keys | Button | Keys | Button |
 |---|---|---|---|
 | Enter, Space | A | Left Shift | ZL |
-| Backspace, Esc | B | Left Ctrl | ZR |
+| Esc, Backspace | B | Left Ctrl | ZR |
 | F | X | Tab | Plus |
 | R | Y | M | Minus |
 | Q, E | L, R | Arrows | D-pad |

@@ -11,3 +11,5 @@ updated: 2026-12-29
 
 GitHub issue 7 (0.4.0, Windows 11, Intel Arc B390, driver 101.9261, the newest). The driver has every extension that is looked for, so a feature within one is missing. The message
 does not say which.
+
+**Fix** (switchport issue 0031): pipelines hold what no Intel Arc driver for Windows can set while drawing, and the message names what a refused card lacks. No such card is here to try.

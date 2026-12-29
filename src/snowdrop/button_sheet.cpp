@@ -41,6 +41,12 @@ void ButtonSheet::draw(const Place &place, Glyph glyph) {
   });
 }
 
+void ButtonSheet::clear(const Place &place) {
+  for_each(place, [&](std::uint32_t x, std::uint32_t y) {
+    std::ranges::fill(texels_.subspan(at(x, y), kTexelBytes), std::uint8_t{0});
+  });
+}
+
 void ButtonSheet::swap(const Place &left, const Place &right) {
   for (std::uint32_t y = 0; y < left.size / step_; ++y) {
     const std::size_t bytes = left.size / step_ * kTexelBytes;

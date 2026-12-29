@@ -5,14 +5,19 @@ Battle one texture for each button and a grey one for each that does nothing now
 before the graphics card gets them, through `ButtonSheet`. Which textures, told by a hash of their content, and what goes where is each title's
 `button_pictures()`. No picture of the game is kept or changed on disk.
 
-- **Which.** Automatic shows the letters of the first controller: Switch letters for a Switch one, Xbox letters for any other and for the
-  keyboard. The player can fix either (`PlayerOptions::button_style`).
+- **Which** (`ButtonLook`). Automatic shows what was used last (`shown_look`): keys for the keyboard and while no controller is there,
+  Switch letters for a Switch controller, Xbox letters for any other. The player can fix one (`PlayerOptions::button_style`).
+- **Keys** come from switchport's `input/keyboard.h`, the one list of which key is which button, so a picture cannot name another key than the
+  one that works. Of two keys for a button the first is shown. A stick or the cross shows its four keys, a line of it two (`draw_keys`).
+  A key that a prompt can show but `tools/draw_buttons.py` does not draw stops the build.
 - **Buttons go by place.** The game's A is the right button, as on the console, so an Xbox pad shows B there. With the bottom button as
   confirm (`PlayerOptions::bottom_confirms`) A and B change places, in the input (`Controllers::set_bottom_is_a`) and in the pictures.
-- **The art** is the `gamepad-xbox360` set of `external/port-assets` in its colours, drawn during the build by `tools/draw_buttons.py`.
+- **The art** is the `gamepad-xbox360` set and the keyboard's caps of `external/port-assets`, drawn during the build by `tools/draw_buttons.py`.
   Switch letters are the game's own. In Kingdom Battle A and B cannot be swapped, being textures apart, so with the bottom button as confirm
   their letters are drawn anew from the outlines of `gamepad-flat`.
-- **The icon of Controls** in the settings of Sparks of Hope is on another sheet. With Xbox pictures its Joy-Cons become the pads of the `devices` set.
+- **The icon of Controls** in the settings of Sparks of Hope is on another sheet. With Xbox pictures its Joy-Cons become the pads of the `devices` set, with keys
+  the keyboard.
+- **Not changed:** Kingdom Battle's `ui-button_pressthestick`, which does not say which stick it means, and Capture, Home and Power.
 - **A change shows at once.** The renderer uploads the sheet again from the game's memory (`nvn/redrawn_pictures.h` in switchport).
 
 Check in a hidden run: the settings screen, Interface, BUTTON PICTURES; in Kingdom Battle the title screen and Options.

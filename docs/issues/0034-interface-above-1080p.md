@@ -20,3 +20,6 @@ What Lexyana82 measured:
 The three patches that came with it correct numbers on their way to the card, by shader and place. The cause is in how the game works these places out.
 
 Another player saw text scroll oddly in some text boxes at 4K, without saying which.
+
+**Cause** (`docs/interface-areas.md`): areas that belong to a place in the world are 1920x1080 whatever the picture is, and a size that follows its content is measured in the picture's pixels
+and scaled once more. **Fix**: `src/sparks_of_hope/interface_areas.*`. Seen right at 4K on 2026-12-29: the title's ribbon and "HERE WE GO!". A speech bubble and the odd scrolling have not been seen.

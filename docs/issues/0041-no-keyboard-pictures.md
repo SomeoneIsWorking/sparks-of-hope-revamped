@@ -17,3 +17,9 @@ The user, 2026-12-29. What it should be, in both games:
 - The art is the shared set of `port-assets`; what is missing is added there.
 
 The port has no way to bind other keys and does not use the mouse, so today there is one set of keys to show.
+
+Done (2026-12-29): with the keyboard, both games show its keys, taken from the one list that also reads them; the arrow keys were added to `port-assets`. Automatic follows what was used
+last, and "Keyboard" in the settings keeps the keys. `docs/button-pictures.md` has how.
+
+Seen: Sparks of Hope's title, a battle's start and a tutorial at 4K; Kingdom Battle's title and notices. Not seen: Kingdom Battle's battle and its sticks' pictures, and the change
+between keyboard and pad during play. Kingdom Battle's picture of a pressed stick stays, as nothing says which stick it means.

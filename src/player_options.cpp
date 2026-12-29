@@ -50,14 +50,22 @@ bool PlayerOptions::update() {
   return changed;
 }
 
-bool shows_xbox(const PlayerOptions &options, const switchport::input::Controllers *controllers) {
+ButtonLook shown_look(const PlayerOptions &options, const switchport::input::Controllers *controllers) {
   switch (static_cast<ButtonStyle>(options.button_style.get())) {
   case ButtonStyle::Xbox:
-    return true;
+    return ButtonLook::Xbox;
   case ButtonStyle::Switch:
-    return false;
+    return ButtonLook::Switch;
+  case ButtonStyle::Keyboard:
+    return ButtonLook::Keyboard;
   default:
-    return controllers == nullptr || !controllers->has_console_letters();
+    if (controllers == nullptr) {
+      return ButtonLook::Xbox;
+    }
+    if (controllers->keyboard_used_last()) {
+      return ButtonLook::Keyboard;
+    }
+    return controllers->has_console_letters() ? ButtonLook::Switch : ButtonLook::Xbox;
   }
 }
 

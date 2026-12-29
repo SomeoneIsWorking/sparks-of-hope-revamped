@@ -7,6 +7,7 @@
 #include "engine_workers.h"
 #include "film_player.h"
 #include "game_text.h"
+#include "interface_areas.h"
 #include "life_cycle.h"
 #include "opening.h"
 #include "picture_size.h"
@@ -30,6 +31,7 @@ switchport::Game &repair(const TitleSetup &setup) {
   repair_film_player(setup.game);
   repair_battle_groups(setup.game);
   repair_collector_threads(setup.game);
+  widen_interface_areas(setup.game);
   return setup.game;
 }
 
@@ -50,8 +52,8 @@ public:
   void size_pictures(long lines) override {
     size_.set(lines);
   }
-  void show_buttons(bool xbox, bool bottom_is_a) override {
-    buttons_.show({.xbox = xbox, .bottom_is_a = bottom_is_a});
+  void show_buttons(ButtonLook look, bool bottom_is_a) override {
+    buttons_.show({.look = look, .bottom_is_a = bottom_is_a});
   }
   void skip_opening() override {
     opening_.skip();

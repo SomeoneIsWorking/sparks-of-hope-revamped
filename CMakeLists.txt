@@ -53,6 +53,7 @@ add_executable(sparks-of-hope
   src/kingdom_battle/quit_rows.cpp
   src/snowdrop/button_pictures.cpp
   src/snowdrop/button_sheet.cpp
+  src/snowdrop/key_pictures.cpp
   src/snowdrop/data_archive.cpp
   src/snowdrop/frame_limit.cpp
   src/snowdrop/graph_nodes.cpp
@@ -65,6 +66,7 @@ add_executable(sparks-of-hope
   src/sparks_of_hope/engine_workers.cpp
   src/sparks_of_hope/film_player.cpp
   src/sparks_of_hope/game_text.cpp
+  src/sparks_of_hope/interface_areas.cpp
   src/sparks_of_hope/life_cycle.cpp
   src/sparks_of_hope/opening.cpp
   src/sparks_of_hope/picture_size.cpp
@@ -118,7 +120,8 @@ target_link_libraries(sparks-of-hope PRIVATE sparks_symbols kingdom_battle_symbo
 
 find_program(UV uv REQUIRED)
 file(GLOB button_art CONFIGURE_DEPENDS
-  external/port-assets/sets/devices/* external/port-assets/sets/gamepad-flat/* external/port-assets/sets/gamepad-xbox360/*)
+  external/port-assets/sets/devices/* external/port-assets/sets/gamepad-flat/* external/port-assets/sets/gamepad-xbox360/*
+  external/port-assets/sets/keyboard/* external/port-assets/tools/draw_keyboard.py external/port-assets/fonts/*)
 set(button_glyphs "${CMAKE_CURRENT_BINARY_DIR}/made/button_glyphs")
 add_custom_command(OUTPUT "${button_glyphs}.h" "${button_glyphs}.cpp"
   COMMAND "${UV}" run --frozen --project "${CMAKE_CURRENT_SOURCE_DIR}" python "${CMAKE_CURRENT_SOURCE_DIR}/tools/draw_buttons.py" "${button_glyphs}"

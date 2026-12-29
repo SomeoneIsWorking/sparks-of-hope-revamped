@@ -1,6 +1,7 @@
 #include "kingdom_battle/button_pictures.h"
 
 #include "button_glyphs.h"
+#include "snowdrop/key_pictures.h"
 
 #include <array>
 #include <cstdint>
@@ -10,47 +11,70 @@ namespace sparks::kingdom_battle {
 namespace {
 
 namespace glyphs = button_glyphs;
+namespace input = switchport::input;
 using snowdrop::ButtonSheet;
+using snowdrop::DirectionKeys;
+using snowdrop::key_for;
 using snowdrop::ShownButtons;
 
 inline constexpr std::uint32_t kBlock = 4;
+inline constexpr std::uint32_t kStickBlock = 5;
 inline constexpr std::uint32_t kSize = 128;
 inline constexpr snowdrop::Place kWhole{.x = 0, .y = 0, .size = kSize};
 
 /// A button that has another name or look on an Xbox controller; the muted picture is of one that does nothing now.
-struct Xbox {
+struct Replacement {
   std::uint64_t content;
   ButtonSheet::Glyph glyph;
+  DirectionKeys keys;
   bool muted = false;
 };
-constexpr std::array kXbox{
-    Xbox{.content = 0x7DBE24F2C51A02BD, .glyph = glyphs::kLb},
-    Xbox{.content = 0x8D46015ECC545BFB, .glyph = glyphs::kLb, .muted = true},
-    Xbox{.content = 0xE379937F84C89CBA, .glyph = glyphs::kRb},
-    Xbox{.content = 0x37376904F4A8F023, .glyph = glyphs::kRb, .muted = true},
-    Xbox{.content = 0xAF0B72E257015EC9, .glyph = glyphs::kLt},
-    Xbox{.content = 0x4BF1D227AEEE98D9, .glyph = glyphs::kLt, .muted = true},
-    Xbox{.content = 0x66CADA12BBC5927C, .glyph = glyphs::kRt},
-    Xbox{.content = 0xE54E1318BD257975, .glyph = glyphs::kRt, .muted = true},
-    Xbox{.content = 0xDBC432C5CF7D96AD, .glyph = glyphs::kView},
-    Xbox{.content = 0x3F6B5FA9548923EB, .glyph = glyphs::kView, .muted = true},
-    Xbox{.content = 0xBD1216088678EBE6, .glyph = glyphs::kMenu},
-    Xbox{.content = 0x96451C081AF69E7E, .glyph = glyphs::kMenu, .muted = true},
-    Xbox{.content = 0x70C36B90F70EAA49, .glyph = glyphs::kFaceY},
-    Xbox{.content = 0xF9F7FAB620BD189E, .glyph = glyphs::kFaceY, .muted = true},
-    Xbox{.content = 0xB8BBB4D05D53F9BA, .glyph = glyphs::kFaceX},
-    Xbox{.content = 0x798B6B83F77BE5B1, .glyph = glyphs::kFaceX, .muted = true},
-    Xbox{.content = 0x83BE7E795B0EF787, .glyph = glyphs::kDpadLeft},
-    Xbox{.content = 0xD5CB8D762BC403F0, .glyph = glyphs::kDpadLeft, .muted = true},
-    Xbox{.content = 0x503937EFA72B67F6, .glyph = glyphs::kDpadRight},
-    Xbox{.content = 0x688D952D492A84AF, .glyph = glyphs::kDpadRight, .muted = true},
-    Xbox{.content = 0xCFE7E8E8E822AA08, .glyph = glyphs::kDpadUp},
-    Xbox{.content = 0x49C54D4FC46BAF7A, .glyph = glyphs::kDpadUp, .muted = true},
-    Xbox{.content = 0x0F91E2AF950AC9DB, .glyph = glyphs::kDpadDown},
-    Xbox{.content = 0xEA0E7BB792B34BD7, .glyph = glyphs::kDpadDown, .muted = true},
-    Xbox{.content = 0x7056BC62DC600627, .glyph = glyphs::kDpadLeft},
-    Xbox{.content = 0x173646B82FCF0613, .glyph = glyphs::kDpadRight},
-    Xbox{.content = 0xD6BE3722826D7392, .glyph = glyphs::kDpadHorizontal},
+constexpr std::array kReplacements{
+    Replacement{.content = 0x7DBE24F2C51A02BD, .glyph = glyphs::kLb, .keys = key_for(input::kL)},
+    Replacement{.content = 0x8D46015ECC545BFB, .glyph = glyphs::kLb, .keys = key_for(input::kL), .muted = true},
+    Replacement{.content = 0xE379937F84C89CBA, .glyph = glyphs::kRb, .keys = key_for(input::kR)},
+    Replacement{.content = 0x37376904F4A8F023, .glyph = glyphs::kRb, .keys = key_for(input::kR), .muted = true},
+    Replacement{.content = 0xAF0B72E257015EC9, .glyph = glyphs::kLt, .keys = key_for(input::kZL)},
+    Replacement{.content = 0x4BF1D227AEEE98D9, .glyph = glyphs::kLt, .keys = key_for(input::kZL), .muted = true},
+    Replacement{.content = 0x66CADA12BBC5927C, .glyph = glyphs::kRt, .keys = key_for(input::kZR)},
+    Replacement{.content = 0xE54E1318BD257975, .glyph = glyphs::kRt, .keys = key_for(input::kZR), .muted = true},
+    Replacement{.content = 0xDBC432C5CF7D96AD, .glyph = glyphs::kView, .keys = key_for(input::kMinus)},
+    Replacement{.content = 0x3F6B5FA9548923EB, .glyph = glyphs::kView, .keys = key_for(input::kMinus), .muted = true},
+    Replacement{.content = 0xBD1216088678EBE6, .glyph = glyphs::kMenu, .keys = key_for(input::kPlus)},
+    Replacement{.content = 0x96451C081AF69E7E, .glyph = glyphs::kMenu, .keys = key_for(input::kPlus), .muted = true},
+    Replacement{.content = 0x70C36B90F70EAA49, .glyph = glyphs::kFaceY, .keys = key_for(input::kX)},
+    Replacement{.content = 0xF9F7FAB620BD189E, .glyph = glyphs::kFaceY, .keys = key_for(input::kX), .muted = true},
+    Replacement{.content = 0xB8BBB4D05D53F9BA, .glyph = glyphs::kFaceX, .keys = key_for(input::kY)},
+    Replacement{.content = 0x798B6B83F77BE5B1, .glyph = glyphs::kFaceX, .keys = key_for(input::kY), .muted = true},
+    Replacement{.content = 0x83BE7E795B0EF787, .glyph = glyphs::kDpadLeft, .keys = key_for(input::kLeft)},
+    Replacement{
+        .content = 0xD5CB8D762BC403F0, .glyph = glyphs::kDpadLeft, .keys = key_for(input::kLeft), .muted = true},
+    Replacement{.content = 0x503937EFA72B67F6, .glyph = glyphs::kDpadRight, .keys = key_for(input::kRight)},
+    Replacement{
+        .content = 0x688D952D492A84AF, .glyph = glyphs::kDpadRight, .keys = key_for(input::kRight), .muted = true},
+    Replacement{.content = 0xCFE7E8E8E822AA08, .glyph = glyphs::kDpadUp, .keys = key_for(input::kUp)},
+    Replacement{.content = 0x49C54D4FC46BAF7A, .glyph = glyphs::kDpadUp, .keys = key_for(input::kUp), .muted = true},
+    Replacement{.content = 0x0F91E2AF950AC9DB, .glyph = glyphs::kDpadDown, .keys = key_for(input::kDown)},
+    Replacement{
+        .content = 0xEA0E7BB792B34BD7, .glyph = glyphs::kDpadDown, .keys = key_for(input::kDown), .muted = true},
+    Replacement{.content = 0x7056BC62DC600627, .glyph = glyphs::kDpadLeft, .keys = key_for(input::kLeft)},
+    Replacement{.content = 0x173646B82FCF0613, .glyph = glyphs::kDpadRight, .keys = key_for(input::kRight)},
+    Replacement{.content = 0xD6BE3722826D7392,
+                .glyph = glyphs::kDpadHorizontal,
+                .keys = snowdrop::sideways(snowdrop::kCrossKeys)},
+};
+
+/// The sticks, which look the same on every controller.
+struct Stick {
+  std::uint64_t content;
+  DirectionKeys keys;
+  bool muted;
+};
+constexpr std::array kSticks{
+    Stick{.content = 0x00F528A4B3BF2C28, .keys = input::kLeftStickKeys, .muted = false},
+    Stick{.content = 0xB0620D029EB0BFE7, .keys = input::kLeftStickKeys, .muted = true},
+    Stick{.content = 0x305B4D3D893A2AF4, .keys = input::kRightStickKeys, .muted = false},
+    Stick{.content = 0x7B43AFDF5F5A3684, .keys = input::kRightStickKeys, .muted = true},
 };
 
 /// The pictures of A and B, which can change places.
@@ -73,10 +97,21 @@ void draw(ButtonSheet &sheet, ButtonSheet::Glyph glyph, bool muted) {
   }
 }
 
+void draw(ButtonSheet &sheet, const DirectionKeys &keys, bool muted) {
+  snowdrop::draw_keys(sheet, kWhole, keys);
+  if (muted) {
+    sheet.mute(kWhole);
+  }
+}
+
 void redraw(ButtonSheet &sheet, ShownButtons shown, const Confirm &button) {
+  if (shown.look == ButtonLook::Keyboard) {
+    draw(sheet, key_for(button.is_a ? input::kA : input::kB), button.muted);
+    return;
+  }
   // An Xbox controller has its A at the bottom, a Switch one its B.
   const bool at_bottom = button.is_a == shown.bottom_is_a;
-  if (shown.xbox) {
+  if (shown.look == ButtonLook::Xbox) {
     draw(sheet, at_bottom ? glyphs::kFaceA : glyphs::kFaceB, button.muted);
   } else if (shown.bottom_is_a) {
     sheet.letter(kWhole, at_bottom ? glyphs::kCutFaceB : glyphs::kCutFaceA);
@@ -87,14 +122,26 @@ void redraw(ButtonSheet &sheet, ShownButtons shown, const Confirm &button) {
 
 std::vector<snowdrop::ButtonPicture> button_pictures() {
   std::vector<snowdrop::ButtonPicture> pictures;
-  pictures.reserve(kXbox.size() + kConfirm.size());
-  for (const Xbox &button : kXbox) {
+  pictures.reserve(kReplacements.size() + kSticks.size() + kConfirm.size());
+  for (const Replacement &button : kReplacements) {
     pictures.push_back({.block = kBlock,
                         .size = kSize,
                         .content = button.content,
                         .redraw = [&button](ButtonSheet &sheet, ShownButtons shown) {
-                          if (shown.xbox) {
+                          if (shown.look == ButtonLook::Keyboard) {
+                            draw(sheet, button.keys, button.muted);
+                          } else if (shown.look == ButtonLook::Xbox) {
                             draw(sheet, button.glyph, button.muted);
+                          }
+                        }});
+  }
+  for (const Stick &stick : kSticks) {
+    pictures.push_back({.block = kStickBlock,
+                        .size = kSize,
+                        .content = stick.content,
+                        .redraw = [&stick](ButtonSheet &sheet, ShownButtons shown) {
+                          if (shown.look == ButtonLook::Keyboard) {
+                            draw(sheet, stick.keys, stick.muted);
                           }
                         }});
   }

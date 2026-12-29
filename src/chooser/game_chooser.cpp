@@ -274,7 +274,7 @@ std::vector<Hint> GameChooser::hints() const {
     return {{.picture = {}, .words = "Left and Right choose, Enter starts"}};
   }
   const bool bottom = options_.bottom_confirms.get();
-  const bool xbox = shows_xbox(options_, controllers_.get());
+  const bool xbox = shown_look(options_, controllers_.get()) != ButtonLook::Switch;
   // The bottom button is A on an Xbox controller and B on the console's.
   const bool letter_a = bottom == xbox;
   const std::span<const std::uint32_t> confirm =

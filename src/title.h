@@ -1,5 +1,6 @@
 #pragma once
 
+#include "button_look.h"
 #include "known_build.h"
 #include "player_options.h"
 #include "quit_entry.h"
@@ -31,8 +32,8 @@ public:
   virtual void limit_frames(float pictures_per_second) = 0;
   /// How many lines the game's pictures have, from one of the next ones on where the port can.
   virtual void size_pictures(long lines) = 0;
-  /// Which pictures of buttons the game shows, and whether the bottom button is its A.
-  virtual void show_buttons(bool xbox, bool bottom_is_a) = 0;
+  /// Which pictures of buttons the game shows, and whether the controller's bottom button is its A.
+  virtual void show_buttons(ButtonLook look, bool bottom_is_a) = 0;
   /// Ends what plays before the title, for a game where the port can.
   virtual void skip_opening() {}
   /// What the game is doing, such as "main menu" or "playing"; "unknown" for a game whose stages the port does not

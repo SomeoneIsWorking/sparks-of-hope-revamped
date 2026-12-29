@@ -1,6 +1,7 @@
 #include "button_pictures.h"
 
 #include "button_glyphs.h"
+#include "snowdrop/key_pictures.h"
 
 #include <array>
 
@@ -9,9 +10,15 @@ namespace sparks::sparks_of_hope {
 namespace {
 
 namespace glyphs = button_glyphs;
+namespace input = switchport::input;
 using snowdrop::ButtonSheet;
+using snowdrop::kCrossKeys;
+using snowdrop::key_for;
+using snowdrop::one_key;
 using snowdrop::Place;
 using snowdrop::ShownButtons;
+using snowdrop::sideways;
+using snowdrop::upright;
 
 /// The size of the blocks of both sheets.
 inline constexpr std::uint32_t kBlock = 5;
@@ -60,8 +67,83 @@ constexpr std::array kXbox{
     Replacement{.place = button(7, 4), .glyph = glyphs::kDpad},
 };
 
+struct KeyReplacement {
+  Place place;
+  snowdrop::DirectionKeys keys;
+};
+constexpr std::array kKeyboard{
+    KeyReplacement{button(0, 0), key_for(input::kStickL)},
+    KeyReplacement{button(1, 0), key_for(input::kStickR)},
+    KeyReplacement{button(2, 0), key_for(input::kZL)},
+    KeyReplacement{button(3, 0), key_for(input::kZR)},
+    KeyReplacement{button(4, 0), key_for(input::kL)},
+    KeyReplacement{button(5, 0), key_for(input::kR)},
+    KeyReplacement{kA, key_for(input::kA)},
+    KeyReplacement{kB, key_for(input::kB)},
+    KeyReplacement{button(0, 1), key_for(input::kMinus)},
+    KeyReplacement{button(1, 1), key_for(input::kPlus)},
+    KeyReplacement{button(2, 1), key_for(input::kMinus)},
+    KeyReplacement{button(3, 1), key_for(input::kPlus)},
+    KeyReplacement{button(4, 1), key_for(input::kMinus)},
+    KeyReplacement{button(5, 1), key_for(input::kPlus)},
+    KeyReplacement{button(6, 1), key_for(input::kX)},
+    KeyReplacement{button(7, 1), key_for(input::kY)},
+    KeyReplacement{button(4, 2), key_for(input::kLeft)},
+    KeyReplacement{button(5, 2), key_for(input::kRight)},
+    KeyReplacement{button(6, 2), key_for(input::kUp)},
+    KeyReplacement{button(7, 2), key_for(input::kDown)},
+    // The cross of a Pro Controller.
+    KeyReplacement{button(0, 3), key_for(input::kLeft)},
+    KeyReplacement{button(1, 3), key_for(input::kRight)},
+    KeyReplacement{button(2, 3), key_for(input::kUp)},
+    KeyReplacement{button(3, 3), key_for(input::kDown)},
+    KeyReplacement{button(4, 3), sideways(kCrossKeys)},
+    KeyReplacement{button(5, 3), upright(kCrossKeys)},
+    KeyReplacement{button(6, 3), kCrossKeys},
+    KeyReplacement{button(7, 3), kCrossKeys},
+    // The four direction buttons of a Joy-Con, with arrows and as dots.
+    KeyReplacement{button(0, 4), key_for(input::kLeft)},
+    KeyReplacement{button(1, 4), key_for(input::kRight)},
+    KeyReplacement{button(2, 4), key_for(input::kUp)},
+    KeyReplacement{button(3, 4), key_for(input::kDown)},
+    KeyReplacement{button(4, 4), sideways(kCrossKeys)},
+    KeyReplacement{button(5, 4), upright(kCrossKeys)},
+    KeyReplacement{button(6, 4), kCrossKeys},
+    KeyReplacement{button(7, 4), kCrossKeys},
+    KeyReplacement{button(0, 5), key_for(input::kLeft)},
+    KeyReplacement{button(1, 5), key_for(input::kRight)},
+    KeyReplacement{button(2, 5), key_for(input::kUp)},
+    KeyReplacement{button(3, 5), key_for(input::kDown)},
+    KeyReplacement{button(4, 5), sideways(kCrossKeys)},
+    KeyReplacement{button(5, 5), upright(kCrossKeys)},
+    KeyReplacement{button(6, 5), kCrossKeys},
+    // The sticks, moved.
+    KeyReplacement{button(7, 5), one_key(input::kLeftStickKeys.left)},
+    KeyReplacement{button(0, 6), one_key(input::kLeftStickKeys.right)},
+    KeyReplacement{button(1, 6), one_key(input::kLeftStickKeys.up)},
+    KeyReplacement{button(2, 6), one_key(input::kLeftStickKeys.down)},
+    KeyReplacement{button(3, 6), upright(input::kLeftStickKeys)},
+    KeyReplacement{button(4, 6), sideways(input::kLeftStickKeys)},
+    KeyReplacement{button(5, 6), input::kLeftStickKeys},
+    KeyReplacement{button(6, 6), input::kLeftStickKeys},
+    KeyReplacement{button(7, 6), one_key(input::kRightStickKeys.left)},
+    KeyReplacement{button(0, 7), one_key(input::kRightStickKeys.right)},
+    KeyReplacement{button(1, 7), one_key(input::kRightStickKeys.up)},
+    KeyReplacement{button(2, 7), one_key(input::kRightStickKeys.down)},
+    KeyReplacement{button(3, 7), upright(input::kRightStickKeys)},
+    KeyReplacement{button(4, 7), sideways(input::kRightStickKeys)},
+    KeyReplacement{button(5, 7), input::kRightStickKeys},
+    KeyReplacement{button(6, 7), input::kRightStickKeys},
+};
+
 void redraw_buttons(ButtonSheet &sheet, ShownButtons shown) {
-  if (shown.xbox) {
+  if (shown.look == ButtonLook::Keyboard) {
+    for (const KeyReplacement &replacement : kKeyboard) {
+      snowdrop::draw_keys(sheet, replacement.place, replacement.keys);
+    }
+    return;
+  }
+  if (shown.look == ButtonLook::Xbox) {
     for (const Replacement &replacement : kXbox) {
       sheet.draw(replacement.place, replacement.glyph);
     }
@@ -74,7 +156,9 @@ void redraw_buttons(ButtonSheet &sheet, ShownButtons shown) {
 }
 
 void redraw_sections(ButtonSheet &sheet, ShownButtons shown) {
-  if (shown.xbox) {
+  if (shown.look == ButtonLook::Keyboard) {
+    sheet.draw(kControls, glyphs::kKeyboard);
+  } else if (shown.look == ButtonLook::Xbox) {
     sheet.draw(kControls, glyphs::kGamepadFlat);
     sheet.draw(kControlsChosen, glyphs::kGamepadPicture);
   }
