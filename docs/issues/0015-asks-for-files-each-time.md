@@ -1,12 +1,12 @@
 ---
 id: 0015
 title: The port asks for the game files at each start
-status: investigating
+status: resolved
 symptom: the window that asks for the game, its update and the keys comes at every start, though they were chosen before
 state_items: [S017]
 tags: [setup, linux]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-29
 ---
 
 Reported on GitHub in issue 1 on 2026-12-25, passed on by the user: version 0.1.2 on CachyOS.
@@ -27,3 +27,5 @@ Read through again for 0.2.1:
 - A drive that is not mounted yet brings the window, which names the file. The choice stays kept and works again once the drive is there.
 - `files.choose` was turned off in `options.cfg` only by the running game. When the game ended before that, each start asked again. It is now
   kept as soon as the files are chosen. Whether this is what the reporter has is not known.
+
+The reporter says on 2026-12-25 that 0.2.3 remembers the files. Resolved.

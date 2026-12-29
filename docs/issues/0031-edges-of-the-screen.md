@@ -1,12 +1,12 @@
 ---
 id: 0031
 title: Things and interface parts at the far left and right behave oddly
-status: investigating
+status: resolved
 symptom: at the far left and right of the screen some things and parts of the interface look or move wrong, as if meant for 4:3 and stretched to 16:9
 state_items: [S003, S009]
 tags: [graphics, interface]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-29
 ---
 
 A player's remark on GitHub issue 1 on 2026-12-26 (GeForce RTX 4090, Linux, asked to try 0.3.0). It names no scene, game or screen shape, and the picture
@@ -23,3 +23,5 @@ On main nothing at the edges is stretched, cut off or late, and the interface is
 on main, and may be what was seen. Nothing explains the remark about the interface.
 
 To ask the player once a version with the correction is out: whether it is still there, in which game and scene, and the screen's shape and resolution.
+
+Explained on 2026-12-27: speech bubbles are cut above 1080p, issue 0034. The player's screen has 1440 lines. Goes on there.

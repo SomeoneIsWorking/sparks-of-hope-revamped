@@ -1,0 +1,23 @@
+---
+id: 0035
+title: On Windows an NVIDIA card is kept busy by reading the program's memory
+status: investigating
+symptom: 25 to 50 pictures a second at 4K on an RTX 3080 with the card 99% busy; players find it no faster than an emulator
+state_items: [S008, S020]
+tags: [nvidia, windows, performance]
+created: 2026-12-29
+updated: 2026-12-29
+---
+
+GitHub issue 5 (Lexyana82, 0.4.0, RTX 3080, driver 621.47, Windows 10), and RecompLauncher 233514 (40 pictures a second) and 236265 (small stalls and faults), cards not named.
+
+Measured by Lexyana82, the same view of Beacon Beach at 2160p, middle time of a picture:
+
+| Way | Program's memory | ms |
+|---|---|---|
+| pipelines | imported, the default | 40.6 |
+| plain | copied | 16.6 |
+| pipelines | copied | 17.6 |
+| pipelines | only pools in the CPU's cache copied | 16.8 |
+
+The last three are held by the limit of 60. So the card spends its time reading meshes and constants over PCI Express out of the program's memory.
