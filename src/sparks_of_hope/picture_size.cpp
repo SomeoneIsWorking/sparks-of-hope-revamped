@@ -40,7 +40,11 @@ snowdrop::PictureSize::Places prepare_picture_size(switchport::Game &game, long 
           .release = base + places::object_release,
           .plain_function = base + places::g_plain_function,
           .take_picture = base + places::window_take_picture,
-          .docked = base + places::performance_mode_size};
+          .docked = base + places::performance_mode_size,
+          .set_scene = base + places::scene_scale_set,
+          .scene_part = base + places::g_scene_scale_place,
+          .scene_is_smaller = base + places::g_scene_scaled_place,
+          .scene_changed = base + places::g_scene_scale_changed_place};
 }
 
 } // namespace sparks::sparks_of_hope

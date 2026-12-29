@@ -3,9 +3,11 @@
 #include <lucent/log.h>
 
 #include <algorithm>
+#include <array>
 #include <charconv>
 #include <cmath>
 #include <format>
+#include <optional>
 #include <stdexcept>
 
 namespace sparks {
@@ -80,11 +82,51 @@ std::string write_raw(const switchport::nvn::RawPicture &picture) {
   return file;
 }
 
+struct NamedButton {
+  std::string_view name;
+  std::uint64_t bit;
+};
+
+constexpr std::array<NamedButton, 14> kButtons = {{{"a", switchport::input::kA},
+                                                   {"b", switchport::input::kB},
+                                                   {"x", switchport::input::kX},
+                                                   {"y", switchport::input::kY},
+                                                   {"l", switchport::input::kL},
+                                                   {"r", switchport::input::kR},
+                                                   {"zl", switchport::input::kZL},
+                                                   {"zr", switchport::input::kZR},
+                                                   {"plus", switchport::input::kPlus},
+                                                   {"minus", switchport::input::kMinus},
+                                                   {"left", switchport::input::kLeft},
+                                                   {"up", switchport::input::kUp},
+                                                   {"right", switchport::input::kRight},
+                                                   {"down", switchport::input::kDown}}};
+
+/// "a+down"; nothing for a name that is none of the console's.
+std::optional<std::uint64_t> parse_buttons(std::string_view query) {
+  std::uint64_t held = 0;
+  while (!query.empty()) {
+    const std::size_t end = std::min(query.find('+'), query.size());
+    const auto *const button = std::ranges::find(kButtons, query.substr(0, end), &NamedButton::name);
+    if (button == kButtons.end()) {
+      return std::nullopt;
+    }
+    held |= button->bit;
+    query.remove_prefix(std::min(end + 1, query.size()));
+  }
+  return held;
+}
+
 } // namespace
 
-ControlChannel::ControlChannel(
-    std::uint16_t port, switchport::Game &game, TitlePart &title, Updates *updates, switchport::host::Window *window)
-    : game_(game), title_(title), updates_(updates), window_(window),
+ControlChannel::ControlChannel(std::uint16_t port,
+                               switchport::Game &game,
+                               PlayerInput &input,
+                               TitlePart &title,
+                               PlayerOptions &options,
+                               Updates *updates,
+                               switchport::host::Window *window)
+    : game_(game), input_(input), title_(title), options_(options), updates_(updates), window_(window),
       server_({.port = port}, [this](const lucent::http::Request &request) {
         return answer(request);
       }) {
@@ -127,6 +169,24 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
       return Response::text(400, "Bad Request", "/frame-limit?60, at least 30\n");
     }
     title_.limit_frames(limit);
+    return Response::text(200, "OK", "set\n");
+  }
+  if (path == "/hold") {
+    const auto buttons = parse_buttons(request.query());
+    if (!buttons) {
+      return Response::text(400, "Bad Request", "/hold?a+down, or nothing to let go\n");
+    }
+    input_.hold(*buttons);
+    return Response::text(200, "OK", "held\n");
+  }
+  if (path == "/upscaling") {
+    int kind = -1;
+    const std::string_view query = request.query();
+    std::from_chars(query.data(), query.data() + query.size(), kind);
+    if (kind < static_cast<int>(Upscaling::Off) || kind > static_cast<int>(Upscaling::UltraPerformance)) {
+      return Response::text(400, "Bad Request", "/upscaling?0 to 4\n");
+    }
+    options_.upscaling.set(kind);
     return Response::text(200, "OK", "set\n");
   }
   if (path == "/free-cores") {
@@ -172,7 +232,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
                         "Not Found",
                         "/state /start-file?0 /threads /timeline /graphics /frame /draws /texture?at=10d07aae00 "
                         "/memory?at=ffff8001029bad00&bytes=100 "
-                        "/skip-opening /frame-limit?60 /free-cores?0 /update?next "
+                        "/skip-opening /hold?a /frame-limit?60 /upscaling?1 /free-cores?0 /update?next "
                         "/window?2560x1440 /lose-graphics /quit\n");
 }
 

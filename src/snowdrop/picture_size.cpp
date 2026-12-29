@@ -36,8 +36,10 @@ std::uint32_t most_render_target_bytes() {
   return static_cast<std::uint32_t>(kRenderTargetBytes * kMostLines * kMostLines / (kConsoleLines * kConsoleLines));
 }
 
-PictureSize::PictureSize(switchport::kernel::Process &process, const Places &places, long lines) : lines_(lines) {
+PictureSize::PictureSize(switchport::kernel::Process &process, const Places &places, long lines)
+    : places_(places), lines_(lines) {
   lucent::info("engine", "pictures of {} lines", lines);
+  own_scene_part(process, places);
   use_second_size(process, places);
   change_between_pictures(process, places);
 }
@@ -50,6 +52,27 @@ void PictureSize::set(long lines) {
   lucent::info("engine", "pictures of {} lines from now on", lines);
   const Pictures size = pictures_of(lines);
   wanted_ = std::uint64_t{size.height} << 32U | size.width;
+}
+
+void PictureSize::set_scene(float part) {
+  if (scene_.exchange(part) != part) {
+    lucent::info("engine", "scenes at {:.0f}% of the picture from now on", part * 100);
+    scene_waits_ = true;
+  }
+}
+
+void PictureSize::own_scene_part(switchport::kernel::Process &process, const Places &places) {
+  // The engine asks for its own part, five sixths, whenever it looks for the dock.
+  process.replace(places.set_scene, "part of the picture for scenes", [this](switchport::cpu::Core &) {
+    write_scene_part();
+  });
+}
+
+void PictureSize::write_scene_part() const {
+  const float part = scene_;
+  write_guest(read_guest<std::uint64_t>(places_.scene_part), part);
+  write_guest(read_guest<std::uint64_t>(places_.scene_is_smaller), static_cast<std::uint8_t>(part != 1));
+  write_guest(read_guest<std::uint64_t>(places_.scene_changed), std::uint8_t{1});
 }
 
 void PictureSize::use_second_size(switchport::kernel::Process &process, const Places &places) const {
@@ -116,6 +139,9 @@ void PictureSize::change_between_pictures(switchport::kernel::Process &process, 
   write_guest(name, std::to_array("ResolutionChange"));
   const std::uint64_t change = make_change(process, places, size);
   const std::uint64_t wanted = process.expose("picture size", [this, size](switchport::cpu::Core &core) {
+    if (scene_waits_.exchange(false)) {
+      write_scene_part();
+    }
     const std::uint64_t value = wanted_.exchange(0);
     if (value != 0) {
       write_guest(size, value);

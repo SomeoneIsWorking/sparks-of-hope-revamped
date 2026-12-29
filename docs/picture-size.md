@@ -18,7 +18,7 @@ and says where the engine's functions are; the engine's side is in `external/dec
   as the main loop does later in the turn. Then it queues a function for the drawing thread, which gives the engine the new size and has the window made
   anew, and waits for it. Every picture is thus drawn and shown in one size.
 
-Kingdom Battle draws its scenes at five sixths of the picture's width and height on a television, 1600x900 of 1920x1080, and enlarges
-them. The port sets that part to the whole, so the scenes have the lines that were chosen.
+Both games draw their scenes at five sixths of the picture's width and height on a television, 1600x900 of 1920x1080, and enlarge
+them. The port sets that part to the whole, so the scenes have the lines that were chosen, or to that of the upscaling (`docs/upscaling.md`).
 
 Check in a hidden run: `/window?2560x1440` gives the window another size, or change the resolution in the options, and take `/frame`. It has the new size, and the picture fills it.

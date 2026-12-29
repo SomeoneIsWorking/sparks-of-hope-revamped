@@ -70,6 +70,7 @@ inline constexpr std::array kIdentities{
     Identity{.name = "P2", .place = kFirstAdded + 1},
     Identity{.name = "P3", .place = kFirstAdded + 2},
     Identity{.name = "P4", .place = kFirstAdded + 3},
+    Identity{.name = "P5", .place = kFirstAdded + 4},
 };
 
 /// A card with more choices than this has two faces, which both say the current choice, and no bar of positions, to

@@ -9,6 +9,7 @@
 | `src/snowdrop/` | What the port does to the engine in both games, whatever the addresses: |
 | `src/snowdrop/frame_limit.*` | The most pictures a second, `docs/frame-rate.md` |
 | `src/snowdrop/picture_size.*` | The size of the pictures and the memory they need, `docs/picture-size.md` |
+| `src/snowdrop/upscaling.*` | Which pass stretches the scene, for FSR to do it, `docs/upscaling.md` |
 | `src/snowdrop/button_pictures.*`, `button_sheet.*` | Xbox, Switch or keyboard pictures of buttons, `docs/button-pictures.md` |
 | `src/snowdrop/key_pictures.*`, `src/button_look.h` | The keys drawn in a button's place; whose buttons are shown |
 | `src/snowdrop/graph_nodes.*` | Changing single nodes of the engine's graphs, `docs/graph-nodes.md` |

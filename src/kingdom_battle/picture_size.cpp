@@ -13,12 +13,6 @@ namespace sparks::kingdom_battle {
 
 namespace arm64 = switchport::cpu::arm64;
 
-namespace {
-
-inline constexpr std::uint32_t kWholeScale = 0x1E2E1000; // fmov s0, #1.0
-
-} // namespace
-
 snowdrop::PictureSize::Places prepare_picture_size(switchport::Game &game, long lines) {
   namespace places = symbols::kingdom_battle;
   const std::uint64_t base = known_program(game, kBuild).base;
@@ -32,8 +26,6 @@ snowdrop::PictureSize::Places prepare_picture_size(switchport::Game &game, long 
   const snowdrop::Pictures chosen = snowdrop::pictures_of(lines);
   process.write_code(base + places::small_size_height,
                      std::array{arm64::move(8, chosen.width), arm64::move_upper(8, chosen.height)});
-  // The game draws its scenes at five sixths of the picture on a television.
-  process.write_code(base + places::docked_scene_scale, std::array{kWholeScale});
   return {.set_second = base + places::swapchain_add_small_size,
           .takes_address = true,
           .use_second = base + places::swapchain_use_small_size,
@@ -49,7 +41,11 @@ snowdrop::PictureSize::Places prepare_picture_size(switchport::Game &game, long 
           .release = base + places::object_release,
           .plain_function = base + places::g_plain_function,
           .take_picture = base + places::window_take_picture,
-          .docked = base + places::docked_size};
+          .docked = base + places::docked_size,
+          .set_scene = base + places::scene_scale_set,
+          .scene_part = base + places::g_scene_scale_place,
+          .scene_is_smaller = base + places::g_scene_scaled_place,
+          .scene_changed = base + places::g_scene_scale_changed_place};
 }
 
 } // namespace sparks::kingdom_battle

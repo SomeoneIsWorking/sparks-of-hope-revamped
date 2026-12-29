@@ -20,6 +20,7 @@ GAME_SUFFIXES = {".xci", ".nsp", ".nca", ".keys", ".nso", ".tik"}
 SWITCHPORT = "external/switchport/external"
 LICENCES = {
     "sparks-of-hope-revamped": "LICENSE", "switchport": "external/switchport/LICENSE",
+    "fsr": "external/switchport/src/switchport/nvn/upscaler_shaders/LICENSE.txt",
     "dynarmic": f"{SWITCHPORT}/dynarmic/LICENSE.txt", "fmt": f"{SWITCHPORT}/dynarmic/externals/fmt/LICENSE",
     "mcl": f"{SWITCHPORT}/dynarmic/externals/mcl/LICENSE", "robin-map": f"{SWITCHPORT}/dynarmic/externals/robin-map/LICENSE",
     "zydis": f"{SWITCHPORT}/dynarmic/externals/zydis/LICENSE", "zycore": f"{SWITCHPORT}/dynarmic/externals/zycore/LICENSE",

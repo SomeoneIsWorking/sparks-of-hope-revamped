@@ -77,6 +77,7 @@ private:
 /// Gives the options to those who follow them while the game runs.
 void apply(const sparks::PlayerOptions &options, sparks::TitlePart &part, switchport::host::Window *window) {
   part.limit_frames(static_cast<float>(options.frame_rate.get()));
+  part.upscale(static_cast<sparks::Upscaling>(options.upscaling.get()));
   if (window != nullptr) {
     window->set_fullscreen(options.full_screen.get());
   }
@@ -137,7 +138,7 @@ int run(sparks::Config config) {
                                                                    .picture_lines = lines.get()});
   apply(options, *part, nullptr);
   const sparks::ControlChannel control(
-      config.control_port, game, *part, updates ? &*updates : nullptr, window ? &*window : nullptr);
+      config.control_port, game, input, *part, options, updates ? &*updates : nullptr, window ? &*window : nullptr);
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
   const switchport::kernel::RunningProgram running = game.run();
   while (!game.process().wait(kInputPeriod)) {

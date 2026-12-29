@@ -15,6 +15,7 @@ switchport::input::ControllerStates PlayerInput::sample() {
   } else {
     states[0].connected = true;
   }
+  states[0].buttons |= also_held_;
   std::uint64_t held = 0;
   for (const switchport::input::ControllerState &state : states) {
     held |= state.buttons;

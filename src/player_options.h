@@ -70,6 +70,11 @@ private:
 /// Which pictures the game shows for buttons.
 enum class ButtonStyle : std::uint8_t { Automatic, Xbox, Switch, Keyboard };
 
+/// Whether FSR enlarges the scene, and from how much smaller a one.
+enum class Upscaling : std::uint8_t { Off, Quality, Balanced, Performance, UltraPerformance };
+/// The part of the picture's width and height a scene is drawn at.
+[[nodiscard]] float scene_part(Upscaling upscaling);
+
 /// What the player chose for the port itself, kept in a file of its own. See docs/settings-menu.md.
 class PlayerOptions {
 public:
@@ -85,6 +90,8 @@ public:
   Option<long> frame_rate{"frame.limit", 60};
   /// The height of the pictures the game draws, from one of its next ones on, or `kWindowLines`.
   Option<long> picture_lines{"picture.lines", kWindowLines};
+  /// An `Upscaling`, from one of the next pictures on.
+  Option<long> upscaling{"picture.upscaling", static_cast<long>(Upscaling::Off)};
   /// The number of a `GameLanguage` or `kComputerLanguage`, from the game's next start on.
   Option<long> language{"game.language", kComputerLanguage};
   /// A `ButtonStyle`.
@@ -108,6 +115,7 @@ private:
     action(full_screen);
     action(frame_rate);
     action(picture_lines);
+    action(upscaling);
     action(language);
     action(button_style);
     action(choose_files);

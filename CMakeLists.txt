@@ -60,6 +60,7 @@ add_executable(sparks-of-hope
   src/snowdrop/graph_nodes.cpp
   src/snowdrop/picture_size.cpp
   src/snowdrop/title_art.cpp
+  src/snowdrop/upscaling.cpp
   src/sparks_of_hope/battle_groups.cpp
   src/sparks_of_hope/button_pictures.cpp
   src/sparks_of_hope/collector_threads.cpp

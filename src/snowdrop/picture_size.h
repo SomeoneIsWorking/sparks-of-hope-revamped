@@ -49,6 +49,13 @@ public:
     std::uint64_t take_picture;
     /// Where it sets w1 for `use_second` on a television.
     std::uint64_t docked;
+    /// Sets the part of the picture's width and height that scenes are drawn at, s0.
+    std::uint64_t set_scene;
+    /// Each holds the address of one of the three values it writes: the part, whether it is not the whole, and that
+    /// it changed.
+    std::uint64_t scene_part;
+    std::uint64_t scene_is_smaller;
+    std::uint64_t scene_changed;
   };
 
   /// Before the game starts, which has `lines` from the start.
@@ -56,6 +63,8 @@ public:
 
   /// From one of the game's next pictures on. Any thread.
   void set(long lines);
+  /// The same for the part of the picture's width and height that scenes are drawn at.
+  void set_scene(float part);
 
 private:
   void use_second_size(switchport::kernel::Process &process, const Places &places) const;
@@ -63,7 +72,13 @@ private:
   static std::uint64_t make_change(switchport::kernel::Process &process, const Places &places, std::uint64_t size);
   void change_between_pictures(switchport::kernel::Process &process, const Places &places);
 
+  void own_scene_part(switchport::kernel::Process &process, const Places &places);
+  void write_scene_part() const;
+
+  Places places_;
   long lines_;
+  std::atomic<float> scene_ = 1;
+  std::atomic<bool> scene_waits_ = false;
   /// As the engine keeps a size: the width in the low half, the height in the high one. 0 when nothing is to change.
   std::atomic<std::uint64_t> wanted_ = 0;
 };

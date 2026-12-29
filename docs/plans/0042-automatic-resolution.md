@@ -18,4 +18,4 @@ so Automatic has the lines of the largest such picture that fits the window. The
 
 - 2026-12-29: built and looked at in Sparks of Hope. 1700x1000 gives 1700x956, 1366x768 the same, 1920x1200 1080 lines, 1280x800 and 1002x611 720 lines, 3840x2160 the same;
   each change takes about 0.2 s and also works during the logos. A saved 4K stays 4K, and the fifth choice fits the settings list.
-  To look at: Kingdom Battle, and full screen on and off in a real window.
+  - 2026-12-30: Kingdom Battle seen right at 1280x720, 1700x1000, 1280x800 and 2560x1440. To look at: full screen on and off in a real window.

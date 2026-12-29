@@ -109,6 +109,17 @@
       "defaults": { "picture.lines": "0" }
     },
     {
+      "id": "upscaling", "label": "Upscaling", "group": "Display",
+      "choices": [
+        { "label": "Off", "set": { "picture.upscaling": "0" } },
+        { "label": "FSR Quality", "set": { "picture.upscaling": "1" } },
+        { "label": "FSR Balanced", "set": { "picture.upscaling": "2" } },
+        { "label": "FSR Performance", "set": { "picture.upscaling": "3" } },
+        { "label": "FSR Ultra Performance", "set": { "picture.upscaling": "4" } }
+      ],
+      "defaults": { "picture.upscaling": "0" }
+    },
+    {
       "id": "framerate", "label": "Frame rate", "group": "Display",
       "choices": [
         { "label": "30", "set": { "frame.limit": "30" } },

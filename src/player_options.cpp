@@ -33,6 +33,25 @@ PlayerOptions::PlayerOptions(std::filesystem::path file) : file_(std::move(file)
     throw std::runtime_error(
         "the lines of a picture (SPARKS_PICTURE_LINES) are 720 to 2160, or 0 for those of the window");
   }
+  if (upscaling.get() < static_cast<long>(Upscaling::Off) ||
+      upscaling.get() > static_cast<long>(Upscaling::UltraPerformance)) {
+    throw std::runtime_error("the upscaling (SPARKS_PICTURE_UPSCALING) is 0 to 4");
+  }
+}
+
+float scene_part(Upscaling upscaling) {
+  switch (upscaling) {
+  case Upscaling::Quality:
+    return 1 / 1.5F;
+  case Upscaling::Balanced:
+    return 1 / 1.7F;
+  case Upscaling::Performance:
+    return 1 / 2.0F;
+  case Upscaling::UltraPerformance:
+    return 1 / 3.0F;
+  default:
+    return 1;
+  }
 }
 
 PlayerOptions::~PlayerOptions() {
