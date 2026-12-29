@@ -55,3 +55,6 @@ and work goes on only where one of them stays below 60.
   the console can now overlap. It stays a switch for test runs; any wider use needs the user's word and long clean runs.
 - One run of 24 minutes with free cores ended without a fault: 11 minutes of walking and swimming on the beach, 12 in the team menu. It never
   reached a battle.
+- The translator's scalar floats were kept in vector registers instead of going through a general one at each load and store (dynarmic, branch
+  `scalars-and-large-pages`; its random programs agree with Unicorn). Beacon Beach's spring scene, 2026-12-30: 161 to 170 million instructions a picture with it, 161 to 167
+  without, so nothing gained; the cycles followed the load of the machine. Left out. Large pages for the program's memory and the translated code are on that branch too, not judged.

@@ -6,7 +6,7 @@ symptom: above 1080p speech bubbles in the world are cut off at the sides, the p
 state_items: [S009]
 tags: [graphics, interface]
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 GitHub issues 1 and 6, RecompLauncher 239359 (0.4.0; RTX 3080 on Windows, RTX 4090 on Linux, a Steam Machine). The user sees them on an AMD card too. All is right at 1080p and 720p.
@@ -25,3 +25,5 @@ Another player saw text scroll oddly in some text boxes at 4K, without saying wh
 and scaled once more. **Fix**: `src/sparks_of_hope/interface_areas.*`. Seen right at 4K on 2026-12-29: the title's ribbon and "HERE WE GO!". A speech bubble and the odd scrolling have not been seen.
 
 In 0.5.0 (2026-12-29).
+
+Confirmed by a player at 4K on an RTX 5080 with Windows (RecompLauncher 239359, 0.5.0, 2026-12-30): no problems left there in the intro. The odd scrolling of text is still not found.

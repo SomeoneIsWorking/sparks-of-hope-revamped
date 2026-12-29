@@ -6,7 +6,7 @@ symptom: 25 to 50 pictures a second at 4K on an RTX 3080 with the card 99% busy;
 state_items: [S008, S020]
 tags: [nvidia, windows, performance]
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 GitHub issue 5 (Lexyana82, 0.4.0, RTX 3080, driver 621.47, Windows 10), and RecompLauncher 233514 (40 pictures a second) and 236265 (small stalls and faults), cards not named.
@@ -25,3 +25,5 @@ The last three are held by the limit of 60. So the card spends its time reading 
 **Fix** (switchport issue 0031): an NVIDIA or Intel card with memory of its own gets a copy of the pools that are in the CPU's cache. For an NVIDIA card on Windows only a player can say.
 
 In 0.5.0 (2026-12-29).
+
+A player on an RTX 5080 with Windows finds 0.5.0 much better and mostly steady at 4K, and wants more speed (RecompLauncher 239359, 2026-12-30).
