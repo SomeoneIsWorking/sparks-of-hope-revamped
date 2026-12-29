@@ -45,3 +45,9 @@ The file is `options.cfg` beside the folder of the saves, so a run by tools has 
 in capitals after `SPARKS_`, such as `SPARKS_FRAME_LIMIT`, comes before the file for one run.
 
 Check in a hidden run: title, A until the ship, left, A, down four times, A.
+
+## What may be a setting
+
+The user's rule for all ports (2026-12-29): only what a PC game has, which is display, graphics quality, sound, controls, language, extras and saves. How the port runs the
+program (translation, accuracy, threads, caches, ways to draw) is the port's choice; a developer has the `SPARKS_` variables in `AGENTS.md`. None of those has ever been a
+setting or been kept in `options.cfg`, so no player can be stuck with one.
