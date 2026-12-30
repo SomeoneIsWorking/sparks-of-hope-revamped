@@ -9,6 +9,7 @@
 #include "film_player.h"
 #include "game_text.h"
 #include "interface_areas.h"
+#include "interface_loading.h"
 #include "life_cycle.h"
 #include "opening.h"
 #include "picture_size.h"
@@ -34,6 +35,7 @@ switchport::Game &prepare(const TitleSetup &setup) {
   repair_film_player(setup.game);
   repair_battle_groups(setup.game);
   repair_collector_threads(setup.game);
+  repair_interface_loading(setup.game);
   widen_interface_areas(setup.game);
   skip_add_on_cards(setup.game);
   return setup.game;

@@ -32,6 +32,7 @@
 | `src/sparks_of_hope/battle_groups.*` | A repair of how battles place objects, `docs/battle-groups.md` |
 | `src/sparks_of_hope/interface_areas.*` | The interface's areas and the sizes that follow their content, above 1080p, `docs/interface-areas.md` |
 | `src/sparks_of_hope/film_player.*` | A repair of the game's film player, `docs/film-player.md` |
+| `src/sparks_of_hope/interface_loading.*` | A repair of the order in which the menus' files and their type come, `docs/interface-loading.md` |
 | `src/sparks_of_hope/collector_threads.*` | A repair of how two threads of the game start, `docs/collector-threads.md` |
 | `src/sparks_of_hope/picture_size.*` | Where the size of the pictures goes in this program |
 | `src/sparks_of_hope/button_pictures.*` | Where the buttons are on this game's sheets |
