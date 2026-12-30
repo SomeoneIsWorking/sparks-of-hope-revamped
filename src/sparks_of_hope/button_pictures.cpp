@@ -2,6 +2,7 @@
 
 #include "button_glyphs.h"
 #include "snowdrop/key_pictures.h"
+#include "snowdrop/pad_glyphs.h"
 
 #include <array>
 
@@ -15,6 +16,9 @@ using snowdrop::ButtonSheet;
 using snowdrop::kCrossKeys;
 using snowdrop::key_for;
 using snowdrop::one_key;
+using snowdrop::pad_glyphs;
+using snowdrop::PadButton;
+using snowdrop::PadGlyphs;
 using snowdrop::Place;
 using snowdrop::ShownButtons;
 using snowdrop::sideways;
@@ -42,17 +46,23 @@ struct Replacement {
   Place place;
   ButtonSheet::Glyph glyph;
 };
-/// The Joy-Con's four direction buttons are a cross on every other controller. A and B are apart, they can change
-/// places.
-constexpr std::array kXbox{
-    Replacement{.place = button(2, 0), .glyph = glyphs::kLt},
-    Replacement{.place = button(3, 0), .glyph = glyphs::kRt},
-    Replacement{.place = button(4, 0), .glyph = glyphs::kLb},
-    Replacement{.place = button(5, 0), .glyph = glyphs::kRb},
-    Replacement{.place = button(0, 1), .glyph = glyphs::kView},
-    Replacement{.place = button(1, 1), .glyph = glyphs::kMenu},
-    Replacement{.place = button(6, 1), .glyph = glyphs::kFaceY},
-    Replacement{.place = button(7, 1), .glyph = glyphs::kFaceX},
+/// What controllers of other makes draw each in their own way. A and B are apart, they can change places.
+struct PadReplacement {
+  Place place;
+  PadButton button;
+};
+constexpr std::array kPads{
+    PadReplacement{.place = button(2, 0), .button = &PadGlyphs::left_trigger},
+    PadReplacement{.place = button(3, 0), .button = &PadGlyphs::right_trigger},
+    PadReplacement{.place = button(4, 0), .button = &PadGlyphs::left_shoulder},
+    PadReplacement{.place = button(5, 0), .button = &PadGlyphs::right_shoulder},
+    PadReplacement{.place = button(0, 1), .button = &PadGlyphs::minus},
+    PadReplacement{.place = button(1, 1), .button = &PadGlyphs::plus},
+    PadReplacement{.place = button(6, 1), .button = &PadGlyphs::top},
+    PadReplacement{.place = button(7, 1), .button = &PadGlyphs::left},
+};
+/// The Joy-Con's four direction buttons are a cross on every other controller, the same on all.
+constexpr std::array kCross{
     Replacement{.place = button(4, 2), .glyph = glyphs::kDpadLeft},
     Replacement{.place = button(5, 2), .glyph = glyphs::kDpadRight},
     Replacement{.place = button(6, 2), .glyph = glyphs::kDpadUp},
@@ -143,12 +153,15 @@ void redraw_buttons(ButtonSheet &sheet, ShownButtons shown) {
     }
     return;
   }
-  if (shown.look == ButtonLook::Xbox) {
-    for (const Replacement &replacement : kXbox) {
+  if (const PadGlyphs *pad = pad_glyphs(shown.look)) {
+    for (const PadReplacement &replacement : kPads) {
+      sheet.draw(replacement.place, pad->*replacement.button);
+    }
+    for (const Replacement &replacement : kCross) {
       sheet.draw(replacement.place, replacement.glyph);
     }
-    sheet.draw(kA, glyphs::kFaceB);
-    sheet.draw(kB, glyphs::kFaceA);
+    sheet.draw(kA, pad->right);
+    sheet.draw(kB, pad->bottom);
   }
   if (shown.bottom_is_a) {
     sheet.swap(kA, kB);
@@ -158,9 +171,9 @@ void redraw_buttons(ButtonSheet &sheet, ShownButtons shown) {
 void redraw_sections(ButtonSheet &sheet, ShownButtons shown) {
   if (shown.look == ButtonLook::Keyboard) {
     sheet.draw(kControls, glyphs::kKeyboard);
-  } else if (shown.look == ButtonLook::Xbox) {
+  } else if (const PadGlyphs *pad = pad_glyphs(shown.look)) {
     sheet.draw(kControls, glyphs::kGamepadFlat);
-    sheet.draw(kControlsChosen, glyphs::kGamepadPicture);
+    sheet.draw(kControlsChosen, pad->controller);
   }
 }
 

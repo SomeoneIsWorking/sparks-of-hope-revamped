@@ -38,7 +38,7 @@ What the port adds to the original game:
 
 - **60 frames a second** instead of 30, or 30 if that is preferred.
 - **720p to 4K**: the picture follows the window's size by itself, or keeps the one chosen in the game's own options; the console's picture is 1080p at most, and Kingdom Battle's scenes 900 lines.
-- **The right buttons in the game's own hints**: keys at the keyboard, Xbox or Switch pictures with a controller, changed at once with what is
+- **The right buttons in the game's own hints**: keys at the keyboard, Xbox, PlayStation or Switch pictures with a controller, changed at once with what is
   used, and a choice of which button confirms.
 - **Few stutters from the first start on**: the port knows which code and shaders the game needs and prepares them behind the logos, and it
   remembers whatever else a run needed.
@@ -91,8 +91,9 @@ On Windows they are in `%APPDATA%\sparks-of-hope-revamped\saves` and `%LOCALAPPD
 ## Controls
 
 A controller works by the place of its buttons, as on the Switch: on an Xbox controller B confirms and A goes back, Menu is
-Plus and View is Minus. The game shows Xbox pictures for them, and keys while the keyboard is used. Settings, Controls can make the
-bottom button confirm and keep the pictures to Xbox, Switch or keyboard ones. Settings, Interface has the language, full screen, 30 or 60 frames a second and the resolution, that of the window or from 720p
+Plus and View is Minus; on a PlayStation one circle confirms and cross goes back, Options is Plus and Create or Share is Minus.
+The game shows the pictures of the controller in use, and keys while the keyboard is used. Settings, Controls can make the
+bottom button confirm and keep the pictures to Xbox, PlayStation, Switch or keyboard ones. Settings, Interface has the language, full screen, 30 or 60 frames a second and the resolution, that of the window or from 720p
 to 4K, and FSR upscaling, which draws the scene smaller for more speed and keeps the interface sharp. Kingdom Battle has these under Options in its pause menu, and its language in the title's menu. The keyboard:
 
 | Keys | Button | Keys | Button |

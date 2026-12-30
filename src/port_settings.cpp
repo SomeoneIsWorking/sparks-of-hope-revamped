@@ -26,7 +26,8 @@ template <typename Value> struct ValueChoice {
   Setting::Choice shown;
 };
 
-/// A setting whose choices are values of one option. A value of none of them shows as the last smaller one.
+/// A setting whose choices are values of one option. They stand in the order given. A value of none of them shows as
+/// the largest smaller one.
 template <typename Value>
 Setting setting(Setting::Section section,
                 std::string title,
@@ -46,8 +47,13 @@ Setting setting(Setting::Section section,
     values.push_back(choice.value);
   }
   made.chosen = [&option, values] {
-    const auto after = std::ranges::upper_bound(values, option.get());
-    return static_cast<std::size_t>(std::max<std::ptrdiff_t>(after - values.begin() - 1, 0));
+    std::size_t nearest = 0;
+    for (std::size_t choice = 1; choice < values.size(); ++choice) {
+      if (values[choice] <= option.get() && (values[nearest] > option.get() || values[nearest] < values[choice])) {
+        nearest = choice;
+      }
+    }
+    return nearest;
   };
   made.choose = [&option, values](std::size_t choice) {
     option.set(values.at(choice));
@@ -154,6 +160,7 @@ port_settings(PlayerOptions &options, std::span<const std::string> languages, Up
                     options.button_style,
                     {{0, said("Automatic", "Those of the device used last.")},
                      {1, said("Xbox", "A at the bottom, B on the right.")},
+                     {4, said("PlayStation", "Cross at the bottom, circle on the right.")},
                      {2, said("Switch", "B at the bottom, A on the right.")},
                      {3, said("Keyboard", "Always the keys.")}}),
       setting<bool>(Setting::Section::Controls,

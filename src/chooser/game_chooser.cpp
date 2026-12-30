@@ -1,6 +1,7 @@
 #include "chooser/game_chooser.h"
 
 #include "button_glyphs.h"
+#include "snowdrop/pad_glyphs.h"
 
 #include <SDL3/SDL.h>
 
@@ -274,12 +275,15 @@ std::vector<Hint> GameChooser::hints() const {
     return {{.picture = {}, .words = "Left and Right choose, Enter starts"}};
   }
   const bool bottom = options_.bottom_confirms.get();
-  const bool xbox = shown_look(options_, controllers_.get()) != ButtonLook::Switch;
-  // The bottom button is A on an Xbox controller and B on the console's.
-  const bool letter_a = bottom == xbox;
+  const ButtonLook look = shown_look(options_, controllers_.get());
+  const bool console = look == ButtonLook::Switch;
+  const snowdrop::PadGlyphs *pad = snowdrop::pad_glyphs(look);
+  // Keys are not for a player at a controller, whatever the game's prompts are kept to.
+  const snowdrop::PadGlyphs &shown = pad == nullptr ? snowdrop::kXboxGlyphs : *pad;
+  // The bottom button is B on the console's controller.
   const std::span<const std::uint32_t> confirm =
-      xbox ? std::span<const std::uint32_t>(letter_a ? glyphs::kFaceA : glyphs::kFaceB)
-           : std::span<const std::uint32_t>(letter_a ? glyphs::kCutFaceA : glyphs::kCutFaceB);
+      console ? std::span<const std::uint32_t>(bottom ? glyphs::kCutFaceB : glyphs::kCutFaceA)
+              : (bottom ? shown.bottom : shown.right);
   return {{.picture = glyphs::kDpadHorizontal, .words = {}},
           {.picture = {}, .words = "Choose"},
           {.picture = confirm, .words = {}},

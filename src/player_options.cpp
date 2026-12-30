@@ -79,6 +79,8 @@ ButtonLook shown_look(const PlayerOptions &options, const switchport::input::Con
     return ButtonLook::Switch;
   case ButtonStyle::Keyboard:
     return ButtonLook::Keyboard;
+  case ButtonStyle::PlayStation:
+    return ButtonLook::PlayStation;
   default:
     if (controllers == nullptr) {
       return ButtonLook::Xbox;
@@ -86,7 +88,14 @@ ButtonLook shown_look(const PlayerOptions &options, const switchport::input::Con
     if (controllers->keyboard_used_last()) {
       return ButtonLook::Keyboard;
     }
-    return controllers->has_console_letters() ? ButtonLook::Switch : ButtonLook::Xbox;
+    switch (controllers->first_kind()) {
+    case switchport::input::PadKind::Console:
+      return ButtonLook::Switch;
+    case switchport::input::PadKind::PlayStation:
+      return ButtonLook::PlayStation;
+    default:
+      return ButtonLook::Xbox;
+    }
   }
 }
 

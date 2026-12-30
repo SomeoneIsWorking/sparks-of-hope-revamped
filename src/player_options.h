@@ -68,7 +68,7 @@ private:
 };
 
 /// Which pictures the game shows for buttons.
-enum class ButtonStyle : std::uint8_t { Automatic, Xbox, Switch, Keyboard };
+enum class ButtonStyle : std::uint8_t { Automatic, Xbox, Switch, Keyboard, PlayStation };
 
 /// Whether FSR enlarges the scene, and from how much smaller a one.
 enum class Upscaling : std::uint8_t { Off, Quality, Balanced, Performance, UltraPerformance };

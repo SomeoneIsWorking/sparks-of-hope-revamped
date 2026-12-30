@@ -1,4 +1,4 @@
-"""Draws the shared pictures of an Xbox controller, its buttons and the keyboard's keys for the program: <out>.h and <out>.cpp.
+"""Draws the shared pictures of controllers, their buttons and the keyboard's keys for the program: <out>.h and <out>.cpp.
 
 Each is a square of RGBA pixels, as large as its cell on the games' sheets.
 """
@@ -18,6 +18,7 @@ import draw_keyboard  # noqa: E402
 import port_assets  # noqa: E402
 
 BUTTONS = "gamepad-xbox360"
+PLAYSTATION = "gamepad-playstation"
 BUTTON_SIZE = 128
 LETTERS = "gamepad-flat"
 DEVICES = "devices"
@@ -27,9 +28,13 @@ PICTURES = [
     *((BUTTONS, name, BUTTON_SIZE, name) for name in (
         "face_a", "face_b", "face_x", "face_y", "lb", "rb", "lt", "rt", "view", "menu", "dpad", "dpad_left", "dpad_right",
         "dpad_up", "dpad_down", "dpad_horizontal", "dpad_vertical")),
+    # Its cross is the other set's.
+    *((PLAYSTATION, name, BUTTON_SIZE, f"playstation_{name}") for name in (
+        "face_a", "face_b", "face_x", "face_y", "lb", "rb", "lt", "rt", "view", "menu")),
     *((LETTERS, name, BUTTON_SIZE, f"cut_{name}") for name in ("face_a", "face_b")),
-    *((DEVICES, name, DEVICE_SIZE, name) for name in ("gamepad_flat", "gamepad_picture", "keyboard")),
+    *((DEVICES, name, DEVICE_SIZE, name) for name in ("gamepad_flat", "keyboard")),
 ]
+CONTROLLERS = "controllers"
 KEYBOARD = "keyboard"
 ARROWS = ("arrow_left", "arrow_right", "arrow_up", "arrow_down")
 KEYS = ("ENTER", "ESC", "SHIFT", "CTRL", "TAB", *"ACDEFIJKLMQRSVW")
@@ -64,6 +69,11 @@ def keys() -> list[tuple[str, int, bytes]]:
             for name, source in sources.items() for size, ending in KEY_SIZES.items()]
 
 
+def controllers() -> list[tuple[str, int, bytes]]:
+    return [(f"{name}_controller", DEVICE_SIZE, rasterize(DEVICE_SIZE, svg_path=str(port_assets.path(CONTROLLERS, name))))
+            for name in ("xbox", "playstation")]
+
+
 def constant(name: str) -> str:
     return "k" + "".join(part.capitalize() for part in name.split("_"))
 
@@ -72,7 +82,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("out", type=pathlib.Path, help="path of the two files without their endings")
     out = parser.parse_args().out
-    pictures = [(made, size, draw(port_assets.path(assets, name), size)) for assets, name, size, made in PICTURES] + keys()
+    pictures = [(made, size, draw(port_assets.path(assets, name), size)) for assets, name, size, made in PICTURES]
+    pictures += controllers() + keys()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".h").write_text(
         "#pragma once\n\n#include <array>\n#include <cstdint>\n\n"
