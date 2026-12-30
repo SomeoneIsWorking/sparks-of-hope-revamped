@@ -1,5 +1,6 @@
 #include "sparks_of_hope/sparks_of_hope.h"
 
+#include "add_on_cards.h"
 #include "battle_groups.h"
 #include "button_pictures.h"
 #include "collector_threads.h"
@@ -27,20 +28,21 @@ namespace sparks::sparks_of_hope {
 
 namespace {
 
-/// The repairs made before anything else changes the program.
-switchport::Game &repair(const TitleSetup &setup) {
+/// What changes in the program before anything else does.
+switchport::Game &prepare(const TitleSetup &setup) {
   set_engine_workers(setup.game, setup.workers);
   repair_film_player(setup.game);
   repair_battle_groups(setup.game);
   repair_collector_threads(setup.game);
   widen_interface_areas(setup.game);
+  skip_add_on_cards(setup.game);
   return setup.game;
 }
 
 class SparksOfHope final : public TitlePart {
 public:
   explicit SparksOfHope(const TitleSetup &setup)
-      : quit_(setup.quit), menu_(all_settings(setup)), choices_(repair(setup), all_choices(setup.game)),
+      : quit_(setup.quit), menu_(all_settings(setup)), choices_(prepare(setup), all_choices(setup.game)),
         pages_(setup.game, all_rules()), words_(setup.game, all_texts()),
         limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
         buttons_(setup.game, button_pictures()), life_(setup.game), opening_(setup.game, life_),

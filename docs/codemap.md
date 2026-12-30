@@ -27,6 +27,7 @@
 | `src/kingdom_battle/button_pictures.*` | Which textures of this game are buttons |
 | `src/sparks_of_hope/` | What belongs to Sparks of Hope alone, tied to the addresses and data of its one known version: |
 | `src/sparks_of_hope/sparks_of_hope.*` | Putting that part together |
+| `src/sparks_of_hope/add_on_cards.*` | Leaves out the cards about unlocked add-ons after the title, issue 0052 |
 | `src/sparks_of_hope/engine_workers.*` | How many threads share the work of a picture, `docs/engine-workers.md` |
 | `src/sparks_of_hope/battle_groups.*` | A repair of how battles place objects, `docs/battle-groups.md` |
 | `src/sparks_of_hope/interface_areas.*` | The interface's areas and the sizes that follow their content, above 1080p, `docs/interface-areas.md` |
