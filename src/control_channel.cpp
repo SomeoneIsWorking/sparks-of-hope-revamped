@@ -255,6 +255,10 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     return Response::text(
         200, "OK", game_.graphics().trace_frame(std::chrono::seconds(20)).value_or("no frame came\n"));
   }
+  if (path == "/sample") {
+    game_.graphics().sample_frame();
+    return Response::text(200, "OK", "the log gets it\n");
+  }
   if (path == "/memory") {
     const auto [address, bytes] = parse_memory(request.query());
     const std::vector<std::uint8_t> data = game_.graphics().read_memory(address, bytes);
@@ -277,7 +281,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   }
   return Response::text(404,
                         "Not Found",
-                        "/state /start-file?0 /threads /timeline /graphics /frame /draws /texture?at=10d07aae00 "
+                        "/state /start-file?0 /threads /timeline /graphics /frame /draws /sample /texture?at=10d07aae00 "
                         "/memory?at=ffff8001029bad00&bytes=100 "
                         "/skip-opening /hold?a /files /files?<file> /key?Return /frame-limit?60 /upscaling?1 "
                         "/language?5 /free-cores?0 /update?next "

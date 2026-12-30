@@ -53,6 +53,7 @@
 | `src/port_settings.*` | Which of the player's options the games' menus show, in which words |
 | `src/updates.*` | The program's updates as the menu shows them, `docs/updates.md` |
 | `src/control_channel.*` | The loopback port tools use |
+| `src/play_sample.*` | When the log gets a sample of a frame: twice in a run, once the game is well into play |
 | `src/player_input.*` | The players' controllers on their way to the game, and the press that skips the opening |
 | `src/help.*` | The words of `--help`, on Windows in the console that started it |
 | `run.sh`, `bootstrap.py` | The player's start from a clone: build, then the game |

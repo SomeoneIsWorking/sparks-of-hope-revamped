@@ -6,7 +6,7 @@ symptom: a black picture in play; the menu and traces of coins show
 state_items: [S003]
 tags: [graphics]
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 RecompLauncher 238017 (0.4.0): Windows 11 on a handheld, Ryzen AI Z2 Extreme with a Radeon 890M, 14 GB, AMD's own driver 26.11.2 (LLPC). Sparks of Hope at 1080p. The menu is
@@ -25,3 +25,14 @@ pipelines and shared memory, and the plain way with copied memory. That driver c
 is gone is for a player with such a card to say.
 
 In 0.5.0 (2026-12-29).
+
+**Still black** with a newer version, in a new game (the same player, 2026-12-30). What was tried here on an RX 6700 XT, one pass of the frame at a time:
+
+- Without the two draws of the main light all is dark, Mario is a dark shape and only what glows shows, which fits the player's words best. An all-zero colour table (pass `5080180ae12069c1`)
+  leaves the interface alone. Zero or NaN from the other passes gives a picture that is darker but not black.
+- Lists of whole numbers were read and written as floats, which Vulkan leaves undefined. Fixed (switchport issue 0034), but with zeros in their place the picture here is almost right, so
+  it is not the cause by itself.
+
+What fails on that card can only be measured on it. After 15 seconds and again after 2 minutes of play the log now gets a few values of everything each pass of one frame made
+(`PlaySample`, `/sample`), about 18 KB. `tools/read_sample.py` shows it, and beside a log of the same
+scene from here only what is zero in one of them or not a number. Two runs here differ in one buffer.

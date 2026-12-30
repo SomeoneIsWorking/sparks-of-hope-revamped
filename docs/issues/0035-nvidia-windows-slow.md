@@ -27,3 +27,6 @@ The last three are held by the limit of 60. So the card spends its time reading 
 In 0.5.0 (2026-12-29).
 
 A player on an RTX 5080 with Windows finds 0.5.0 much better and mostly steady at 4K, and wants more speed (RecompLauncher 239359, 2026-12-30).
+
+Lexyana82 (GitHub issue 5, 2026-12-30): in the temple 0.5.0 and 0.6.0 fall to 40 to 53 pictures a second at 4K, and the card is less busy there, so it waits for something; 1440p stays at 60.
+Not looked at yet. Their ideas for the stutters at first drawing (issue 5 there): keep the driver's pipelines on disk, and make known ones at the start. `Pipelines` keeps them for one run only.

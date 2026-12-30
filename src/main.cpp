@@ -5,6 +5,7 @@
 #include "game_library.h"
 #include "help.h"
 #include "picture_lines.h"
+#include "play_sample.h"
 #include "player_input.h"
 #include "player_options.h"
 #include "title.h"
@@ -152,6 +153,7 @@ End run(sparks::Config config) {
                                        window ? &*window : nullptr);
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
   long language = options.language.get();
+  sparks::PlaySample sample;
   const switchport::kernel::RunningProgram running = game.run();
   while (!game.process().wait(kInputPeriod)) {
     if ((window && !window->update()) || quit.wanted()) {
@@ -177,6 +179,9 @@ End run(sparks::Config config) {
     }
     if (game.graphics().presented() >= kWorkingPictures) {
       self_update::confirm_started();
+    }
+    if (sample.due(part->stage(), sparks::PlaySample::Clock::now())) {
+      game.graphics().sample_frame();
     }
     if (options.update()) {
       apply(options, *part, window ? &*window : nullptr);

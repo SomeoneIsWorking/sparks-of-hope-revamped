@@ -50,6 +50,7 @@ re-harness; this file holds only this repository's facts.
   draws with their shaders and textures, and `/texture?at=<address>&before=<shader hash>&layer=<n>` returns a texture's
   texels just before that shader's first use. The game reuses memory within a frame, so without `before` they may be another
   texture's. `/memory?at=<address>&bytes=<n>` returns the graphics card's memory, all numbers in hexadecimal.
+- `/sample` has the log get a few values of everything each pass of the next frame made; a player's log has two such samples, `docs/issues/0037-black-in-play.md`.
 - `SPARKS_SOUND_FOLDER=<folder>` records the game's sound as WAV files, hidden runs too, with silence where it came late;
   `external/switchport/tools/check_sound.py` finds silence, gaps and clipping in them.
 - `tools/survey_modules.py` lists what the game's program imports.
