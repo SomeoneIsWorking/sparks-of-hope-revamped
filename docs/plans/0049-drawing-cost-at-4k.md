@@ -12,4 +12,7 @@ The user's wish (2026-12-30): what a pixel costs at 4K is worth work beside FSR 
 - Tried and left out: a list of the formats an image is read in, so that Mesa's driver compresses colour targets on cards like this one and the Steam Deck's. One pair of starts: 8.53 without,
   8.59 with. Clears get cheaper (0.22), work between passes dearer (0.34). A second pair was disturbed by other work. Not measured on a Steam Deck, whose memory is slower. It also
   needs more than the sRGB twin in the list: the engine reads Vulkan's formats 43, 64 and 122 as one another, and 70 and 76.
-- Next: which of the engine's compute shaders the work between passes is. re-harness's `frame_cost.py` could not name them, since the port uses shader objects.
+- The compute shaders (2026-12-31, same scene at 4K, RX 6700 XT): drawing with `SPARKS_SHADER_USE=pipelines`, re-harness's `frame_cost.py run --program sparks-of-hope` names them.
+  Fourteen take 1.2 of 9.2 ms a picture, at a third of the card's highest clock (862 MHz); the dearest, `41ec38e74add91a6`, takes 0.23. None is worth replacing by itself.
+  The scene's main colour pass takes 3.0, the final picture 1.0, depth alone 0.9, material 0.9.
+- Next: the 1.1 ms between passes that belong to no shader, 12% of the card's work: clears, copies and what the full barriers in front of dispatches wait for.
