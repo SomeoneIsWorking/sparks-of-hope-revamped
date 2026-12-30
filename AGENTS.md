@@ -21,8 +21,8 @@ re-harness; this file holds only this repository's facts.
   and a test of the player's start sets `XDG_CONFIG_HOME` and `XDG_STATE_HOME`. A player's run takes any free control
   port and logs it.
 - Run: `tools/run_hidden.py --seconds N --debug <channels>`; the log is `scratch/run/run.log`. The control channel on
-  port 7391 answers `/state` (what the game is doing, such as "main menu" or "playing"), `/threads`, `/graphics`, `/frame` (BMP), `/skip-opening`, `/quit`; `/hold?a+down` holds buttons of the first
-  controller inside the game, `/hold` lets go, to look at a menu no command opens.
+  port 7391 answers `/state` (what the game is doing, such as "main menu" or "playing"), `/threads`, `/graphics`, `/frame` (BMP), `/skip-opening`, `/quit`; `/hold?a+down` holds buttons and with `leftup` or
+  `rightright` a stick of the first controller inside the game, `/hold` lets go, to look at a menu no command opens.
 - `SPARKS_FRAME_LIMIT=30` starts at the console's rate (60 without it); `/frame-limit?30` changes it during a run.
 - `/free-cores?1` lets the game's threads take any idle core during a run, `/free-cores?0` keeps them on the console's again (the default).
 - `/update` tells what the "Updates" card shows and `/update?next` does its next step; `tools/check_update.py` uses them on a package.

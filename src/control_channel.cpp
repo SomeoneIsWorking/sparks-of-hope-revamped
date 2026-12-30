@@ -102,16 +102,37 @@ constexpr std::array<NamedButton, 14> kButtons = {{{"a", switchport::input::kA},
                                                    {"right", switchport::input::kRight},
                                                    {"down", switchport::input::kDown}}};
 
-/// "a+down"; nothing for a name that is none of the console's.
-std::optional<std::uint64_t> parse_buttons(std::string_view query) {
-  std::uint64_t held = 0;
+/// "leftup" to "rightright" push a stick all the way.
+bool push_stick(std::string_view name, PlayerInput::Held &held) {
+  const bool is_left = name.starts_with("left");
+  switchport::input::Stick &stick = is_left ? held.left : held.right;
+  if (!is_left && !name.starts_with("right")) {
+    return false;
+  }
+  name.remove_prefix(is_left ? 4 : 5);
+  if (name == "up" || name == "down") {
+    stick.y = name == "up" ? switchport::input::kStickRange : -switchport::input::kStickRange;
+    return true;
+  }
+  if (name == "left" || name == "right") {
+    stick.x = name == "right" ? switchport::input::kStickRange : -switchport::input::kStickRange;
+    return true;
+  }
+  return false;
+}
+
+/// "a+rightup"; nothing for a name that is none of the console's.
+std::optional<PlayerInput::Held> parse_held(std::string_view query) {
+  PlayerInput::Held held;
   while (!query.empty()) {
     const std::size_t end = std::min(query.find('+'), query.size());
-    const auto *const button = std::ranges::find(kButtons, query.substr(0, end), &NamedButton::name);
-    if (button == kButtons.end()) {
+    const std::string_view name = query.substr(0, end);
+    const auto *const button = std::ranges::find(kButtons, name, &NamedButton::name);
+    if (button != kButtons.end()) {
+      held.buttons |= button->bit;
+    } else if (!push_stick(name, held)) {
       return std::nullopt;
     }
-    held |= button->bit;
     query.remove_prefix(std::min(end + 1, query.size()));
   }
   return held;
@@ -172,11 +193,11 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     return Response::text(200, "OK", "set\n");
   }
   if (path == "/hold") {
-    const auto buttons = parse_buttons(request.query());
-    if (!buttons) {
-      return Response::text(400, "Bad Request", "/hold?a+down, or nothing to let go\n");
+    const auto held = parse_held(request.query());
+    if (!held) {
+      return Response::text(400, "Bad Request", "/hold?a+leftup, or nothing to let go\n");
     }
-    input_.hold(*buttons);
+    input_.hold(*held);
     return Response::text(200, "OK", "held\n");
   }
   if (path == "/upscaling") {
