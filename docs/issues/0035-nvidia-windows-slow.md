@@ -34,3 +34,6 @@ The fall in the temple is not looked at yet.
 **Stutters at first drawing** (their idea: make known pipelines at the start). The renderer made each pipeline when it first drew with it, 2.2 s of waiting in the first 20 s of Beacon Beach with the driver's
 cache off, here on AMD in the NVIDIA way. Now they are made in the background, from the player's earlier runs and from a list that comes with the port (switchport issue 0035, `docs/needed-lists.md`):
 1 ms of waiting on a first start there. In 0.6.3. A place that neither knows still stalls once. How it is on an NVIDIA card only a player can say.
+
+Answered on GitHub issue 5 with 0.6.3 (2026-12-30). Lexyana82 also tried a reserve of two finished pictures that a thread of its own presents on a second queue: steadier movement even on known ways, for some 33 ms
+more delay (`docs/ideas.md`).
