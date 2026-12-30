@@ -6,7 +6,7 @@ symptom: only a black screen; the log says "the graphics card stopped answering"
 state_items: [S020]
 tags: [nvidia, windows, graphics]
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-30
 ---
 
 A player's report on RecompLauncher (231601), passed on by the coordinating session on 2026-12-25: version 0.1.2 on Windows 11, GeForce RTX 5070 Ti.
@@ -94,3 +94,6 @@ GitHub issue 4 (Lexyana82, 2026-12-26): 0.3.0 plays on Windows 10 with a GeForce
 with shader objects and descriptor buffers together. The lost card may come from the same pair: zeros in place of addresses or sizes could make it write anywhere. That is likely and not
 proven, and Lexyana82 says so too. 0.1.1 played 22 s with the pair, which fits a shader that reads such a buffer later on. The three cards that were lost (RTX 5070 Ti, 3050 and 4060) have not
 been reported on with 0.3.0.
+
+**The RTX 3050 plays** (RecompLauncher 231708, 0.6.0, Windows 11, driver 621.47, 2026-12-30): one of the three cards that were lost. With pipelines and imported memory, 4K with FSR
+Quality runs at a steady 52 to 60 pictures a second in play and in films, by the player's word. The RTX 5070 Ti (231601) and the RTX 4060 (GitHub issue 3) have not been heard from yet.
