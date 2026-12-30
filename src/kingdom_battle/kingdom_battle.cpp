@@ -26,14 +26,13 @@ namespace {
 class KingdomBattle final : public TitlePart {
 public:
   explicit KingdomBattle(const TitleSetup &setup)
-      : base_(known_program(setup.game, kBuild).base),
-        page_(port_settings(setup.options, setup.game.languages(), setup.updates)), quit_(setup.quit),
-        graphs_(setup.game,
-                {.nodes_made = base_ + symbols::kingdom_battle::graph_nodes_made,
-                 .node_shared = base_ + symbols::kingdom_battle::graph_node_shared,
-                 .node_kept = base_ + symbols::kingdom_battle::graph_node_kept,
-                 .string_assign = base_ + symbols::kingdom_battle::string_assign},
-                changes()),
+      : base_(known_program(setup.game, kBuild).base), page_(port_settings(setup.options, {}, setup.updates)),
+        quit_(setup.quit), graphs_(setup.game,
+                                   {.nodes_made = base_ + symbols::kingdom_battle::graph_nodes_made,
+                                    .node_shared = base_ + symbols::kingdom_battle::graph_node_shared,
+                                    .node_kept = base_ + symbols::kingdom_battle::graph_node_kept,
+                                    .string_assign = base_ + symbols::kingdom_battle::string_assign},
+                                   changes()),
         limit_(base_ + symbols::kingdom_battle::g_fps_option_most), buttons_(setup.game, button_pictures()),
         size_(setup.game.process(), prepare_picture_size(setup.game, setup.picture_lines), setup.picture_lines),
         graphics_(setup.game.graphics()) {

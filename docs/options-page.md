@@ -1,7 +1,7 @@
 # The port's settings in Kingdom Battle
 
 The pause menu's Options page has two rows, Camera X-Axis and Vibration Feature, and Credits once the story is over. The port's settings
-(`port_settings`, the same as in Sparks of Hope, `docs/settings-menu.md`) follow as rows of the same kind. `OptionsPage`
+(`port_settings`, those of Sparks of Hope without the language, `docs/settings-menu.md`) follow as rows of the same kind. `OptionsPage`
 (`src/kingdom_battle/options_page.*`) owns them; it says what changes at which node, `GraphNodes` does it (`docs/graph-nodes.md`).
 
 | Graph | Nodes | Its part |

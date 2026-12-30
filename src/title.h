@@ -13,6 +13,7 @@
 #include <filesystem>
 #include <memory>
 #include <span>
+#include <string>
 #include <string_view>
 
 namespace sparks {
@@ -34,6 +35,8 @@ public:
   virtual void size_pictures(long lines) = 0;
   /// Whether FSR enlarges the scene, from one of the next pictures on.
   virtual void upscale(Upscaling upscaling) = 0;
+  /// The console's name of the language the game speaks from now on. Kingdom Battle has a menu of its own for that.
+  virtual void speak(const std::string & /*language*/) {}
   /// Which pictures of buttons the game shows, and whether the controller's bottom button is its A.
   virtual void show_buttons(ButtonLook look, bool bottom_is_a) = 0;
   /// Ends what plays before the title, for a game where the port can.

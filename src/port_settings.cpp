@@ -60,11 +60,10 @@ Setting setting(Setting::Section section,
 
 /// The setting with the languages of a game, which has `languages`.
 Setting language_setting(Option<long> &option, std::span<const std::string> languages) {
-  std::vector<ValueChoice<long>> choices{
-      {kComputerLanguage, said("Automatic", "That of this computer. Used from the next start.")}};
+  std::vector<ValueChoice<long>> choices{{kComputerLanguage, said("Automatic", "That of this computer.")}};
   for (const GameLanguage &language : kGameLanguages) {
     if (std::ranges::find(languages, language.code) != languages.end()) {
-      choices.push_back({language.number, said(std::string(language.name), "Used from the next start.")});
+      choices.push_back({language.number, said(std::string(language.name), "Texts and subtitles.")});
     }
   }
   return setting<long>(Setting::Section::Interface, "LANGUAGE", option, choices);
@@ -128,7 +127,6 @@ std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::
                      {2, said("FSR Balanced", "Scenes are drawn at 59% and enlarged.")},
                      {3, said("FSR Performance", "Scenes are drawn at 50% and enlarged.")},
                      {4, said("FSR Ultra Performance", "Scenes are drawn at 33% and enlarged.")}}),
-      language_setting(options.language, languages),
       setting<bool>(
           Setting::Section::Interface,
           "GAME FILES",
@@ -148,6 +146,10 @@ std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::
                     {{false, said("Right", "As on the console: right confirms, bottom goes back.")},
                      {true, said("Bottom", "Bottom confirms, right goes back.")}}),
   };
+  if (!languages.empty()) {
+    const auto files = std::ranges::find(settings, "GAME FILES", &Setting::title);
+    settings.insert(files, language_setting(options.language, languages));
+  }
   if (updates != nullptr) {
     settings.push_back(update_setting(*updates));
     settings.push_back(setting<bool>(Setting::Section::Interface,

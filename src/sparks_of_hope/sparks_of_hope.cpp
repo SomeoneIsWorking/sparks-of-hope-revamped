@@ -16,6 +16,7 @@
 #include "script_choices.h"
 #include "settings_menu.h"
 #include "snowdrop/frame_limit.h"
+#include "snowdrop/spoken_language.h"
 #include "snowdrop/upscaling.h"
 
 #include <main_symbols.hpp>
@@ -44,6 +45,7 @@ public:
         limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
         buttons_(setup.game, button_pictures()), life_(setup.game), opening_(setup.game, life_),
         size_(setup.game.process(), prepare_picture_size(setup.game, setup.picture_lines), setup.picture_lines),
+        language_(known_program(setup.game, kBuild).base + symbols::main::g_language_module_place),
         graphics_(setup.game.graphics()) {
     graphics_.upscaling().find_scene(snowdrop::find_scene());
   }
@@ -57,6 +59,9 @@ public:
   void upscale(Upscaling upscaling) override {
     size_.set_scene(scene_part(upscaling));
     graphics_.upscaling().turn(upscaling != Upscaling::Off);
+  }
+  void speak(const std::string &language) override {
+    language_.set(language);
   }
   void show_buttons(ButtonLook look, bool bottom_is_a) override {
     buttons_.show({.look = look, .bottom_is_a = bottom_is_a});
@@ -104,6 +109,7 @@ private:
   LifeCycle life_;
   Opening opening_;
   snowdrop::PictureSize size_;
+  snowdrop::SpokenLanguage language_;
   switchport::nvn::Driver &graphics_;
 };
 

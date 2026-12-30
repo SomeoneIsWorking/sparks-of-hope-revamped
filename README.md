@@ -92,8 +92,8 @@ On Windows they are in `%APPDATA%\sparks-of-hope-revamped\saves` and `%LOCALAPPD
 
 A controller works by the place of its buttons, as on the Switch: on an Xbox controller B confirms and A goes back, Menu is
 Plus and View is Minus. The game shows Xbox pictures for them, and keys while the keyboard is used. Settings, Controls can make the
-bottom button confirm and keep the pictures to Xbox, Switch or keyboard ones. Settings, Interface has the game's language, full screen, 30 or 60 frames a second and the resolution, that of the window or from 720p
-to 4K, and FSR upscaling, which draws the scene smaller for more speed and keeps the interface sharp. Kingdom Battle has all of these under Options in its pause menu. The keyboard:
+bottom button confirm and keep the pictures to Xbox, Switch or keyboard ones. Settings, Interface has the language, full screen, 30 or 60 frames a second and the resolution, that of the window or from 720p
+to 4K, and FSR upscaling, which draws the scene smaller for more speed and keeps the interface sharp. Kingdom Battle has these under Options in its pause menu, and its language in the title's menu. The keyboard:
 
 | Keys | Button | Keys | Button |
 |---|---|---|---|

@@ -27,6 +27,7 @@ re-harness; this file holds only this repository's facts.
 - `/free-cores?1` lets the game's threads take any idle core during a run, `/free-cores?0` keeps them on the console's again (the default).
 - `/update` tells what the "Updates" card shows and `/update?next` does its next step; `tools/check_update.py` uses them on a package.
 - `/window?2560x1440` gives a run's window that size; a hidden one starts with 1280x720, so its pictures have 720 lines unless `SPARKS_PICTURE_LINES` is set.
+- `/language?5` changes Sparks of Hope's language during a run, `docs/language.md`.
 - `/lose-graphics` behaves as if the graphics card was lost: the game ends with a message.
 - `SPARKS_PICTURE_UPSCALING=1` to `4` has FSR enlarge the scene, from Quality to Ultra Performance; `/upscaling?1` changes it during a run, 0 is off.
 - `SPARKS_WORKERS=3` gives the engine the console's three threads for a picture (4 without it).

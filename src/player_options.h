@@ -92,7 +92,7 @@ public:
   Option<long> picture_lines{"picture.lines", kWindowLines};
   /// An `Upscaling`, from one of the next pictures on.
   Option<long> upscaling{"picture.upscaling", static_cast<long>(Upscaling::Off)};
-  /// The number of a `GameLanguage` or `kComputerLanguage`, from the game's next start on.
+  /// The number of a `GameLanguage` or `kComputerLanguage`.
   Option<long> language{"game.language", kComputerLanguage};
   /// A `ButtonStyle`.
   Option<long> button_style{"button.style", static_cast<long>(ButtonStyle::Automatic)};

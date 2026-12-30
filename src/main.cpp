@@ -12,6 +12,7 @@
 
 #include "switchport/host/window.h"
 #include "switchport/input/controllers.h"
+#include "switchport/services/languages.h"
 
 #include <lucent/log.h>
 #include <lucent/text.h>
@@ -140,6 +141,7 @@ int run(sparks::Config config) {
   const sparks::ControlChannel control(
       config.control_port, game, input, *part, options, updates ? &*updates : nullptr, window ? &*window : nullptr);
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
+  long language = options.language.get();
   const switchport::kernel::RunningProgram running = game.run();
   while (!game.process().wait(kInputPeriod)) {
     if ((window && !window->update()) || quit.wanted()) {
@@ -155,6 +157,11 @@ int run(sparks::Config config) {
     }
     if (options.update()) {
       apply(options, *part, window ? &*window : nullptr);
+      if (const long wanted = options.language.get(); wanted != language) {
+        language = wanted;
+        part->speak(switchport::services::closest_language(
+            {.offered = game.languages(), .wanted = sparks::wanted_languages(language)}));
+      }
     } else if (window) {
       options.full_screen.set(window->fullscreen());
     }

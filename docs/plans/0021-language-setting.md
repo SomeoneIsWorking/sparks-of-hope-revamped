@@ -32,3 +32,6 @@ Each game shows its menus in every language of its list, chosen in its settings,
 Seen on 2026-12-25: both games in German, Sparks of Hope also in French and English, and the choice changed in its menu. Left: the other languages.
 
 In 0.3.0, published on 2026-12-26.
+
+Changed on 2026-12-30: the setting takes effect at once (plan 0045), and it is gone from Kingdom Battle's page. That game has its own LANGUAGE in the title's menu
+and keeps it in the save, so the port's setting did nothing there once a save existed.

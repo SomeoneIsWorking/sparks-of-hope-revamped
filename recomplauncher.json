@@ -147,7 +147,7 @@
     },
     {
       "id": "language", "label": "Language", "group": "Game",
-      "help": "Automatic is the computer's language. A language the game lacks becomes the closest one it has.",
+      "help": "Automatic is the computer's language. A language the game lacks becomes the closest one it has. Once Kingdom Battle has a save, its language is chosen in its title menu.",
       "choices": [
         { "label": "Automatic", "set": { "game.language": "0" } },
         { "label": "English", "set": { "game.language": "1" } },

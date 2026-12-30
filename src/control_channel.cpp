@@ -210,6 +210,13 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     options_.upscaling.set(kind);
     return Response::text(200, "OK", "set\n");
   }
+  if (path == "/language") {
+    long number = kComputerLanguage;
+    const std::string_view query = request.query();
+    std::from_chars(query.data(), query.data() + query.size(), number);
+    options_.language.set(number);
+    return Response::text(200, "OK", "set\n");
+  }
   if (path == "/free-cores") {
     game_.process().scheduler().set_free_cores(request.query() != "0");
     return Response::text(200, "OK", "set\n");
@@ -253,7 +260,7 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
                         "Not Found",
                         "/state /start-file?0 /threads /timeline /graphics /frame /draws /texture?at=10d07aae00 "
                         "/memory?at=ffff8001029bad00&bytes=100 "
-                        "/skip-opening /hold?a /frame-limit?60 /upscaling?1 /free-cores?0 /update?next "
+                        "/skip-opening /hold?a /frame-limit?60 /upscaling?1 /language?5 /free-cores?0 /update?next "
                         "/window?2560x1440 /lose-graphics /quit\n");
 }
 

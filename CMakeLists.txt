@@ -59,6 +59,7 @@ add_executable(sparks-of-hope
   src/snowdrop/frame_limit.cpp
   src/snowdrop/graph_nodes.cpp
   src/snowdrop/picture_size.cpp
+  src/snowdrop/spoken_language.cpp
   src/snowdrop/title_art.cpp
   src/snowdrop/upscaling.cpp
   src/sparks_of_hope/battle_groups.cpp

@@ -35,8 +35,9 @@ struct Setting {
   std::function<std::string()> action;
 };
 
-/// All of them, in the order menus show them. `languages` are the console's names of those the game has. `options` and
-/// `updates` outlive the settings; without `updates` none speaks of new versions.
+/// All of them, in the order menus show them. `languages` are the console's names of those to choose
+/// from, none for a game that has a menu for them. `options` and `updates` outlive the settings; without `updates` none
+/// speaks of new versions.
 [[nodiscard]] std::vector<Setting>
 port_settings(PlayerOptions &options, std::span<const std::string> languages, Updates *updates);
 
