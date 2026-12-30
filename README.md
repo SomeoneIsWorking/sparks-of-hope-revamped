@@ -64,7 +64,7 @@ No game file, key or asset is included; you bring your own copy of the game, its
 Other copies work too if they hold the same game: a file is judged by what it opens to, not by its name or CRC32. The files
 stay where they are and are only read. Add-ons (DLC) that lie beside them are loaded as well; from another folder, choose one of them
 in the same window or drop it there, and that folder is remembered. Game files in the
-game's options asks again at the next start: for the same game's files, or for the other game's. With both games there, you
+game's options opens that window during the game: for the same game's files, or for the other game's. With both games there, you
 choose one of them at each start. To start one directly, for example from an entry of its own in Steam, add `--title sparks-of-hope`
 or `--title kingdom-battle` to the launch options (after `%command%`).
 

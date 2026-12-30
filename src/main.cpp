@@ -84,19 +84,21 @@ void apply(const sparks::PlayerOptions &options, sparks::TitlePart &part, switch
   }
 }
 
-int run(sparks::Config config) {
+enum class End : std::uint8_t { Closed, StartAgain };
+
+End run(sparks::Config config) {
   sparks::PlayerOptions options(config.options_file);
   if (config.big_picture) {
     options.full_screen.set_for_this_run(true);
   }
   const std::vector<sparks::OwnedGame> games = sparks::find_games(config, options);
   if (games.empty()) {
-    return 0;
+    return End::Closed;
   }
   sparks::GameChoice choice(config, options, games);
   const sparks::OwnedGame *chosen = choice.make();
   if (chosen == nullptr) {
-    return 0;
+    return End::Closed;
   }
   const sparks::Title &title = *chosen->title;
   config.use(*chosen);
@@ -131,15 +133,23 @@ int run(sparks::Config config) {
   };
   sparks::PictureLines lines(options.picture_lines.get(), window_size());
   sparks::QuitEntry quit;
+  sparks::FilesRequest files;
   const std::unique_ptr<sparks::TitlePart> part = title.make_part({.game = game,
                                                                    .options = options,
                                                                    .updates = updates ? &*updates : nullptr,
                                                                    .quit = quit,
+                                                                   .files = config.asks_for_files() ? &files : nullptr,
                                                                    .workers = config.game.cores,
                                                                    .picture_lines = lines.get()});
   apply(options, *part, nullptr);
-  const sparks::ControlChannel control(
-      config.control_port, game, input, *part, options, updates ? &*updates : nullptr, window ? &*window : nullptr);
+  const sparks::ControlChannel control(config.control_port,
+                                       game,
+                                       input,
+                                       files,
+                                       *part,
+                                       options,
+                                       updates ? &*updates : nullptr,
+                                       window ? &*window : nullptr);
   lucent::info("sparks", "{} {} in the port {}", title.name, game.version(), sparks::port_version());
   long language = options.language.get();
   const switchport::kernel::RunningProgram running = game.run();
@@ -151,6 +161,19 @@ int run(sparks::Config config) {
       options.resume.set(true);
       static_cast<void>(options.update());
       break;
+    }
+    if (files.take()) {
+      input.rest();
+      const std::optional<sparks::ChosenGame> added = sparks::add_game(config, [&] {
+        return (!window || window->open()) && !game.process().wait(std::chrono::milliseconds(0));
+      });
+      input.wake();
+      if (added && added->now) {
+        options.last_title.set(place_of(*added->game.title));
+        options.resume.set(true);
+        static_cast<void>(options.update());
+        return End::StartAgain;
+      }
     }
     if (game.graphics().presented() >= kWorkingPictures) {
       self_update::confirm_started();
@@ -182,7 +205,7 @@ int run(sparks::Config config) {
   if (game.process().faulted()) {
     throw std::runtime_error("The game stopped because of an error. The log has the details.");
   }
-  return 0;
+  return End::Closed;
 }
 
 } // namespace
@@ -198,7 +221,7 @@ int main(int count, char **arguments) {
       return 0;
     }
     try {
-      return self_update::finish(run(std::move(config)));
+      return run(std::move(config)) == End::StartAgain ? self_update::start_again(0) : self_update::finish(0);
     } catch (const LostCard &lost) {
       throw std::runtime_error(lost.explain());
     }

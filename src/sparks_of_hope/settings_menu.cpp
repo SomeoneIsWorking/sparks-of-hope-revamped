@@ -386,7 +386,12 @@ const Setting *SettingsMenu::entry_at(std::uint32_t place) const {
 
 std::string SettingsMenu::prompt() const {
   const Setting *button = button_;
-  return button == nullptr ? std::string() : button->action();
+  std::string words = button == nullptr ? std::string() : button->action();
+  // As the game writes its own.
+  std::ranges::transform(words, words.begin(), [](char letter) {
+    return letter >= 'a' && letter <= 'z' ? static_cast<char>(letter - 'a' + 'A') : letter;
+  });
+  return words;
 }
 
 void SettingsMenu::show_value(const ScriptChoices::Choice &choice) {

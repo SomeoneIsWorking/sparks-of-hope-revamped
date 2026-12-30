@@ -26,13 +26,22 @@ public:
   /// Holds these too, inside the game alone, until the next call. From any thread.
   void hold(const Held &held);
 
+  /// The game sees nothing pressed until `wake`, and after that until everything was let go once. From any thread.
+  void rest();
+  void wake();
+
   switchport::input::ControllerStates sample() override;
   void rumble(std::size_t player, bool right_side, const switchport::input::Rumble &value) override;
 
 private:
+  /// Whether the game may see what is pressed, `held`.
+  [[nodiscard]] bool is_there(std::uint64_t held);
+
   switchport::input::ControllerSource *players_;
   std::mutex mutex_;
   Held also_held_;
+  enum class Attention : std::uint8_t { There, Away, Returning };
+  Attention attention_ = Attention::There;
   std::uint64_t held_before_ = ~std::uint64_t{0};
   std::atomic<bool> confirmed_ = false;
 };

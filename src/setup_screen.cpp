@@ -1,19 +1,19 @@
 #include "setup_screen.h"
 
 #include "accepted_files.h"
+#include "config.h"
 #include "file_judge.h"
+#include "setup_art.h"
 #include "title.h"
 
-#include <SDL3/SDL.h>
 #include <lucent/log.h>
+#include <lucent/text.h>
 #include <setup_ui/setup_ui.h>
 
 #include <algorithm>
 #include <array>
 #include <format>
 #include <fstream>
-#include <memory>
-#include <mutex>
 #include <span>
 #include <stdexcept>
 #include <string>
@@ -51,58 +51,6 @@ constexpr std::array kAsked{
           .file = &GameFiles::keys},
 };
 
-/// The system's file dialog. Its answer may come from another thread and after the screen is gone.
-class FilePicker {
-public:
-  void open() {
-    {
-      const std::lock_guard lock(answer_->mutex);
-      if (answer_->open) {
-        return;
-      }
-      answer_->open = true;
-    }
-    static constexpr std::array kFilters{SDL_DialogFileFilter{.name = "Game files and keys", .pattern = "xci;nsp;keys"},
-                                         SDL_DialogFileFilter{.name = "All files", .pattern = "*"}};
-    // The callback gives its share of the answer back.
-    auto *share = new std::shared_ptr<Answer>(answer_); // NOLINT(cppcoreguidelines-owning-memory)
-    SDL_ShowOpenFileDialog(&FilePicker::chosen, share, nullptr, kFilters.data(), int{kFilters.size()}, nullptr, true);
-  }
-
-  /// What was chosen since the last call; throws `std::runtime_error` when there is no dialog to show.
-  [[nodiscard]] std::vector<fs::path> take() {
-    const std::lock_guard lock(answer_->mutex);
-    if (!answer_->error.empty()) {
-      throw std::runtime_error("the system has no file dialog: " + std::exchange(answer_->error, {}));
-    }
-    return std::exchange(answer_->files, {});
-  }
-
-private:
-  struct Answer {
-    std::mutex mutex;
-    bool open = false;
-    std::vector<fs::path> files;
-    std::string error;
-  };
-
-  static void SDLCALL chosen(void *data, const char *const *files, int /*filter*/) {
-    const std::unique_ptr<std::shared_ptr<Answer>> share(static_cast<std::shared_ptr<Answer> *>(data));
-    Answer &answer = **share;
-    const std::lock_guard lock(answer.mutex);
-    answer.open = false;
-    if (files == nullptr) {
-      answer.error = SDL_GetError();
-      return;
-    }
-    for (; *files != nullptr; ++files) {
-      answer.files.emplace_back(*files);
-    }
-  }
-
-  std::shared_ptr<Answer> answer_ = std::make_shared<Answer>();
-};
-
 /// What the player chose beside the three files that are asked for, and what earlier runs know.
 struct Chosen {
   std::span<const KeptGame> kept;
@@ -123,24 +71,31 @@ struct Chosen {
   }
 };
 
-setup_ui::Config screen(Chosen &chosen, const std::vector<fs::path> &missing, const Title *wanted) {
+setup_ui::Config screen(Chosen &chosen, const FilesQuestion &question) {
   setup_ui::Config config;
-  config.title = "Sparks of Hope: Revamped";
+  config.title = "Add a game";
   config.message = std::format("Choose a copy of {}, its last update and the Switch's keys.",
-                               wanted == nullptr ? "Sparks of Hope or Kingdom Battle" : wanted->name);
-  if (!missing.empty()) {
+                               question.wanted == nullptr ? "Sparks of Hope or Kingdom Battle" : question.wanted->name);
+  if (!question.missing.empty()) {
     config.message =
         std::format("A file chosen before is not there now: {}. Connect its drive and start again, or choose anew.",
-                    missing.front().string());
+                    lucent::text::utf8(question.missing.front()));
   }
-  config.hint = "All three can be chosen at once or dropped here.\n"
-                "Add-ons beside the game are found by themselves; from another folder, choose or drop one of them here.\n"
-                "The other game can be added later in the game's options, under GAME FILES.";
+  config.hint =
+      "All three can be chosen at once or dropped here.\n"
+      "Add-ons beside the game are found by themselves; from another folder, choose or drop one of them here.\n"
+      "The other game can be added later in the game's options, under GAME FILES.";
   for (const AcceptedFile &file : kAcceptedFiles) {
     config.hint += std::format("\n{}: CRC32 {}", file.name, file.crc32);
   }
   config.footer = "The files stay where they are and are only read. Nothing is uploaded.";
-  config.accepted_message = "The game opens. Starting.";
+  config.refused_title = "These files do not work";
+  config.accepted_title = "The files work";
+  config.accepted_message = "Starting the game.";
+  if (question.game_runs) {
+    config.accepted_message = "Start that game now? What is not saved in the running one is lost.";
+    config.cancel_label = "Back to the game";
+  }
   config.placement = setup_ui::Placement::Adopt;
   for (const Asked &asked : kAsked) {
     config.files.push_back(
@@ -180,9 +135,18 @@ void choose(setup_ui::Session &session, const std::vector<fs::path> &files, Chos
   }
 }
 
-setup_ui::ViewOptions view_options(const setup_ui::Session &session, const std::optional<SetupTrial> &trial) {
+setup_ui::ViewOptions view_options(const std::optional<SetupTrial> &trial) {
   setup_ui::ViewOptions options;
-  options.window_title = session.config().title;
+  options.window_title = kProduct;
+  options.design.files = {
+      {.name = "picture.png", .bytes = std::string(setup_art::kPicture.begin(), setup_art::kPicture.end())},
+      {.name = "emblem.png", .bytes = std::string(setup_art::kEmblem.begin(), setup_art::kEmblem.end())}};
+  options.design.picture = "picture.png";
+  options.design.emblem = "emblem.png";
+  options.design.accent = "#ffb83d";
+  options.log = [](const std::string &line) {
+    lucent::info("setup", "{}", line);
+  };
   if (trial) {
     options.width = trial->width;
     options.height = trial->height;
@@ -206,48 +170,50 @@ void keep_picture(setup_ui::View &view, const fs::path &file) {
 
 } // namespace
 
-std::optional<GameFiles> ask_for_game_files(const std::vector<KeptGame> &kept,
-                                            const std::vector<fs::path> &missing,
-                                            const Title *wanted,
-                                            const std::optional<SetupTrial> &trial) {
+std::optional<ChosenFiles> ask_for_game_files(const FilesQuestion &question, const std::optional<SetupTrial> &trial) {
   GameFiles files;
-  Chosen beside{.kept = kept, .keys = {}, .add_ons = {}};
+  Chosen beside{.kept = question.kept, .keys = {}, .add_ons = {}};
   setup_ui::Session session(
-      screen(beside, missing, wanted), {}, [&files, &beside](const std::vector<setup_ui::StagedFile> &chosen) {
+      screen(beside, question), {}, [&files, &beside](const std::vector<setup_ui::StagedFile> &chosen) {
         files = gather(chosen);
         files.add_ons = beside.add_ons;
         return judge(files);
       });
-  if (std::error_code none; !kept.empty() && fs::is_regular_file(kept.back().files.keys, none)) {
-    choose(session, {kept.back().files.keys}, beside);
+  if (std::error_code none; !question.kept.empty() && fs::is_regular_file(question.kept.back().files.keys, none)) {
+    choose(session, {question.kept.back().files.keys}, beside);
   }
-  setup_ui::View view(session, view_options(session, trial));
+  setup_ui::View view(session, view_options(trial));
   if (!view.open()) {
     throw std::runtime_error("the screen that asks for the game cannot open: " + view.last_error());
   }
+  const auto accepted = [&session] {
+    return session.status() == setup_ui::Status::Accepted;
+  };
   if (trial) {
     choose(session, trial->chosen, beside);
     session.validate_if_ready();
     view.frame();
     keep_picture(view, trial->picture);
-    return session.status() == setup_ui::Status::Accepted ? std::optional(files) : std::nullopt;
+    return accepted() ? std::optional(ChosenFiles{.files = files}) : std::nullopt;
   }
-  FilePicker picker;
-  while (view.running()) {
+  while (view.running() && (!question.game_runs || question.game_runs())) {
     for (const setup_ui::Request &request : view.poll()) {
       if (request.kind == setup_ui::RequestKind::Browse) {
-        picker.open();
+        view.choose({.kind = setup_ui::DialogRequest::Kind::Files,
+                     .filters = {{"Game files and keys", "xci;nsp;keys"}, {"All files", "*"}}},
+                    "The game, its update and the keys");
       } else if (request.kind == setup_ui::RequestKind::Cancel) {
-        return std::nullopt;
+        return accepted() ? std::optional(ChosenFiles{.files = files, .now = false}) : std::nullopt;
+      } else if (accepted()) {
+        return ChosenFiles{.files = files};
       }
     }
-    if (const std::vector<fs::path> chosen = picker.take(); !chosen.empty()) {
-      choose(session, chosen, beside);
+    if (const auto chosen = view.take_choice(); chosen && !chosen->empty()) {
+      choose(session, *chosen, beside);
     }
-    session.validate_if_ready();
     view.frame();
-    if (session.status() == setup_ui::Status::Accepted) {
-      return files;
+    if (accepted() && !question.game_runs) {
+      return ChosenFiles{.files = files};
     }
   }
   return std::nullopt;

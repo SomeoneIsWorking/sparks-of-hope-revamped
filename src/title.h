@@ -1,6 +1,7 @@
 #pragma once
 
 #include "button_look.h"
+#include "files_request.h"
 #include "known_build.h"
 #include "player_options.h"
 #include "quit_entry.h"
@@ -59,6 +60,8 @@ struct TitleSetup {
   /// Null when the port does not look for its own updates.
   Updates *updates;
   QuitEntry &quit;
+  /// Null when the files are not the player's to choose here, as when a launcher names them.
+  FilesRequest *files;
   std::uint32_t workers;
   /// Of the first pictures.
   long picture_lines;

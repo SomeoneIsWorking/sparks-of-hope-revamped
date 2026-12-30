@@ -36,12 +36,12 @@ const OwnedGame *GameChoice::make() {
   const bool resumes = options_.resume.get();
   options_.resume.set(false);
   const OwnedGame *game = nullptr;
-  if (!config_.title.empty()) {
+  if (resumes) {
+    game = &games_[played_last()];
+  } else if (!config_.title.empty()) {
     game = &named();
   } else if (games_.size() == 1) {
     game = games_.data();
-  } else if (resumes) {
-    game = &games_[played_last()];
   } else {
     game = pick();
   }

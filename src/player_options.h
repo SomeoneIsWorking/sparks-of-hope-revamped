@@ -96,15 +96,13 @@ public:
   Option<long> language{"game.language", kComputerLanguage};
   /// A `ButtonStyle`.
   Option<long> button_style{"button.style", static_cast<long>(ButtonStyle::Automatic)};
-  /// The next start asks for the game's files again.
-  Option<bool> choose_files{"files.choose", false};
   /// The port asks for a newer version of itself once a day.
   Option<bool> look_for_updates{"updates.look", true};
   /// The bottom button of the four confirms, not the right one.
   Option<bool> bottom_confirms{"button.bottom_confirms", false};
   /// The place among `titles()` of the game played last, which the choice of games starts at.
   Option<long> last_title{"title.last", 0};
-  /// The next start plays that game without asking: it is the restart into a new version.
+  /// The next start plays that game without asking: it is a restart of the port.
   Option<bool> resume{"title.resume", false};
 
   /// Keeps what changed since the last call; true if anything did. For the main thread.
@@ -118,7 +116,6 @@ private:
     action(upscaling);
     action(language);
     action(button_style);
-    action(choose_files);
     action(look_for_updates);
     action(bottom_confirms);
     action(last_title);

@@ -44,7 +44,9 @@
 | `src/game_library.*` | Which games the player has |
 | `src/game_choice.*`, `src/chooser/` | Which one this run plays, and the window where the player chooses, `docs/game-chooser.md` |
 | `src/file_judge.*` | What a chosen file is, and what is wrong with it |
-| `src/setup_screen.*` | The window that asks for the files |
+| `src/setup_screen.*` | The window that asks for the files, before a game or beside a running one |
+| `src/files_request.h` | GAME FILES pressed in a running game, handed to the main loop |
+| `tools/draw_setup_art.py` | The picture and emblem of that window |
 | `src/player_options.*` | What the player chose for the port, kept in a file, `docs/settings-menu.md` |
 | `src/game_language.*` | The languages a player can choose, their numbers in the options file and their names on the console |
 | `src/snowdrop/spoken_language.*` | Changing the language while the game runs, `docs/language.md` |

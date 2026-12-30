@@ -16,7 +16,7 @@ colour (the shared Slant Stage format). A player with one game never sees it.
 - **Which game.** `--title <name>` names one, then `SPARKS_TITLE`; the words are `sparks-of-hope` and `kingdom-battle`. Without that game's files the
   window asks for them, and an unknown name ends the port with exit code 2. openSU and Steam entries start one game this way. `--game`, `--update` and
   `--keys` name one by its files, as RecompLauncher does. Otherwise the choice opens when there are two, on the game played last.
-- **A restart into a new version** leaves `title.resume` in the options, so the next start plays the same game without asking, once. The
+- **A restart into a new version or into files just added** leaves `title.resume` in the options, so the next start plays the same game without asking, once. It comes before `--title` and `--choose-files`. The
   updater gives the new version the environment the old one was first given, so nothing can be handed over there.
 - **Pictures** are the games' own, read at each start and kept nowhere. Sparks of Hope has the key art of its menu of stories, Kingdom
   Battle a picture from its museum; both have their wordmark. A game whose pictures cannot be read has a plain tile, and the log says why.

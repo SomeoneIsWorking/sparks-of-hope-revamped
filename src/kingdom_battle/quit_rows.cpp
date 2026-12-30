@@ -73,6 +73,7 @@ void QuitRows::change_pause_menu(Changes &changes, std::uint64_t base) {
       show_first_page(pins);
     };
   }
+  add(783, places::node_subtract_int_methods).after = &find_options_row;
   for (const std::size_t node : {347, 482, 497, 498, 509, 534, 588, 589, 600, 601}) {
     add(node, places::node_multi_select_execute_methods).before = [this](NodePins &pins) {
       pause_.quit_chosen = pins.number(1) == pause_.own + 1;
@@ -103,6 +104,7 @@ void QuitRows::change_add_on_pause_menu(Changes &changes, std::uint64_t base) {
       show_first_page(pins);
     };
   }
+  add(863, places::node_subtract_int_methods).after = &find_options_row;
   // The place of the chosen row in the list of names, from 0.
   for (const std::size_t node : {282, 283, 290}) {
     add(node, places::node_subtract_int_methods).after = [this](NodePins &pins) {
@@ -199,6 +201,11 @@ void QuitRows::show_first_page(const NodePins &count) {
 
 void QuitRows::add_a_row(NodePins &pins) {
   pins.set_number(0, pins.number(0) + 1);
+}
+
+void QuitRows::find_options_row(NodePins &pins) {
+  // The game takes it to be the last but one.
+  pins.set_number(0, pins.number(0) - 1);
 }
 
 std::optional<std::string> QuitRows::question() const {

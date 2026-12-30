@@ -1,5 +1,6 @@
 #include "control_channel.h"
 
+#include <SDL3/SDL.h>
 #include <lucent/log.h>
 
 #include <algorithm>
@@ -143,11 +144,12 @@ std::optional<PlayerInput::Held> parse_held(std::string_view query) {
 ControlChannel::ControlChannel(std::uint16_t port,
                                switchport::Game &game,
                                PlayerInput &input,
+                               FilesRequest &files,
                                TitlePart &title,
                                PlayerOptions &options,
                                Updates *updates,
                                switchport::host::Window *window)
-    : game_(game), input_(input), title_(title), options_(options), updates_(updates), window_(window),
+    : game_(game), input_(input), files_(files), title_(title), options_(options), updates_(updates), window_(window),
       server_({.port = port}, [this](const lucent::http::Request &request) {
         return answer(request);
       }) {
@@ -199,6 +201,23 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     }
     input_.hold(*held);
     return Response::text(200, "OK", "held\n");
+  }
+  if (path == "/files") {
+    if (request.query().empty()) {
+      files_.ask();
+    } else {
+      drop(request.query());
+    }
+    return Response::text(200, "OK", "asked for\n");
+  }
+  if (path == "/key") {
+    SDL_Event event{};
+    event.key.key = SDL_GetKeyFromName(std::string(request.query()).c_str());
+    for (const SDL_EventType type : {SDL_EVENT_KEY_DOWN, SDL_EVENT_KEY_UP}) {
+      event.type = type;
+      SDL_PushEvent(&event);
+    }
+    return Response::text(200, "OK", "pressed\n");
   }
   if (path == "/upscaling") {
     int kind = -1;
@@ -260,8 +279,19 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
                         "Not Found",
                         "/state /start-file?0 /threads /timeline /graphics /frame /draws /texture?at=10d07aae00 "
                         "/memory?at=ffff8001029bad00&bytes=100 "
-                        "/skip-opening /hold?a /frame-limit?60 /upscaling?1 /language?5 /free-cores?0 /update?next "
+                        "/skip-opening /hold?a /files /files?<file> /key?Return /frame-limit?60 /upscaling?1 "
+                        "/language?5 /free-cores?0 /update?next "
                         "/window?2560x1440 /lose-graphics /quit\n");
+}
+
+void ControlChannel::drop(std::string_view file) {
+  const std::string &name = dropped_.emplace_back(file);
+  SDL_Event event{};
+  for (const SDL_EventType type : {SDL_EVENT_DROP_BEGIN, SDL_EVENT_DROP_FILE, SDL_EVENT_DROP_COMPLETE}) {
+    event.type = type;
+    event.drop.data = type == SDL_EVENT_DROP_FILE ? name.c_str() : nullptr;
+    SDL_PushEvent(&event);
+  }
 }
 
 lucent::http::Response ControlChannel::resize_window(std::string_view query) const {

@@ -41,6 +41,10 @@ struct Config {
   std::string title;
   /// The player asked on the command line to choose the files again.
   bool choose_files = false;
+  /// The player chooses the files in the port itself: neither the command line nor the environment names them.
+  [[nodiscard]] bool asks_for_files() const {
+    return !named_files.present() && game_folders.empty();
+  }
   /// Only the command line's explanation was asked for.
   bool help = false;
   /// RecompLauncher started the game from its full screen mode.

@@ -69,37 +69,59 @@ Setting language_setting(Option<long> &option, std::span<const std::string> lang
   return setting<long>(Setting::Section::Interface, "LANGUAGE", option, choices);
 }
 
-/// The button that shows where an update is; a press takes the next step.
-Setting update_setting(Updates &updates) {
+/// A button: what stands on it, and what a press does.
+Setting
+button(std::string title, Setting::Choice state, std::function<void()> act, std::function<std::string()> action) {
   return {.section = Setting::Section::Interface,
-          .title = "UPDATES",
-          .choices = {{.name =
-                           [&updates] {
-                             return updates.name();
-                           },
-                       .description =
-                           [&updates] {
-                             return updates.description();
-                           }}},
+          .title = std::move(title),
+          .choices = {std::move(state)},
           .chosen =
               [] {
                 return std::size_t{0};
               },
           .choose = {},
           .reset = {},
-          .act =
-              [&updates] {
-                updates.advance();
-              },
-          .action =
-              [&updates] {
-                return updates.next_step();
-              }};
+          .act = std::move(act),
+          .action = std::move(action)};
+}
+
+/// Opens the window that asks for game files.
+Setting files_setting(FilesRequest &files) {
+  return button(
+      "GAME FILES",
+      said("Choose", "Files of the other game, or of this one again."),
+      [&files] {
+        files.ask();
+      },
+      [] {
+        return std::string("Choose");
+      });
+}
+
+/// Shows where an update is; a press takes the next step.
+Setting update_setting(Updates &updates) {
+  return button(
+      "UPDATES",
+      {.name =
+           [&updates] {
+             return updates.name();
+           },
+       .description =
+           [&updates] {
+             return updates.description();
+           }},
+      [&updates] {
+        updates.advance();
+      },
+      [&updates] {
+        return updates.next_step();
+      });
 }
 
 } // namespace
 
-std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::string> languages, Updates *updates) {
+std::vector<Setting>
+port_settings(PlayerOptions &options, std::span<const std::string> languages, Updates *updates, FilesRequest *files) {
   std::vector<Setting> settings = {
       setting<bool>(
           Setting::Section::Interface,
@@ -127,12 +149,6 @@ std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::
                      {2, said("FSR Balanced", "Scenes are drawn at 59% and enlarged.")},
                      {3, said("FSR Performance", "Scenes are drawn at 50% and enlarged.")},
                      {4, said("FSR Ultra Performance", "Scenes are drawn at 33% and enlarged.")}}),
-      setting<bool>(
-          Setting::Section::Interface,
-          "GAME FILES",
-          options.choose_files,
-          {{false, said("Keep", "The port goes on with the files it has.")},
-           {true, said("Choose", "The next start asks for files: this game's again, or the other game's to add it.")}}),
       setting<long>(Setting::Section::Controls,
                     "BUTTON PICTURES",
                     options.button_style,
@@ -147,8 +163,10 @@ std::vector<Setting> port_settings(PlayerOptions &options, std::span<const std::
                      {true, said("Bottom", "Bottom confirms, right goes back.")}}),
   };
   if (!languages.empty()) {
-    const auto files = std::ranges::find(settings, "GAME FILES", &Setting::title);
-    settings.insert(files, language_setting(options.language, languages));
+    settings.push_back(language_setting(options.language, languages));
+  }
+  if (files != nullptr) {
+    settings.push_back(files_setting(*files));
   }
   if (updates != nullptr) {
     settings.push_back(update_setting(*updates));

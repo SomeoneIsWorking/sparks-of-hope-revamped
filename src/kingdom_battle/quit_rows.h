@@ -44,6 +44,7 @@ private:
   /// The pause menu's first page is there, with so many rows.
   void show_first_page(const snowdrop::NodePins &count);
   static void add_a_row(snowdrop::NodePins &pins);
+  static void find_options_row(snowdrop::NodePins &pins);
   /// The port's question in the pause menu, nothing for the game's own.
   [[nodiscard]] std::optional<std::string> question() const;
   /// The answer to the pause menu's question, which the game takes for its own row unless this keeps it.

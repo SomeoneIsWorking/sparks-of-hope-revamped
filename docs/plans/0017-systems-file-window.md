@@ -1,16 +1,16 @@
 ---
 id: 0017
 title: The files are chosen in the system's own window, also with a controller
-status: planned
+status: in-progress
 created: 2026-12-25
 ---
 
 Wanted by the user for all ports, passed on by the coordinator on 2026-12-25; it goes into the next release that comes anyway.
 
-`src/setup_screen.cpp` has a `FilePicker` of its own over SDL's file dialog. The shared `external/setup-ui` covers the whole question in
+The shared `external/setup-ui` covers the whole question in
 `View::choose` (5469b42): the system's window, or where the system has none a list on the setup screen that a controller works.
-`Session::refuse` shows a reason of the port's own. It has not run inside a port yet.
+`Session::refuse` shows a reason of the port's own.
 
-1. Move the pin and remove `FilePicker`.
-2. Runs by tools set `SDL_FILE_DIALOG_DRIVER=none`.
-3. Look at it once with the desktop's real window on Fedora, with a controller too, and under Wine.
+- 2026-12-30: the port uses it, and its own `FilePicker` is gone. The window has the shared module's new look with a picture, emblem and colour of the port's own. Seen on a
+  hidden desktop with dropped files and keys. Runs by tools set `SDL_FILE_DIALOG_DRIVER=none`.
+- Left: a look with the desktop's real file window, with a controller, and under Wine.

@@ -78,7 +78,7 @@ public:
 
 private:
   std::vector<Setting> all_settings(const TitleSetup &setup) {
-    std::vector<Setting> all = port_settings(setup.options, setup.game.languages(), setup.updates);
+    std::vector<Setting> all = port_settings(setup.options, setup.game.languages(), setup.updates, setup.files);
     all.push_back(quit_.card());
     return all;
   }

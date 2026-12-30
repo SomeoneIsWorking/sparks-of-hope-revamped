@@ -19,6 +19,16 @@ void PlayerInput::hold(const Held &held) {
   also_held_ = held;
 }
 
+void PlayerInput::rest() {
+  const std::scoped_lock lock(mutex_);
+  attention_ = Attention::Away;
+}
+
+void PlayerInput::wake() {
+  const std::scoped_lock lock(mutex_);
+  attention_ = Attention::Returning;
+}
+
 switchport::input::ControllerStates PlayerInput::sample() {
   switchport::input::ControllerStates states{};
   if (players_ != nullptr) {
@@ -36,11 +46,26 @@ switchport::input::ControllerStates PlayerInput::sample() {
   for (const switchport::input::ControllerState &state : states) {
     held |= state.buttons;
   }
+  if (!is_there(held)) {
+    for (switchport::input::ControllerState &state : states) {
+      state.buttons = 0;
+      state.left = {};
+      state.right = {};
+    }
+  }
   if ((held & ~held_before_ & kConfirming) != 0) {
     confirmed_ = true;
   }
   held_before_ = held;
   return states;
+}
+
+bool PlayerInput::is_there(std::uint64_t held) {
+  const std::scoped_lock lock(mutex_);
+  if (attention_ == Attention::Returning && held == 0) {
+    attention_ = Attention::There;
+  }
+  return attention_ == Attention::There;
 }
 
 bool PlayerInput::take_confirm() {

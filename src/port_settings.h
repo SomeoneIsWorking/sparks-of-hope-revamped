@@ -1,5 +1,6 @@
 #pragma once
 
+#include "files_request.h"
 #include "player_options.h"
 #include "updates.h"
 
@@ -36,9 +37,9 @@ struct Setting {
 };
 
 /// All of them, in the order menus show them. `languages` are the console's names of those to choose
-/// from, none for a game that has a menu for them. `options` and `updates` outlive the settings; without `updates` none
-/// speaks of new versions.
+/// from, none for a game that has a menu for them. All else outlives the settings; without `updates` none speaks of new
+/// versions, without `files` none of game files.
 [[nodiscard]] std::vector<Setting>
-port_settings(PlayerOptions &options, std::span<const std::string> languages, Updates *updates);
+port_settings(PlayerOptions &options, std::span<const std::string> languages, Updates *updates, FilesRequest *files);
 
 } // namespace sparks

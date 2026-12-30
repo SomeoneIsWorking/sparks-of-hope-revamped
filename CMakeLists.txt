@@ -130,11 +130,16 @@ add_custom_command(OUTPUT "${button_glyphs}.h" "${button_glyphs}.cpp"
   COMMAND "${UV}" run --frozen --project "${CMAKE_CURRENT_SOURCE_DIR}" python "${CMAKE_CURRENT_SOURCE_DIR}/tools/draw_buttons.py" "${button_glyphs}"
   DEPENDS tools/draw_buttons.py ${button_art} uv.lock
   COMMENT "Drawing the pictures of buttons" VERBATIM)
+set(setup_art "${CMAKE_CURRENT_BINARY_DIR}/made/setup_art")
+add_custom_command(OUTPUT "${setup_art}.h" "${setup_art}.cpp"
+  COMMAND "${UV}" run --frozen --project "${CMAKE_CURRENT_SOURCE_DIR}" python "${CMAKE_CURRENT_SOURCE_DIR}/tools/draw_setup_art.py" "${setup_art}"
+  DEPENDS tools/draw_setup_art.py packaging/setup-picture.svg packaging/setup-emblem.svg uv.lock
+  COMMENT "Drawing the pictures of the setup window" VERBATIM)
 set(accepted_files "${CMAKE_CURRENT_BINARY_DIR}/made/accepted_files.h")
 add_custom_command(OUTPUT "${accepted_files}"
   COMMAND "${UV}" run --frozen --project "${CMAKE_CURRENT_SOURCE_DIR}" python "${CMAKE_CURRENT_SOURCE_DIR}/tools/list_accepted_files.py" "${accepted_files}"
   DEPENDS tools/list_accepted_files.py recomplauncher.json README.md VERBATIM)
-target_sources(sparks-of-hope PRIVATE "${accepted_files}" "${button_glyphs}.cpp" "${button_glyphs}.h")
+target_sources(sparks-of-hope PRIVATE "${accepted_files}" "${button_glyphs}.cpp" "${button_glyphs}.h" "${setup_art}.cpp" "${setup_art}.h")
 target_include_directories(sparks-of-hope PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/made")
 
 # What earlier runs of the game needed, beside the program.
