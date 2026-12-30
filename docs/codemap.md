@@ -22,6 +22,7 @@
 | `src/sparks_of_hope/script_choices.*` | Joining in where the game's scripts choose by an enum, `docs/script-choices.md` |
 | `src/sparks_of_hope/menu_lists.*` | Texts and room in the game's readable menu lists |
 | `src/kingdom_battle/quit_rows.*` | That entry in Kingdom Battle's pause menu and title |
+| `src/kingdom_battle/add_on_notices.*` | Leaves out the title's cards about unlocked add-ons, issue 0051 |
 | `src/kingdom_battle/options_page.*` | The port's settings in the game's own menu, `docs/options-page.md` |
 | `src/kingdom_battle/button_pictures.*` | Which textures of this game are buttons |
 | `src/sparks_of_hope/` | What belongs to Sparks of Hope alone, tied to the addresses and data of its one known version: |

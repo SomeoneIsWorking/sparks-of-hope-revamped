@@ -1,5 +1,6 @@
 #include "kingdom_battle/kingdom_battle.h"
 
+#include "kingdom_battle/add_on_notices.h"
 #include "kingdom_battle/button_pictures.h"
 #include "kingdom_battle/opening.h"
 #include "kingdom_battle/options_page.h"
@@ -26,13 +27,14 @@ namespace {
 class KingdomBattle final : public TitlePart {
 public:
   explicit KingdomBattle(const TitleSetup &setup)
-      : base_(known_program(setup.game, kBuild).base), page_(port_settings(setup.options, {}, setup.updates, setup.files)),
-        quit_(setup.quit), graphs_(setup.game,
-                                   {.nodes_made = base_ + symbols::kingdom_battle::graph_nodes_made,
-                                    .node_shared = base_ + symbols::kingdom_battle::graph_node_shared,
-                                    .node_kept = base_ + symbols::kingdom_battle::graph_node_kept,
-                                    .string_assign = base_ + symbols::kingdom_battle::string_assign},
-                                   changes()),
+      : base_(known_program(setup.game, kBuild).base),
+        page_(port_settings(setup.options, {}, setup.updates, setup.files)), quit_(setup.quit),
+        graphs_(setup.game,
+                {.nodes_made = base_ + symbols::kingdom_battle::graph_nodes_made,
+                 .node_shared = base_ + symbols::kingdom_battle::graph_node_shared,
+                 .node_kept = base_ + symbols::kingdom_battle::graph_node_kept,
+                 .string_assign = base_ + symbols::kingdom_battle::string_assign},
+                changes()),
         limit_(base_ + symbols::kingdom_battle::g_fps_option_most), buttons_(setup.game, button_pictures()),
         size_(setup.game.process(), prepare_picture_size(setup.game, setup.picture_lines), setup.picture_lines),
         graphics_(setup.game.graphics()) {
@@ -62,6 +64,7 @@ private:
     std::vector<snowdrop::NodeChange> all = page_.changes(base_);
     std::ranges::move(opening_.changes(base_), std::back_inserter(all));
     std::ranges::move(quit_.changes(base_), std::back_inserter(all));
+    std::ranges::move(skip_add_on_notices(base_), std::back_inserter(all));
     return all;
   }
 
