@@ -16,3 +16,4 @@ The user has seen these cards in Sparks of Hope too (2026-12-30) and thinks they
 
 **Fix:** `src/sparks_of_hope/add_on_cards.cpp` has the menus told that there are none. Seen with a profile that has seen no card: before, the first press leads to "New weapon skins
 unlocked!", now straight to the choice of the game and its three add-ons.
+In 0.6.4.
