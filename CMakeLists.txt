@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(sparks_of_hope VERSION 0.6.0 LANGUAGES C CXX)
+project(sparks_of_hope VERSION 0.6.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -37,6 +37,7 @@ add_executable(sparks-of-hope
   src/known_build.cpp
   src/player_options.cpp
   src/picture_lines.cpp
+  src/play_sample.cpp
   src/port_settings.cpp
   src/player_input.cpp
   src/setup_screen.cpp
