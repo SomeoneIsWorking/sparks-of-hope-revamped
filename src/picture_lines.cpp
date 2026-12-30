@@ -18,7 +18,7 @@ long lines_that_fit(switchport::host::PixelSize window) {
   if (window.width == 0 || window.height == 0) {
     return kConsoleLines;
   }
-  const long lines = std::min<long>(window.height, (long{window.width} * 9 + 8) / 16);
+  const long lines = std::min<long>(window.height, (window.width * 9 + 8) / 16);
   return std::clamp(lines / 2 * 2, kLeastLines, kMostLines); // halves of a picture have whole lines
 }
 
