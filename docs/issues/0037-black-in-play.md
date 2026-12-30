@@ -36,3 +36,5 @@ In 0.5.0 (2026-12-29).
 What fails on that card can only be measured on it. After 15 seconds and again after 2 minutes of play the log now gets a few values of everything each pass of one frame made
 (`PlaySample`, `/sample`), about 18 KB. `tools/read_sample.py` shows it, and beside a log of the same
 scene from here only what is zero in one of them or not a number. Two runs here differ in one buffer.
+
+In 0.6.1 (2026-12-30). The player was told, and asked once for the log of a run that is still black, 30 seconds into play.
