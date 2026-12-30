@@ -16,5 +16,6 @@ On HEAD with an RX 6700 XT, a saved file at that place of the rainy beach (`scra
 pipelines, and 75 s of walking and looking round with pipelines, without a flash.
 
 **Likely cause**, found there and not proven on an NVIDIA card: the game's shaders make NaN all the time and count on the chip to drop it, which was left to the driver (switchport issue
-0033, fixed on 2026-12-30). One such number in a scene spreads over the picture with the glow. To be answered at RecompLauncher when a release has it, as a likely fix that the
-player can confirm.
+0033, fixed on 2026-12-30). One such number in a scene spreads over the picture with the glow.
+
+Released in 0.6.0 and answered there on 2026-12-30, with the question whether it is gone.

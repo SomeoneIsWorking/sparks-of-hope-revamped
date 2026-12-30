@@ -13,4 +13,5 @@ The shared `external/setup-ui` covers the whole question in
 
 - 2026-12-30: the port uses it, and its own `FilePicker` is gone. The window has the shared module's new look with a picture, emblem and colour of the port's own. Seen on a
   hidden desktop with dropped files and keys. Runs by tools set `SDL_FILE_DIALOG_DRIVER=none`.
-- Left: a look with the desktop's real file window, with a controller, and under Wine.
+- The packages of 0.6.0, on Linux and under Wine: the window at the first start and during the game, and the restart into the game just added.
+- Left: a look with the desktop's real file window, and with a controller.
