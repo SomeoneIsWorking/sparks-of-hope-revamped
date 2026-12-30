@@ -29,4 +29,8 @@ In 0.5.0 (2026-12-29).
 A player on an RTX 5080 with Windows finds 0.5.0 much better and mostly steady at 4K, and wants more speed (RecompLauncher 239359, 2026-12-30).
 
 Lexyana82 (GitHub issue 5, 2026-12-30): in the temple 0.5.0 and 0.6.0 fall to 40 to 53 pictures a second at 4K, and the card is less busy there, so it waits for something; 1440p stays at 60.
-Not looked at yet. Their ideas for the stutters at first drawing (issue 5 there): keep the driver's pipelines on disk, and make known ones at the start. `Pipelines` keeps them for one run only.
+The fall in the temple is not looked at yet.
+
+**Stutters at first drawing** (their idea: make known pipelines at the start). The renderer made each pipeline when it first drew with it, 2.2 s of waiting in the first 20 s of Beacon Beach with the driver's
+cache off, here on AMD in the NVIDIA way. Now they are made in the background, from the player's earlier runs and from a list that comes with the port (switchport issue 0035, `docs/needed-lists.md`):
+1 ms of waiting on a first start there. In 0.6.3. A place that neither knows still stalls once. How it is on an NVIDIA card only a player can say.
