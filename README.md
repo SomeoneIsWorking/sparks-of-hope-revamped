@@ -16,7 +16,7 @@ What does not, or is not known yet:
 - how close Kingdom Battle is to the console: its pictures were judged by eye only
 - the add-ons are loaded, but none has been played
 - wide screens show black bars
-- a place nobody has recorded yet can stutter the first time, while its code and shaders are translated for the PC
+- a place nobody has recorded yet can still stutter a little the first time, while its code and shaders are translated for the PC
 - a real Windows PC: one player reports that 0.1.2 runs well on Windows 11 with AMD graphics, another that 0.3.0 plays on Windows 10 with a GeForce RTX 3080; the tests of each version are under Wine
 - NVIDIA graphics on Windows: up to 0.2.3 the graphics card stopped answering at the start. Since 0.3.0 the port drives NVIDIA cards in another
   way. One player each on Windows (RTX 3080) and Linux (RTX 4090) confirms that the picture is right
