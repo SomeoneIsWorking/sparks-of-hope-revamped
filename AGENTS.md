@@ -13,6 +13,7 @@ re-harness; this file holds only this repository's facts.
 - The player's build is `build/player`, made from the pinned submodules by `tools/player_build.py` (through the build
   queue). The entry "Sparks of Hope (test)" starts it with `bootstrap.py --built`: rebuild it after each landed change.
 - `tools/build_appimage.py` makes the release's Linux package in `build/release`, `docs/linux-package.md`.
+- `tools/check_package.py <package>` plays a package as a player starts it; no release goes out without it, `docs/linux-package.md`.
 - `tools/build_windows_zip.py` makes the release's Windows package, `docs/windows-package.md`. `tools/run_wine.py` runs it or `build/windows`
   (configured with target-platform's `provision windows`) under Wine.
 - `tools/install.py ally --games <folder> --keys <folder>` puts `build/player` on the Ally (`~/Games/sparks-of-hope`) and in its openSU.

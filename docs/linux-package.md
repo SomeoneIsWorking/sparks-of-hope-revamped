@@ -12,3 +12,10 @@
 
 A release is built on the maintainer's machine through `external/self-update/tools/release_signing.py build` from clean checkouts, then signed there.
 The private key is never in the repository, in GitHub or in a log.
+
+## Before a release
+
+The user's rule (2026-12-31): no release goes out that does not work. Both packages, the very files that are uploaded, are played first with
+`tools/check_package.py`, each with Sparks of Hope and the AppImage with Kingdom Battle as well, and the pictures are looked at. The tool starts a package as a player's
+copy starts: its files were chosen in the port, and no `SPARKS_` variable names them. A check that starts the game in a way of its own hid the fault of
+0.6.6 (`docs/issues/0056-no-start-with-one-setting-too-many.md`).

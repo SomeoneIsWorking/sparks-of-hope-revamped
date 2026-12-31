@@ -90,7 +90,7 @@ def main() -> int:
         values = settings.read_settings() | values | {"SPARKS_HIDDEN": "1"}
         values.setdefault("SPARKS_SAVE_FOLDER", str(saves))
     values.setdefault("SPARKS_CONTROL_PORT", run_hidden.CONTROL_PORT)
-    values = windows_folders(values)
+    values = {name: value for name, value in windows_folders(values).items() if value}
     with installation(values), log.open("wb") as output:
         process = subprocess.Popen([*DISPLAY, folder / program.name, *options.arguments],
                                    cwd=folder, env=values, stdout=output, stderr=output)

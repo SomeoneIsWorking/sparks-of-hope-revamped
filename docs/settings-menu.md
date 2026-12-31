@@ -23,7 +23,7 @@ What the screen is made of is described in the decomp, `docs/notes/settings-menu
   says how many bytes are left. A section cannot move to another page, since the screen finds sections by their place in the list.
 - **Identities.** Each card needs an identity the game knows. Six are in its list without an entry: `ColorBlind`, `SubtitleBackground`,
   `BoatSteering` and `Vehicle`, which nothing uses, and `SpeakerSetup` and `MenuLanguage`, which the script still answers to until the
-  port takes them over. `P1` to `P5` are the port's own, added to the game's file of names; more can follow there. The scripts have no
+  port takes them over. From `P1` on they are the port's own, added to the game's file of names, as many as there are cards. The scripts have no
   pins for those, so the port gives them the pin of an identity the script knows and then puts its own number in.
 - **The value shown.** The screen's script picks a card's number by identity (`script_enum_select`); for these the port gives it.
 - **A setting with more than four choices**, the language, has a card with two faces. Each press shows the other face with the words of

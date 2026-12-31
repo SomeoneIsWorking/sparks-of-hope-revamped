@@ -11,7 +11,6 @@
 #include <cstring>
 #include <format>
 #include <functional>
-#include <stdexcept>
 #include <string_view>
 #include <utility>
 
@@ -54,24 +53,34 @@ inline constexpr std::string_view kHelp = " tooltip=\"";
 /// Where the names the port adds begin; the scripts know those before it.
 inline constexpr std::uint32_t kFirstAdded = 32;
 
-/// Identities without an entry of the game, with their places in its list.
+/// The game's name for a card, and its place in the game's list of them.
 struct Identity {
+  std::string name;
+  std::uint32_t place;
+};
+/// Those the game has without an entry.
+struct FreeIdentity {
   std::string_view name;
   std::uint32_t place;
 };
-inline constexpr std::array kIdentities{
-    Identity{.name = "ColorBlind", .place = 26},
-    Identity{.name = "SubtitleBackground", .place = 31},
-    Identity{.name = "BoatSteering", .place = 30},
-    Identity{.name = "Vehicle", .place = 12},
-    Identity{.name = "SpeakerSetup", .place = 24},
-    Identity{.name = "MenuLanguage", .place = 25},
-    Identity{.name = "P1", .place = kFirstAdded},
-    Identity{.name = "P2", .place = kFirstAdded + 1},
-    Identity{.name = "P3", .place = kFirstAdded + 2},
-    Identity{.name = "P4", .place = kFirstAdded + 3},
-    Identity{.name = "P5", .place = kFirstAdded + 4},
+inline constexpr std::array kFreeIdentities{
+    FreeIdentity{.name = "ColorBlind", .place = 26},
+    FreeIdentity{.name = "SubtitleBackground", .place = 31},
+    FreeIdentity{.name = "BoatSteering", .place = 30},
+    FreeIdentity{.name = "Vehicle", .place = 12},
+    FreeIdentity{.name = "SpeakerSetup", .place = 24},
+    FreeIdentity{.name = "MenuLanguage", .place = 25},
 };
+
+/// An entry has one of the game's free identities, or after those one the port adds.
+Identity identity_of(std::size_t entry) {
+  if (entry < kFreeIdentities.size()) {
+    const FreeIdentity &free = kFreeIdentities.at(entry);
+    return {.name = std::string(free.name), .place = free.place};
+  }
+  const auto added = static_cast<std::uint32_t>(entry - kFreeIdentities.size());
+  return {.name = std::format("P{}", added + 1), .place = kFirstAdded + added};
+}
 
 /// A card with more choices than this has two faces, which both say the current choice, and no bar of positions, to
 /// save space. The game reads a card's words again only when its face changes.
@@ -123,18 +132,16 @@ GameText::Identifier text_of(std::size_t entry, std::uint64_t part) {
   return {.first = GameText::kPort, .second = static_cast<std::uint64_t>(entry + 1) << 32U | part};
 }
 
-/// Adds the port's identities to the file that lists them.
-void add_identities(std::span<char> page) {
+/// Adds the port's identities for that many entries to the file that lists them.
+void add_identities(std::span<char> page, std::size_t entries) {
   std::string text(page.data(), page.size());
   const std::size_t last = text.find(kLastIdentity);
   if (last == std::string::npos) {
     return;
   }
   std::string added;
-  for (const Identity &identity : kIdentities) {
-    if (identity.place >= kFirstAdded) {
-      added += std::format("{}\r\n", identity.name);
-    }
+  for (std::size_t entry = kFreeIdentities.size(); entry < entries; ++entry) {
+    added += std::format("{}\r\n", identity_of(entry).name);
   }
   text.insert(last + kLastIdentity.size(), added);
   while (text.size() > page.size()) {
@@ -259,11 +266,7 @@ bool press_entry(const Setting &entry, bool more) {
 
 } // namespace
 
-SettingsMenu::SettingsMenu(std::vector<Setting> entries) : entries_(std::move(entries)) {
-  if (entries_.size() > kIdentities.size()) {
-    throw std::invalid_argument("the game's settings screen has no room for so many entries");
-  }
-}
+SettingsMenu::SettingsMenu(std::vector<Setting> entries) : entries_(std::move(entries)) {}
 
 std::vector<ScriptChoices::Enum> SettingsMenu::choices(std::uint64_t base) {
   // The port's identities take what the scripts have for others: its button for the game's, the rest for one kind of
@@ -271,7 +274,7 @@ std::vector<ScriptChoices::Enum> SettingsMenu::choices(std::uint64_t base) {
   std::vector<ScriptChoices::StandIn> stand_ins{{.first = kFirstAdded, .last = kNoPlace, .as = kStandIn}};
   for (std::size_t entry = 0; entry < entries_.size(); ++entry) {
     if (entries_[entry].act) {
-      const std::uint32_t place = kIdentities.at(entry).place;
+      const std::uint32_t place = identity_of(entry).place;
       stand_ins.push_back({.first = place, .last = place, .as = kGameButton});
     }
   }
@@ -292,7 +295,9 @@ std::vector<ScriptChoices::Enum> SettingsMenu::choices(std::uint64_t base) {
 }
 
 std::vector<DataPages::Rule> SettingsMenu::list_rules() const {
-  std::vector<DataPages::Rule> rules{{.size = kIdentityFileSize, .edit = add_identities}};
+  std::vector<DataPages::Rule> rules{{.size = kIdentityFileSize, .edit = [this](std::span<char> page) {
+                                        add_identities(page, entries_.size());
+                                      }}};
   for (const Setting::Section section : {Setting::Section::Controls, Setting::Section::Interface}) {
     rules.push_back(
         {.size = kPages.at(static_cast<std::size_t>(section)).size, .edit = [this, section](std::span<char> page) {
@@ -335,7 +340,7 @@ std::string SettingsMenu::written(Setting::Section section) const {
       added += std::format("InputBoxSettingComponent P{0} < uid=5350524B0000000200000000{0:08X} >\r\n{{\r\n"
                            "myIdentity {1}\r\nmyTitle {2}\r\nmyDescription {3}\r\n{4}\r\nmyIsOnlyIcon TRUE\r\n}}\r\n",
                            entry + 1,
-                           kIdentities.at(entry).name,
+                           identity_of(entry).name,
                            menu_text(text_of(entry, kTitle)),
                            menu_text(text_of(entry, kDescriptions)),
                            kButtonIcon);
@@ -345,7 +350,7 @@ std::string SettingsMenu::written(Setting::Section section) const {
     added += std::format("SelectorSettingComponent P{0} < uid=5350524B0000000200000000{0:08X} >\r\n{{\r\n"
                          "myIdentity {1}\r\nmyTitle {2}\r\nmyGaugeNumber {3}\r\n",
                          entry + 1,
-                         kIdentities.at(entry).name,
+                         identity_of(entry).name,
                          menu_text(text_of(entry, kTitle)),
                          positions_of(entries_[entry]));
     for (const auto &[name, part] :
@@ -379,9 +384,12 @@ void SettingsMenu::add_entries(std::span<char> page, Setting::Section section) c
 }
 
 const Setting *SettingsMenu::entry_at(std::uint32_t place) const {
-  const auto known = std::span(kIdentities).first(entries_.size());
-  const auto found = std::ranges::find(known, place, &Identity::place);
-  return found == known.end() ? nullptr : &entries_[static_cast<std::size_t>(found - known.begin())];
+  for (std::size_t entry = 0; entry < entries_.size(); ++entry) {
+    if (identity_of(entry).place == place) {
+      return &entries_[entry];
+    }
+  }
+  return nullptr;
 }
 
 std::string SettingsMenu::prompt() const {

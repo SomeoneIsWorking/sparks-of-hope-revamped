@@ -18,7 +18,6 @@ namespace sparks::sparks_of_hope {
 /// Adds the port's settings to the game's own settings screen. See docs/settings-menu.md.
 class SettingsMenu {
 public:
-  /// Throws `std::invalid_argument` for more entries than the game has identities left.
   explicit SettingsMenu(std::vector<Setting> entries);
   SettingsMenu(const SettingsMenu &) = delete;
   SettingsMenu &operator=(const SettingsMenu &) = delete;

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(sparks_of_hope VERSION 0.6.6 LANGUAGES C CXX)
+project(sparks_of_hope VERSION 0.6.7 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -146,6 +146,15 @@ add_custom_command(OUTPUT "${accepted_files}"
   DEPENDS tools/list_accepted_files.py recomplauncher.json README.md VERBATIM)
 target_sources(sparks-of-hope PRIVATE "${accepted_files}" "${button_glyphs}.cpp" "${button_glyphs}.h" "${setup_art}.cpp" "${setup_art}.h")
 target_include_directories(sparks-of-hope PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/made")
+
+enable_testing()
+add_executable(settings_menu_test tests/settings_menu_test.cpp
+  src/game_language.cpp src/player_options.cpp src/port_settings.cpp src/updates.cpp
+  src/sparks_of_hope/menu_lists.cpp src/sparks_of_hope/quit_row.cpp src/sparks_of_hope/script_nodes.cpp src/sparks_of_hope/settings_menu.cpp)
+target_include_directories(settings_menu_test PRIVATE src)
+target_compile_options(settings_menu_test PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_link_libraries(settings_menu_test PRIVATE switchport::switchport self_update::self_update sparks_symbols)
+add_test(NAME settings_menu_test COMMAND settings_menu_test ${CMAKE_CURRENT_BINARY_DIR})
 
 # What earlier runs of the game needed, beside the program.
 file(GLOB_RECURSE needed_lists CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/data/needed" data/needed/*)

@@ -10,5 +10,7 @@
 - The program's names and folders may hold any letter (its manifest asks for UTF-8), and it has an 8 MB stack.
 - The file name never changes: the updater looks for exactly it, and replaces the files of the program's folder.
 
+Before a release it is played as `docs/linux-package.md` says.
+
 Trial: `tools/run_wine.py --build <unpacked ZIP>` runs it as user Łukasz from "Łukasz's games"; `--shown` opens the window as for a player, in a
 display nobody sees. An update is tried as in `docs/updates.md`, with `--test-key` and `--test-version`.

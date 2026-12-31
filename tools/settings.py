@@ -14,4 +14,5 @@ def read_settings() -> dict[str, str]:
             name, separator, value = line.partition("=")
             if separator:
                 settings[name.strip()] = value.strip()
-    return settings | dict(os.environ)
+    # An empty value in the environment takes a setting of .env away.
+    return {name: value for name, value in (settings | dict(os.environ)).items() if value}
