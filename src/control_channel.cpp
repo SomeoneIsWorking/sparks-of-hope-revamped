@@ -165,6 +165,9 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
   if (path == "/threads") {
     return Response::text(200, "OK", game_.process().describe());
   }
+  if (path == "/calls") {
+    return Response::text(200, "OK", game_.process().describe_calls());
+  }
   if (path == "/state") {
     return Response::text(200, "OK", std::format("{}\n", title_.stage()));
   }
@@ -279,13 +282,14 @@ lucent::http::Response ControlChannel::answer(const lucent::http::Request &reque
     game_.process().stop();
     return Response::text(200, "OK", "stopping\n");
   }
-  return Response::text(404,
-                        "Not Found",
-                        "/state /start-file?0 /threads /timeline /graphics /frame /draws /sample /texture?at=10d07aae00 "
-                        "/memory?at=ffff8001029bad00&bytes=100 "
-                        "/skip-opening /hold?a /files /files?<file> /key?Return /frame-limit?60 /upscaling?1 "
-                        "/language?5 /free-cores?0 /update?next "
-                        "/window?2560x1440 /lose-graphics /quit\n");
+  return Response::text(
+      404,
+      "Not Found",
+      "/state /start-file?0 /threads /calls /timeline /graphics /frame /draws /sample /texture?at=10d07aae00 "
+      "/memory?at=ffff8001029bad00&bytes=100 "
+      "/skip-opening /hold?a /files /files?<file> /key?Return /frame-limit?60 /upscaling?1 "
+      "/language?5 /free-cores?0 /update?next "
+      "/window?2560x1440 /lose-graphics /quit\n");
 }
 
 void ControlChannel::drop(std::string_view file) {

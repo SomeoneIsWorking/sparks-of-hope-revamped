@@ -43,7 +43,17 @@ otherwise. Asked with switchport's `tools/try_mac` (its `docs/try-mac.md`) on ma
   next to nothing, but each use of x18, each exclusive loop and each jump table needs a rule of its own; its notes hold about sixty such cases.
 - **Translation**, dynarmic's ARM64 side: the least new work and the slowest.
 
-The first is taken; the number of host calls decides how much has to move inside.
+The first is taken. How often the games leave the program was counted with `/calls` in a large battle of Sparks of Hope (`scratch/scene-big`):
+
+| | Calls a picture | At 770 ns each |
+|---|---|---|
+| all | 28,300 | 22 ms, more than a picture's 16.7 ms on one core |
+| the ten most frequent, all NVN (addresses of buffers, handles, bindings, draws) | 24,700 | 19 ms |
+| the rest, 1,260 system calls among them | 3,500 | 2.7 ms, over three cores |
+
+So those ten have to run inside the virtual processor. They only look something up or write a command into a list, and the port's own code there is ARM64
+too and leaves x18 alone, so it can run in the virtual processor as it is, on memory that both sides see at the same address; what needs the system,
+such as a longer list, leaves it. This is a design, not yet tried. The title screen makes 3,200 calls.
 
 switchport reads the program's memory at the program's own addresses. That can stay so: of the console's 512 GB, macOS leaves the last 64 GB, from
 0x7000000000 on, free, and the program takes any place inside them. The 64 GB alias region has to be smaller there; the largest reservation known is the
