@@ -11,6 +11,7 @@
 #include <bit>
 #include <cstddef>
 #include <cstring>
+#include <utility>
 
 namespace sparks::sparks_of_hope {
 
@@ -72,6 +73,14 @@ HeroWalk::HeroWalk(switchport::Game &game)
   }
 }
 
+float HeroWalk::remember(std::uint64_t hero, float speed) {
+  const std::lock_guard lock(mutex_);
+  if (last_.size() >= kMostHeroes) {
+    last_.clear();
+  }
+  return std::exchange(last_.try_emplace(hero, speed).first->second, speed);
+}
+
 void HeroWalk::take_mean(switchport::cpu::Core &core) {
   auto &limit = *reinterpret_cast<float *>(limit_); // NOLINT(performance-no-int-to-ptr)
   if (std::atomic_ref(limit).load(std::memory_order_relaxed) <= kConsoleRate) {
@@ -79,16 +88,7 @@ void HeroWalk::take_mean(switchport::cpu::Core &core) {
   }
   switchport::cpu::Vector value = core.v(kSpeedRegister);
   const float speed = std::bit_cast<float>(static_cast<std::uint32_t>(value[0]));
-  float before = speed;
-  {
-    const std::lock_guard lock(mutex_);
-    if (last_.size() >= kMostHeroes) {
-      last_.clear();
-    }
-    const auto [hero, is_new] = last_.try_emplace(core.x(kHeroRegister), speed);
-    before = hero->second;
-    hero->second = speed;
-  }
+  const float before = remember(core.x(kHeroRegister), speed);
   value[0] = std::bit_cast<std::uint32_t>((speed + before) / 2.0F);
   core.set_v(kSpeedRegister, value);
 }

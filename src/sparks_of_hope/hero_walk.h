@@ -17,6 +17,8 @@ public:
 
 private:
   void take_mean(switchport::cpu::Core &core);
+  /// Returns the speed of the step before, for a new hero the same one.
+  float remember(std::uint64_t hero, float speed);
 
   std::uint64_t limit_;
   /// The heroes' steps run on several threads of the game.
