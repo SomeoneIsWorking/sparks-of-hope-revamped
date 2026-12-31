@@ -1,12 +1,12 @@
 ---
 id: 0037
 title: In play all is black but for the menu and traces of coins
-status: investigating
+status: resolved
 symptom: a black picture in play; the menu and traces of coins show
 state_items: [S003]
 tags: [graphics]
 created: 2026-12-29
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 RecompLauncher 238017 (0.4.0): Windows 11 on a handheld, Ryzen AI Z2 Extreme with a Radeon 890M, 14 GB, AMD's own driver 26.11.2 (LLPC). Sparks of Hope at 1080p. The menu is
@@ -38,3 +38,10 @@ What fails on that card can only be measured on it. After 15 seconds and again a
 scene from here only what is zero in one of them or not a number. Two runs here differ in one buffer.
 
 In 0.6.1 (2026-12-30). The player was told, and asked once for the log of a run that is still black, 30 seconds into play.
+
+**Gone** (the same player, 2026-12-31): the game starts, everything is seen, and it runs well on the ROG Xbox Ally X. No log of a black run is needed any more.
+
+- Which version it was is not certain. The report names 0.6.0, but the log beside it is still the first one, of 0.4.0. On 2026-12-30 at 07:48 UTC the newest version was still black, and that was 0.6.0.
+  The next one with a change to what is drawn on that card is 0.6.1, where lists of whole numbers are read and written as such (switchport issue 0034).
+- So that undefined reading is the likely cause, on a driver that answers it differently from those here. It was never shown on such a card.
+- `PlaySample` stays: it is what a next report of a wrong picture on a card that is not here needs.
