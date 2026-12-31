@@ -248,6 +248,7 @@ Config read_config(std::span<char *const> arguments) {
       throw std::runtime_error("SPARKS_SHADER_USE is objects, objects-sets, pipelines or plain, not " + use);
     }
   }
+  config.game.foresees_shaders = lucent::config::text("PREPARE") != "known";
   config.game.sound_folder = lucent::config::text("SOUND_FOLDER");
   for (const auto place : std::views::split(lucent::config::text("WATCH"), ',')) {
     if (!place.empty()) {
