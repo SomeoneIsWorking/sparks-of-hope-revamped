@@ -17,9 +17,19 @@ no function above 1.8% of a walk.
 ## Android
 
 - The game's code is made for ARM64, which these devices have, so most of it can run as it is, with only what calls the console's system replaced.
-  The cost of translation goes away. This has to be built and proven in switchport; an ARM64 PC or a phone is enough for it.
+  The cost of translation goes away. This has to be built and proven in switchport; an ARM64 computer or a phone is enough for it.
 - Drawing: the plain way (plan 0030) needs only what a tested phone's driver has, an Adreno 722. Its speed there is not known, and it copies the program's memory.
 - Memory, heat and the graphics card's speed decide which devices can play it. A test build on such a device says more than its data sheet.
 - Also needed: the app, its files and saves, packaging, and somebody with the device.
 
-First step when it starts: a small ARM64 program of switchport's tests running directly on a phone, then the title screen.
+## First on the user's MacBook Air M2
+
+The user has one (2026-12-31). It has the same kind of processor, so the game's code running as it is can be built and proven there, and a version for
+macOS may come of it. To find out first:
+
+- macOS has pages of 16 KB, the console of 4 KB: what the program maps and protects in smaller pieces needs another way.
+- Which addresses and registers macOS keeps for itself, against those the program uses.
+- Vulkan goes through a layer on Metal; what it lacks of the plain way's needs, as `switchport_try_card` tells.
+- No fan, so speed is measured after some minutes of play.
+
+First step when it starts: `switchport_try_card` and a small ARM64 program of switchport's tests on that Mac, then the title screen.
