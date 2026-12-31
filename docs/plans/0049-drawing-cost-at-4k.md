@@ -15,4 +15,6 @@ The user's wish (2026-12-30): what a pixel costs at 4K is worth work beside FSR 
 - The compute shaders (2026-12-31, same scene at 4K, RX 6700 XT): drawing with `SPARKS_SHADER_USE=pipelines`, re-harness's `frame_cost.py run --program sparks-of-hope` names them.
   Fourteen take 1.2 of 9.2 ms a picture, at a third of the card's highest clock (862 MHz); the dearest, `41ec38e74add91a6`, takes 0.23. None is worth replacing by itself.
   The scene's main colour pass takes 3.0, the final picture 1.0, depth alone 0.9, material 0.9.
-- Next: the 1.1 ms between passes that belong to no shader, 12% of the card's work: clears, copies and what the full barriers in front of dispatches wait for.
+- Between the passes (2026-12-31, same scene, `frame_cost.py run --set copies=1`, 12.6 ms of work at 685 MHz): 0.39 are four copies of whole pictures the game itself asks for, 0.49 the
+  87 barriers, 0.12 the picture's way to the window. All of it is 8% of the card's work, and the barriers that could go are a part of the 0.49.
+- So no single pass, shader or copy is left whose removal a player would notice: a third is the scene's own shading, which only fewer pixels lower (Upscaling, plan 0046).
