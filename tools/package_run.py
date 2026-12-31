@@ -74,6 +74,7 @@ class PackageRun:
         else:
             environment = {key: value for key, value in environment.items() if value}
             self.program = pathlib.Path(shutil.copy2(package, folder))
+            self.program.chmod(0o755)  # a download is not executable
             self.log = folder.with_suffix(".log")
             with self.log.open("wb") as output:
                 self._process = subprocess.Popen([self.program], env=environment, stdout=output, stderr=output)
