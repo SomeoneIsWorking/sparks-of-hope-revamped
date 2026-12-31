@@ -88,5 +88,6 @@ switchport is at its branch `mac`.
 - **Step 2.** `tools/try_mac` (`shared_space.cpp`) asks whether the hypervisor takes the whole 64 GB at the port's own addresses, and runs a function of the port. The core is built on the answer.
   Both are written since. The stand-ins are a fifth way of drawing, `narrow` (switchport's `docs/nvn.md`); on the M2 it passes the whole trial of
   `switchport_try_card` (2026-12-31): shared memory, vertices, blending, part of the channels. The core (`docs/translation.md`, On a Mac) has not been
-  compiled or run yet; its jobs wait in the Mac's queue. Before `mac` becomes `main`, a build on Linux has to pass, with the tests of the graphics card and `narrow` looked at in
+  run a program yet: it builds and links on the M2, but the virtual machine was refused, as an M2 has no 40-bit addresses. switchport's branch `mac` now
+  asks for 36 bits (not built yet). Paused on 2026-12-31 with no job waiting; next are `tools/try_mac` and a build with `switchport_program_test` on the Mac. Before `mac` becomes `main`, a build on Linux has to pass, with the tests of the graphics card and `narrow` looked at in
   the game on the Radeon.
