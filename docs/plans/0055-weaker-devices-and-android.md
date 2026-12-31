@@ -1,7 +1,7 @@
 ---
 id: 0055
 title: Weaker devices, perhaps Android handhelds such as the AYN Thor
-status: planned
+status: in-progress
 created: 2026-12-31
 ---
 
@@ -24,15 +24,39 @@ no function above 1.8% of a walk.
 
 ## First on the user's MacBook Air M2
 
-The user has one (2026-12-31). It has the same kind of processor, so the game's code running as it is can be built and proven there, and a version for
-macOS may come of it. To find out first:
+The user has one (2026-12-31), and it takes jobs of agents. No game file or key goes there, so what needs the games waits until the user decides
+otherwise. Asked with switchport's `tools/try_mac` (its `docs/try-mac.md`) on macOS 26.7.3:
 
-- macOS has pages of 16 KB, the console of 4 KB: what the program maps and protects in smaller pieces needs another way.
-- Which addresses and registers macOS keeps for itself, against those the program uses.
-- Vulkan goes through a layer on Metal; what it lacks of the plain way's needs, as `switchport_try_card` tells.
-- Or a renderer on Metal itself, the user's idea: Isaac Marovitz made one for Ryujinx, whose shader translator the port already uses. Its shader part
-  (Metal's own shader language) could then serve here. To look up: where that code is kept, its licence, and how complete it is. The drawing itself would be a second renderer in switchport to
-  keep up, so the layer is tried first and Metal is the answer where it falls short.
-- No fan, so speed is measured after some minutes of play.
+| Asked | Answer |
+|---|---|
+| Can the games' code run directly, as part of the port's own process? | Not unchanged. The code uses register x18 as any other (45,209 places in Sparks of Hope, the decomps' `docs/notes/processor.md`), and macOS wiped it 1,300 times in five seconds. Below 4 GB nothing can be had, 0x1000000000 to 0x7000000000 is taken, and pages have 16 KB |
+| Does macOS lend x18 to a thread? | Since 26.4 there is a call for it; switching on and off works, holding it for five seconds ended the trial with a trap |
+| Can it run in Apple's hypervisor? | Yes. The console's own addresses, pages of 4 KB with their own rights, x18 left alone. The build signs itself for it |
+| What does leaving the program cost there? | 770 ns for a call to the host and back |
+| What does Vulkan on Metal (MoltenVK 1.4.2) lack? | `vertexInputDynamicState`, `nullDescriptor`, `robustBufferAccess2`, border colours of the game's own, the first vertex as the one that gives flat colours, clipping apart from clamping, restart in lists |
 
-First step when it starts: `switchport_try_card` and a small ARM64 program of switchport's tests on that Mac, then the title screen.
+### Ways for the processor side
+
+- **Apple's hypervisor**, as Ryujinx does it (MIT). The code runs unchanged at full speed. Every host function costs 770 ns, so those the game calls most
+  must run inside the virtual processor: the calls that write drawing commands into a buffer are of that kind.
+- **The code changed at load**, as nxnative does it (MIT), which plays both games on Macs at 60 pictures a second by its notes. Host functions cost
+  next to nothing, but each use of x18, each exclusive loop and each jump table needs a rule of its own; its notes hold about sixty such cases.
+- **Translation**, dynarmic's ARM64 side: the least new work and the slowest.
+
+The first is taken; the number of host calls decides how much has to move inside.
+
+### Ways for drawing
+
+- The plain way (plan 0030) over MoltenVK, with pipelines that hold their vertex layout, stand-in descriptors, and the missing border colours and flat
+  colours done in shaders.
+- A renderer on Metal, the user's idea. Isaac Marovitz's for Ryujinx, with its shader side, is kept in copies of Ryujinx under MIT
+  (`sunsssyc/Ryujinx_Optime`, `src/Ryujinx.Graphics.Metal`); nxnative has NVN on Metal, also MIT. It would be a second renderer to keep up, so the
+  layer is tried first.
+
+No fan, so speed is measured after some minutes of play.
+
+### Steps
+
+1. switchport builds and its tests pass on the Mac; its card trial draws there.
+2. A core that runs in the hypervisor beside the translating one, tested with small programs.
+3. With the user's word on game files: the title screen.
