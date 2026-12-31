@@ -19,3 +19,6 @@ differ neither in length nor in step, and the port adds no pictures of its own b
 Left, and only a run can tell: the game switching between two states while she climbs (on the ground, in the air, slipping), or the slope
 under her jumping from tick to tick. Look once with her leading up a small slope, at 60 and at 30, with the graph's state and slope logged
 for each tick.
+
+Also to log: the smoothed slope beside the raw one. The program smooths it by a set factor (`myLerpFactorForLerpedSlopeInAngles`); whether
+that factor is applied per tick, which would follow the frame rate, is not read yet.
