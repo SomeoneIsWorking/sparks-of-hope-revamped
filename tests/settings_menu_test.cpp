@@ -20,16 +20,21 @@ namespace {
 
 using sparks::sparks_of_hope::DataPages;
 
-std::string page(std::size_t size, std::size_t place, std::string_view words) {
-  std::string text(size, '\n');
-  std::memcpy(text.data() + place, words.data(), words.size());
+struct Shape {
+  std::size_t size;
+  std::size_t place;
+};
+
+std::string page(Shape shape, std::string_view words) {
+  std::string text(shape.size, '\n');
+  std::memcpy(text.data() + shape.place, words.data(), words.size());
   return text;
 }
 
 /// A page of a list, with a note of the game's makers whose space the port may take.
-std::string list_page(std::size_t size, std::size_t place, std::string_view section) {
+std::string list_page(Shape shape, std::string_view section) {
   std::string text =
-      page(size, place, std::string(section) + "\r\nmySettingComponents\r\n{\r\n}\r\nLanguageSyntaxRelatedSettings");
+      page(shape, std::string(section) + "\r\nmySettingComponents\r\n{\r\n}\r\nLanguageSyntaxRelatedSettings");
   const std::string note = R"(contextComment = \")" + std::string(10000, 'n') + R"(\", )";
   return text.replace(0, note.size(), note);
 }
@@ -47,8 +52,9 @@ std::string word_after(std::string_view text, std::string_view mark, std::size_t
 bool all_shown(std::vector<sparks::Setting> settings) {
   const std::size_t wanted = settings.size();
   const sparks::sparks_of_hope::SettingsMenu menu(std::move(settings));
-  std::string names = page(
-      3202, 100, "\r\nColorBlind\r\nBoatSteering\r\nVehicle\r\nSpeakerSetup\r\nMenuLanguage\r\nSubtitleBackground\r\n");
+  std::string names =
+      page({.size = 3202, .place = 100},
+           "\r\nColorBlind\r\nBoatSteering\r\nVehicle\r\nSpeakerSetup\r\nMenuLanguage\r\nSubtitleBackground\r\n");
   // The help the port may take the space of.
   for (std::size_t at = 300; at + 80 < names.size(); at += 80) {
     const std::string help = " tooltip=\"" + std::string(60, 'h') + "\"";
@@ -56,8 +62,8 @@ bool all_shown(std::vector<sparks::Setting> settings) {
   }
   std::vector<std::string> pages{
       names,
-      list_page(65536, 57648, "mySettingMenuCategory Controller"),
-      list_page(19720, 12385, "mySettingMenuCategory Interface"),
+      list_page({.size = 65536, .place = 57648}, "mySettingMenuCategory Controller"),
+      list_page({.size = 19720, .place = 12385}, "mySettingMenuCategory Interface"),
   };
   for (std::string &text : pages) {
     for (const DataPages::Rule &rule : menu.list_rules()) {
@@ -100,6 +106,7 @@ int main(int count, char **arguments) {
     sparks::QuitEntry quit;
     sparks::sparks_of_hope::QuitRow row(quit);
     std::vector<std::string> languages;
+    languages.reserve(sparks::kGameLanguages.size());
     for (const sparks::GameLanguage &language : sparks::kGameLanguages) {
       languages.emplace_back(language.code);
     }
