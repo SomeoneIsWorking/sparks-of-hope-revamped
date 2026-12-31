@@ -24,5 +24,8 @@ The same player (2026-12-30) is glad of `--title`. Through RecompLauncher only o
 
 ## Smaller translations (2026-12-31)
 
-Switchport issue 0036: standing in a battle on Beacon Beach, a picture takes 141 to 144 million instructions, not 201 to 203, and a fifth to a third fewer cycles (on a PC with other work). What that gives on four cores
-at a Deck's power is still to be measured on the Ally.
+Switchport issue 0036: standing in a battle on Beacon Beach, a picture takes 141 to 144 million instructions, not 201 to 203, and a fifth to a third fewer cycles (on a PC with other work). 
+On four cores of the ROG Ally in the first world it is about 110 million instead of 138 million.
+
+That Ally ran on its battery, with the clock held at 1.1 to 2.1 GHz: 51 pictures a second at about 1.9 GHz, 33 at about 1.2 GHz. The runs before
+had it on the mains, so their 60 and 58 pictures a second say nothing against these. Still open: the same run on the mains, and a real Deck.
