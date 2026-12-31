@@ -30,6 +30,7 @@
 | `src/sparks_of_hope/add_on_cards.*` | Leaves out the cards about unlocked add-ons after the title, issue 0052 |
 | `src/sparks_of_hope/engine_workers.*` | How many threads share the work of a picture, `docs/engine-workers.md` |
 | `src/sparks_of_hope/battle_groups.*` | A repair of how battles place objects, `docs/battle-groups.md` |
+| `src/sparks_of_hope/hero_walk.*` | Steady walks and runs of the heroes above 30 pictures a second, `docs/hero-walk.md` |
 | `src/sparks_of_hope/interface_areas.*` | The interface's areas and the sizes that follow their content, above 1080p, `docs/interface-areas.md` |
 | `src/sparks_of_hope/film_player.*` | A repair of the game's film player, `docs/film-player.md` |
 | `src/sparks_of_hope/interface_loading.*` | A repair of the order in which the menus' files and their type come, `docs/interface-loading.md` |

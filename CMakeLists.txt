@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(sparks_of_hope VERSION 0.6.8 LANGUAGES C CXX)
+project(sparks_of_hope VERSION 0.6.9 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -72,6 +72,7 @@ add_executable(sparks-of-hope
   src/sparks_of_hope/engine_workers.cpp
   src/sparks_of_hope/film_player.cpp
   src/sparks_of_hope/game_text.cpp
+  src/sparks_of_hope/hero_walk.cpp
   src/sparks_of_hope/interface_areas.cpp
   src/sparks_of_hope/interface_loading.cpp
   src/sparks_of_hope/life_cycle.cpp

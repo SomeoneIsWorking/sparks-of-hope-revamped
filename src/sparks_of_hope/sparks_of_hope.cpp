@@ -8,6 +8,7 @@
 #include "engine_workers.h"
 #include "film_player.h"
 #include "game_text.h"
+#include "hero_walk.h"
 #include "interface_areas.h"
 #include "interface_loading.h"
 #include "life_cycle.h"
@@ -47,7 +48,7 @@ public:
       : quit_(setup.quit), menu_(all_settings(setup)), choices_(prepare(setup), all_choices(setup.game)),
         pages_(setup.game, all_rules()), words_(setup.game, all_texts()),
         limit_(known_program(setup.game, kBuild).base + symbols::main::g_fps_option_most),
-        buttons_(setup.game, button_pictures()), life_(setup.game), opening_(setup.game, life_),
+        buttons_(setup.game, button_pictures()), life_(setup.game), opening_(setup.game, life_), walk_(setup.game),
         size_(setup.game.process(), prepare_picture_size(setup.game, setup.picture_lines), setup.picture_lines),
         language_(known_program(setup.game, kBuild).base + symbols::main::g_language_module_place),
         graphics_(setup.game.graphics()) {
@@ -112,6 +113,7 @@ private:
   snowdrop::ButtonPictures buttons_;
   LifeCycle life_;
   Opening opening_;
+  HeroWalk walk_;
   snowdrop::PictureSize size_;
   snowdrop::SpokenLanguage language_;
   switchport::nvn::Driver &graphics_;
