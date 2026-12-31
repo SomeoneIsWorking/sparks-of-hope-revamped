@@ -25,11 +25,15 @@ The same player (2026-12-30) is glad of `--title`. Through RecompLauncher only o
 ## Smaller translations (2026-12-31)
 
 Switchport issue 0036: standing in a battle on Beacon Beach, a picture takes 141 to 144 million instructions, not 201 to 203, and a fifth to a third fewer cycles (on a PC with other work). 
-On four cores of the ROG Ally in the first world it is about 110 million instead of 138 million.
+On four cores of the ROG Ally, on the mains and alone, standing in the first world, 0.6.6 against the build before, a picture:
+
+| | before | 0.6.6 |
+|---|---|---|
+| instructions, millions | 138 | 97 |
+| cycles, millions | 121 | 74 |
+| pictures a second, standing | 60.1 | 60.0 |
+| pictures a second, walking | 58.4 | 60.1 |
 
 The Windows program stood still with the first build of this; switchport issue 0037, fixed before the release.
 
-That Ally ran on its battery, with the clock held at 1.1 to 2.1 GHz: 51 pictures a second at about 1.9 GHz, 33 at about 1.2 GHz. The runs before
-had it on the mains, so their 60 and 58 pictures a second say nothing against these. A run on
-the mains later that day is of no use either: the Ally held its clock at 544 MHz and 5 W whatever ran, and the game made 15. Still open: the same run with the Ally at
-its usual clock, and a real Deck.
+On its battery the Ally holds the clock down: 51 pictures a second at about 1.9 GHz, 33 at about 1.2 GHz. Still open: a real Deck.
