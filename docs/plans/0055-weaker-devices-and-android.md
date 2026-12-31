@@ -45,6 +45,10 @@ otherwise. Asked with switchport's `tools/try_mac` (its `docs/try-mac.md`) on ma
 
 The first is taken; the number of host calls decides how much has to move inside.
 
+switchport reads the program's memory at the program's own addresses. That can stay so: of the console's 512 GB, macOS leaves the last 64 GB, from
+0x7000000000 on, free, and the program takes any place inside them. The 64 GB alias region has to be smaller there; the largest reservation known is the
+12 GB of the engine's page allocator.
+
 ### Ways for drawing
 
 - The plain way (plan 0030) over MoltenVK, with pipelines that hold their vertex layout, stand-in descriptors, and the missing border colours and flat
