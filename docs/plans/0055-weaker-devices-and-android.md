@@ -74,3 +74,15 @@ No fan, so speed is measured after some minutes of play.
 1. switchport builds and its tests pass on the Mac; its card trial draws there.
 2. A core that runs in the hypervisor beside the translating one, tested with small programs.
 3. With the user's word on game files: the title screen.
+
+### So far (2026-12-31)
+
+switchport is at its branch `mac`.
+
+- **Step 1.** The library, its .NET parts and its tests build on the Mac, and the tests that need no graphics card and no processor core run without a failure. The .NET build there
+  runs in one process (`-m:1`): the sandbox of jobs keeps its helpers from talking to each other, and it then fails after five minutes without a word.
+- `switchport_program_test` does not link: the shared translations of the dynarmic fork exist for x86-64 only. So the Mac has no core until step 2, and
+  the translating one is not there to compare with.
+- MoltenVK's card is found since the port asks for cards that sit on another interface. It is then refused for `VK_EXT_depth_clip_enable`, `VK_EXT_custom_border_color`,
+  `VK_EXT_provoking_vertex`, `VK_EXT_primitive_topology_list_restart` and the shader objects or `vertexInputDynamicState`. Each needs a stand-in in the plain way.
+- **Step 2.** `tools/try_mac` (`shared_space.cpp`) asks whether the hypervisor takes the whole 64 GB at the port's own addresses, and runs a function of the port. The core is built on the answer.
