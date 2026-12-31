@@ -30,6 +30,9 @@ macOS may come of it. To find out first:
 - macOS has pages of 16 KB, the console of 4 KB: what the program maps and protects in smaller pieces needs another way.
 - Which addresses and registers macOS keeps for itself, against those the program uses.
 - Vulkan goes through a layer on Metal; what it lacks of the plain way's needs, as `switchport_try_card` tells.
+- Or a renderer on Metal itself, the user's idea: Isaac Marovitz made one for Ryujinx, whose shader translator the port already uses. Its shader part
+  (Metal's own shader language) could then serve here. To look up: where that code is kept, its licence, and how complete it is. The drawing itself would be a second renderer in switchport to
+  keep up, so the layer is tried first and Metal is the answer where it falls short.
 - No fan, so speed is measured after some minutes of play.
 
 First step when it starts: `switchport_try_card` and a small ARM64 program of switchport's tests on that Mac, then the title screen.
