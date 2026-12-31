@@ -96,6 +96,8 @@ public:
   Option<long> language{"game.language", kComputerLanguage};
   /// A `ButtonStyle`.
   Option<long> button_style{"button.style", static_cast<long>(ButtonStyle::Automatic)};
+  /// A `ButtonArt`.
+  Option<long> button_art{"button.art", static_cast<long>(ButtonArt::Kenney)};
   /// The port asks for a newer version of itself once a day.
   Option<bool> look_for_updates{"updates.look", true};
   /// The bottom button of the four confirms, not the right one.
@@ -116,6 +118,7 @@ private:
     action(upscaling);
     action(language);
     action(button_style);
+    action(button_art);
     action(look_for_updates);
     action(bottom_confirms);
     action(last_title);
@@ -125,7 +128,8 @@ private:
   std::filesystem::path file_;
 };
 
-/// Whose buttons to show, by the player's choice or else by what was used last. `controllers` may be null.
-[[nodiscard]] ButtonLook shown_look(const PlayerOptions &options, const switchport::input::Controllers *controllers);
+/// Which buttons to show: whose, by the player's choice or else by what was used last. `controllers` may be null.
+[[nodiscard]] ShownButtons shown_buttons(const PlayerOptions &options,
+                                         const switchport::input::Controllers *controllers);
 
 } // namespace sparks

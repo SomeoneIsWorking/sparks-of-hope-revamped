@@ -1,5 +1,6 @@
 #pragma once
 
+#include "button_look.h"
 #include "snowdrop/button_sheet.h"
 
 #include "switchport/input/keyboard.h"
@@ -28,6 +29,6 @@ inline constexpr DirectionKeys kCrossKeys = {.left = switchport::input::key_of(s
                                              .down = switchport::input::key_of(switchport::input::kDown)};
 
 /// Puts the pictures of keys in place of a button's. The place is 128 texels wide. See docs/button-pictures.md.
-void draw_keys(ButtonSheet &sheet, const Place &place, const DirectionKeys &keys);
+void draw_keys(ButtonSheet &sheet, const Place &place, const DirectionKeys &keys, ButtonArt art);
 
 } // namespace sparks::snowdrop

@@ -20,7 +20,6 @@ using snowdrop::pad_glyphs;
 using snowdrop::PadButton;
 using snowdrop::PadGlyphs;
 using snowdrop::Place;
-using snowdrop::ShownButtons;
 using snowdrop::sideways;
 using snowdrop::upright;
 
@@ -42,10 +41,6 @@ inline constexpr std::uint64_t kSectionsContent = 0x28C97E71C72EA285;
 inline constexpr Place kControls{.x = 200, .y = 0, .size = 100};
 inline constexpr Place kControlsChosen{.x = 300, .y = 0, .size = 100};
 
-struct Replacement {
-  Place place;
-  ButtonSheet::Glyph glyph;
-};
 /// What controllers of other makes draw each in their own way. A and B are apart, they can change places.
 struct PadReplacement {
   Place place;
@@ -60,21 +55,19 @@ constexpr std::array kPads{
     PadReplacement{.place = button(1, 1), .button = &PadGlyphs::plus},
     PadReplacement{.place = button(6, 1), .button = &PadGlyphs::top},
     PadReplacement{.place = button(7, 1), .button = &PadGlyphs::left},
-};
-/// The Joy-Con's four direction buttons are a cross on every other controller, the same on all.
-constexpr std::array kCross{
-    Replacement{.place = button(4, 2), .glyph = glyphs::kDpadLeft},
-    Replacement{.place = button(5, 2), .glyph = glyphs::kDpadRight},
-    Replacement{.place = button(6, 2), .glyph = glyphs::kDpadUp},
-    Replacement{.place = button(7, 2), .glyph = glyphs::kDpadDown},
-    Replacement{.place = button(0, 4), .glyph = glyphs::kDpadLeft},
-    Replacement{.place = button(1, 4), .glyph = glyphs::kDpadRight},
-    Replacement{.place = button(2, 4), .glyph = glyphs::kDpadUp},
-    Replacement{.place = button(3, 4), .glyph = glyphs::kDpadDown},
-    Replacement{.place = button(4, 4), .glyph = glyphs::kDpadHorizontal},
-    Replacement{.place = button(5, 4), .glyph = glyphs::kDpadVertical},
-    Replacement{.place = button(6, 4), .glyph = glyphs::kDpad},
-    Replacement{.place = button(7, 4), .glyph = glyphs::kDpad},
+    // The Joy-Con's four direction buttons, with arrows and as dots.
+    PadReplacement{.place = button(4, 2), .button = &PadGlyphs::cross_left},
+    PadReplacement{.place = button(5, 2), .button = &PadGlyphs::cross_right},
+    PadReplacement{.place = button(6, 2), .button = &PadGlyphs::cross_up},
+    PadReplacement{.place = button(7, 2), .button = &PadGlyphs::cross_down},
+    PadReplacement{.place = button(0, 4), .button = &PadGlyphs::cross_left},
+    PadReplacement{.place = button(1, 4), .button = &PadGlyphs::cross_right},
+    PadReplacement{.place = button(2, 4), .button = &PadGlyphs::cross_up},
+    PadReplacement{.place = button(3, 4), .button = &PadGlyphs::cross_down},
+    PadReplacement{.place = button(4, 4), .button = &PadGlyphs::cross_sideways},
+    PadReplacement{.place = button(5, 4), .button = &PadGlyphs::cross_upright},
+    PadReplacement{.place = button(6, 4), .button = &PadGlyphs::cross},
+    PadReplacement{.place = button(7, 4), .button = &PadGlyphs::cross},
 };
 
 struct KeyReplacement {
@@ -149,16 +142,13 @@ constexpr std::array kKeyboard{
 void redraw_buttons(ButtonSheet &sheet, ShownButtons shown) {
   if (shown.look == ButtonLook::Keyboard) {
     for (const KeyReplacement &replacement : kKeyboard) {
-      snowdrop::draw_keys(sheet, replacement.place, replacement.keys);
+      snowdrop::draw_keys(sheet, replacement.place, replacement.keys, shown.art);
     }
     return;
   }
-  if (const PadGlyphs *pad = pad_glyphs(shown.look)) {
+  if (const PadGlyphs *pad = pad_glyphs(shown)) {
     for (const PadReplacement &replacement : kPads) {
       sheet.draw(replacement.place, pad->*replacement.button);
-    }
-    for (const Replacement &replacement : kCross) {
-      sheet.draw(replacement.place, replacement.glyph);
     }
     sheet.draw(kA, pad->right);
     sheet.draw(kB, pad->bottom);
@@ -171,7 +161,7 @@ void redraw_buttons(ButtonSheet &sheet, ShownButtons shown) {
 void redraw_sections(ButtonSheet &sheet, ShownButtons shown) {
   if (shown.look == ButtonLook::Keyboard) {
     sheet.draw(kControls, glyphs::kKeyboard);
-  } else if (const PadGlyphs *pad = pad_glyphs(shown.look)) {
+  } else if (const PadGlyphs *pad = pad_glyphs(shown)) {
     sheet.draw(kControls, glyphs::kGamepadFlat);
     sheet.draw(kControlsChosen, pad->controller);
   }

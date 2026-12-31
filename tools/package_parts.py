@@ -31,6 +31,7 @@ LICENCES = {
     "RmlUi-containers": "external/RmlUi/Include/RmlUi/Core/Containers/LICENSE.txt", "setup-ui": "external/setup-ui/LICENSE",
     "self-update": "external/self-update/LICENSE", "port-assets": "external/port-assets/LICENSE",
     "switch-pico": "external/port-assets/tools/controllers/LICENSE",
+    "kenney-input-prompts": "external/port-assets/sets/kenney-xbox/LICENSE.txt",
     "zstd": "external/zstd/LICENSE", "bcdec": "external/bcdec/LICENSE",
 }
 

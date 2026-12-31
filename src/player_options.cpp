@@ -13,6 +13,34 @@ namespace {
 
 inline constexpr long kLeastFrameRate = 30;
 
+ButtonLook look_of(const PlayerOptions &options, const switchport::input::Controllers *controllers) {
+  switch (static_cast<ButtonStyle>(options.button_style.get())) {
+  case ButtonStyle::Xbox:
+    return ButtonLook::Xbox;
+  case ButtonStyle::Switch:
+    return ButtonLook::Switch;
+  case ButtonStyle::Keyboard:
+    return ButtonLook::Keyboard;
+  case ButtonStyle::PlayStation:
+    return ButtonLook::PlayStation;
+  default:
+    if (controllers == nullptr) {
+      return ButtonLook::Xbox;
+    }
+    if (controllers->keyboard_used_last()) {
+      return ButtonLook::Keyboard;
+    }
+    switch (controllers->first_kind()) {
+    case switchport::input::PadKind::Console:
+      return ButtonLook::Switch;
+    case switchport::input::PadKind::PlayStation:
+      return ButtonLook::PlayStation;
+    default:
+      return ButtonLook::Xbox;
+    }
+  }
+}
+
 } // namespace
 
 PlayerOptions::PlayerOptions(std::filesystem::path file) : file_(std::move(file)) {
@@ -71,32 +99,10 @@ bool PlayerOptions::update() {
   return changed;
 }
 
-ButtonLook shown_look(const PlayerOptions &options, const switchport::input::Controllers *controllers) {
-  switch (static_cast<ButtonStyle>(options.button_style.get())) {
-  case ButtonStyle::Xbox:
-    return ButtonLook::Xbox;
-  case ButtonStyle::Switch:
-    return ButtonLook::Switch;
-  case ButtonStyle::Keyboard:
-    return ButtonLook::Keyboard;
-  case ButtonStyle::PlayStation:
-    return ButtonLook::PlayStation;
-  default:
-    if (controllers == nullptr) {
-      return ButtonLook::Xbox;
-    }
-    if (controllers->keyboard_used_last()) {
-      return ButtonLook::Keyboard;
-    }
-    switch (controllers->first_kind()) {
-    case switchport::input::PadKind::Console:
-      return ButtonLook::Switch;
-    case switchport::input::PadKind::PlayStation:
-      return ButtonLook::PlayStation;
-    default:
-      return ButtonLook::Xbox;
-    }
-  }
+ShownButtons shown_buttons(const PlayerOptions &options, const switchport::input::Controllers *controllers) {
+  return {.look = look_of(options, controllers),
+          .art = static_cast<ButtonArt>(options.button_art.get()),
+          .bottom_is_a = options.bottom_confirms.get()};
 }
 
 } // namespace sparks

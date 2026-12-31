@@ -67,8 +67,8 @@ public:
   void speak(const std::string &language) override {
     language_.set(language);
   }
-  void show_buttons(ButtonLook look, bool bottom_is_a) override {
-    buttons_.show({.look = look, .bottom_is_a = bottom_is_a});
+  void show_buttons(ShownButtons shown) override {
+    buttons_.show(shown);
   }
   void skip_opening() override {
     opening_.skip();

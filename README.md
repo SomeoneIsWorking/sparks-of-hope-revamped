@@ -110,4 +110,6 @@ to 4K, and FSR upscaling, which draws the scene smaller for more speed and keeps
 
 This repository's code is MIT. Built with AI assistance (Claude and other LLMs).
 
+The button pictures are from [Input Prompts](https://kenney.nl/assets/input-prompts) by [Kenney](https://www.kenney.nl) (CC0).
+
 This project is not affiliated with Nintendo or Ubisoft. Mario + Rabbids and its games belong to their owners.

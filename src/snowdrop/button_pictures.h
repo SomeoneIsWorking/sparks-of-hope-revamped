@@ -12,14 +12,6 @@
 
 namespace sparks::snowdrop {
 
-/// Which pictures of buttons the player sees.
-struct ShownButtons {
-  ButtonLook look;
-  /// The controller's bottom button is the game's A, not the right one.
-  bool bottom_is_a;
-  bool operator==(const ShownButtons &) const = default;
-};
-
 /// One of the game's square ASTC pictures with buttons on it.
 struct ButtonPicture {
   /// The size of its square blocks.
@@ -43,7 +35,7 @@ public:
 
 private:
   switchport::nvn::RedrawnPictures &pictures_;
-  std::atomic<ShownButtons> shown_{ShownButtons{.look = ButtonLook::Switch, .bottom_is_a = false}};
+  std::atomic<ShownButtons> shown_{ShownButtons{}};
 };
 
 } // namespace sparks::snowdrop

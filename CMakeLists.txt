@@ -128,7 +128,7 @@ target_link_libraries(sparks-of-hope PRIVATE sparks_symbols kingdom_battle_symbo
 find_program(UV uv REQUIRED)
 file(GLOB button_art CONFIGURE_DEPENDS
   external/port-assets/sets/devices/* external/port-assets/sets/gamepad-flat/* external/port-assets/sets/gamepad-xbox360/*
-  external/port-assets/sets/gamepad-playstation/* external/port-assets/sets/controllers/*
+  external/port-assets/sets/gamepad-playstation/* external/port-assets/sets/controllers/* external/port-assets/sets/kenney-*/*
   external/port-assets/sets/keyboard/* external/port-assets/tools/draw_keyboard.py external/port-assets/fonts/*)
 set(button_glyphs "${CMAKE_CURRENT_BINARY_DIR}/made/button_glyphs")
 add_custom_command(OUTPUT "${button_glyphs}.h" "${button_glyphs}.cpp"

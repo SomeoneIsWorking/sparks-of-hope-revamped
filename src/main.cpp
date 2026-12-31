@@ -205,7 +205,7 @@ End run(sparks::Config config) {
     if (game.graphics().stopped()) {
       throw LostCard(config.game.history_folder, config.log_file);
     }
-    part->show_buttons(sparks::shown_look(options, player ? &*player : nullptr), options.bottom_confirms.get());
+    part->show_buttons(sparks::shown_buttons(options, player ? &*player : nullptr));
   }
   if (game.process().faulted()) {
     throw std::runtime_error("The game stopped because of an error. The log has the details.");

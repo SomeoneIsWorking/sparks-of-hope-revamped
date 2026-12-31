@@ -51,8 +51,8 @@ public:
     size_.set_scene(scene_part(upscaling));
     graphics_.upscaling().turn(upscaling != Upscaling::Off);
   }
-  void show_buttons(ButtonLook look, bool bottom_is_a) override {
-    buttons_.show({.look = look, .bottom_is_a = bottom_is_a});
+  void show_buttons(ShownButtons shown) override {
+    buttons_.show(shown);
   }
 
   void skip_opening() override {

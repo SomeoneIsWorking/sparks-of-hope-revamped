@@ -139,6 +139,14 @@
       "defaults": { "button.style": "0" }
     },
     {
+      "id": "button-art", "label": "Button art", "group": "Controls",
+      "choices": [
+        { "label": "Kenney", "set": { "button.art": "0" } },
+        { "label": "Outlined", "set": { "button.art": "1" } }
+      ],
+      "defaults": { "button.art": "0" }
+    },
+    {
       "id": "confirm", "label": "Confirm button", "group": "Controls",
       "choices": [
         { "label": "Right, as on the console", "set": { "button.bottom_confirms": "false" } },

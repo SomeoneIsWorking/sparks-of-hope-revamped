@@ -274,17 +274,19 @@ std::vector<Hint> GameChooser::hints() const {
   if (!on_pad_) {
     return {{.picture = {}, .words = "Left and Right choose, Enter starts"}};
   }
-  const bool bottom = options_.bottom_confirms.get();
-  const ButtonLook look = shown_look(options_, controllers_.get());
-  const bool console = look == ButtonLook::Switch;
-  const snowdrop::PadGlyphs *pad = snowdrop::pad_glyphs(look);
+  ShownButtons buttons = shown_buttons(options_, controllers_.get());
+  const bool bottom = buttons.bottom_is_a;
+  const bool console = buttons.look == ButtonLook::Switch;
   // Keys are not for a player at a controller, whatever the game's prompts are kept to.
-  const snowdrop::PadGlyphs &shown = pad == nullptr ? snowdrop::kXboxGlyphs : *pad;
+  if (snowdrop::pad_glyphs(buttons) == nullptr) {
+    buttons.look = ButtonLook::Xbox;
+  }
+  const snowdrop::PadGlyphs &shown = *snowdrop::pad_glyphs(buttons);
   // The bottom button is B on the console's controller.
   const std::span<const std::uint32_t> confirm =
       console ? std::span<const std::uint32_t>(bottom ? glyphs::kCutFaceB : glyphs::kCutFaceA)
               : (bottom ? shown.bottom : shown.right);
-  return {{.picture = glyphs::kDpadHorizontal, .words = {}},
+  return {{.picture = shown.cross_sideways, .words = {}},
           {.picture = {}, .words = "Choose"},
           {.picture = confirm, .words = {}},
           {.picture = {}, .words = "Start"}};
