@@ -86,3 +86,6 @@ switchport is at its branch `mac`.
 - MoltenVK's card is found since the port asks for cards that sit on another interface. It is then refused for `VK_EXT_depth_clip_enable`, `VK_EXT_custom_border_color`,
   `VK_EXT_provoking_vertex`, `VK_EXT_primitive_topology_list_restart` and the shader objects or `vertexInputDynamicState`. Each needs a stand-in in the plain way.
 - **Step 2.** `tools/try_mac` (`shared_space.cpp`) asks whether the hypervisor takes the whole 64 GB at the port's own addresses, and runs a function of the port. The core is built on the answer.
+  Both are written since, and neither has been compiled or run yet: the stand-ins as a fifth way of drawing, `narrow` (switchport's `docs/nvn.md`), and the core
+  (`docs/translation.md`, On a Mac). Their jobs wait in the Mac's queue. Before `mac` becomes `main`, a build on Linux has to pass, with the tests of the graphics card and `narrow` looked at in
+  the game on the Radeon.
