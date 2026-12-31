@@ -2,6 +2,7 @@
 saves and settings of its own and the game's files chosen as the port's setup window keeps them. No SPARKS_* variable names
 the files, since the port then behaves in another way than for a player."""
 
+import http.client
 import pathlib
 import shutil
 import subprocess
@@ -22,7 +23,7 @@ def ask(path: str) -> bytes | None:
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{run_hidden.CONTROL_PORT}{path}", timeout=30) as answer:
             return answer.read()
-    except OSError:
+    except (OSError, http.client.HTTPException):  # a game that is closing may break off its answer
         return None
 
 
@@ -36,7 +37,7 @@ def chosen_files(title: str, drive: str) -> str:
     values = settings.read_settings()
     folder = pathlib.Path(values["SPARKS_GAME_FOLDER"].split(":")[TITLES.index(title)])
     game = next(folder.glob("*.xci"))
-    update = next(file for file in folder.glob("*.nsp") if "(Update)" in file.name)
+    update = next(file for file in folder.glob("*.nsp*") if "(Update)" in file.name)
     keys = pathlib.Path(values["SPARKS_KEY_FOLDER"]) / "prod.keys"
     return f"title={title}\nkeys={drive}{keys}\ngame={drive}{game}\nupdate={drive}{update}\n"
 
