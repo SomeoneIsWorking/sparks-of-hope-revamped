@@ -24,3 +24,12 @@ for each late picture with what it waited for. An option for the player only if 
 
 Then, in this order: the comparison without the game (`switchport_try_foresight` on a player's file), one run into a battle with nothing kept and the driver's cache off, with
 pipelines, before and after; the lists get what players' runs have added since; the same package under Wine.
+
+**Paused on 2026-12-31 before the first build.** Nothing of the fix has been compiled or run, and no release has it. It is on the branch `prepare` here and in switchport. Left to do:
+
+1. Build with `-DSWITCHPORT_DIR` on switchport's `prepare`: `sparks-of-hope`, `switchport_pipeline_history_test`, `switchport_try_foresight`, `switchport_merge_history`.
+2. `switchport_try_foresight scratch/history/shaders`: how many recorded shaders are foreseen from their code.
+3. `scratch/first-battle/battle.py scene-big known all`: the same battle as a first start twice, with 43% of the list taken out; compare the `pause` lines of
+   `scratch/run/battle-known.log` and `battle-all.log`, and look at the pictures. If the scripts are gone: cut the lists by shader hash, `SPARKS_SHADER_USE=pipelines`,
+   `MESA_SHADER_CACHE_DISABLE=true`, `SPARKS_PREPARE=known` against none.
+4. If it holds: merge the player histories into `data/needed` (`docs/needed-lists.md`), look at the default way to draw too, merge both branches, release, and answer GitHub issue 12 once.
