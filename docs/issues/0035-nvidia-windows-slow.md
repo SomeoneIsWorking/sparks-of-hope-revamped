@@ -6,7 +6,7 @@ symptom: 25 to 50 pictures a second at 4K on an RTX 3080 with the card 99% busy;
 state_items: [S008, S020]
 tags: [nvidia, windows, performance]
 created: 2026-12-29
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 GitHub issue 5 (Lexyana82, 0.4.0, RTX 3080, driver 621.47, Windows 10), and RecompLauncher 233514 (40 pictures a second) and 236265 (small stalls and faults), cards not named.
@@ -39,3 +39,6 @@ cache off, here on AMD in the NVIDIA way. Now they are made in the background, f
 
 Answered on GitHub issue 5 with 0.6.3 (2026-12-30). Lexyana82 also tried a reserve of two finished pictures that a thread of its own presents on a second queue: steadier movement even on known ways, for some 33 ms
 more delay (`docs/ideas.md`).
+
+The RTX 3050 player (RecompLauncher 231708, 2027-01-01) had falls from 60 to 31 pictures a second at 4K further into the game since
+about 0.6.2, and was about to try 0.6.9. The log sent is one minute of 0.6.9 and has no fall in it.
